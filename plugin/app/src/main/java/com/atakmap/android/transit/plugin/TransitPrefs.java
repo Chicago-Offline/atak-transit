@@ -19,6 +19,7 @@ final class TransitPrefs {
     static final String KEY_STALE = "transit.stale_seconds";
     static final String KEY_MAX_PER_AGENCY = "transit.max_vehicles_per_agency";
     static final String KEY_VIEWPORT_ONLY = "transit.viewport_only";
+    static final String KEY_ROUTE_LINES = "transit.route_lines";
     static final String KEY_REGISTRY_URL = "transit.registry_url";
     static final String KEY_PREFIX_APIKEY = "transit.key.";
 
@@ -92,6 +93,22 @@ final class TransitPrefs {
 
     void setViewportOnly(boolean v) {
         prefs.edit().putBoolean(KEY_VIEWPORT_ONLY, v).apply();
+    }
+
+    /**
+     * Whether to draw route geometry under the vehicle chips.
+     *
+     * On by default: the lines are the difference between a readable transit
+     * map and a scatter of coloured dots. They cost one download per enabled
+     * agency -- tens of KB, cached for a month -- so the default is worth it
+     * even on a metered connection, and anyone who disagrees has this switch.
+     */
+    boolean routeLines() {
+        return prefs.getBoolean(KEY_ROUTE_LINES, true);
+    }
+
+    void setRouteLines(boolean v) {
+        prefs.edit().putBoolean(KEY_ROUTE_LINES, v).apply();
     }
 
     String registryUrl() {

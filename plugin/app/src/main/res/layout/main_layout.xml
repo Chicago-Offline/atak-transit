@@ -39,6 +39,13 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:text="@string/transit_viewport_only" />
+
+        <CheckBox
+            android:id="@+id/transit_route_lines"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="@string/transit_route_lines" />
     </LinearLayout>
 
     <View

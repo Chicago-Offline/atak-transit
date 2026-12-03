@@ -63,6 +63,15 @@ final class TransitPane implements TransitController.StatusListener {
             }
         });
 
+        final CheckBox routeLines = root.findViewById(R.id.transit_route_lines);
+        routeLines.setChecked(controller.prefs().routeLines());
+        routeLines.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                controller.setRouteLines(routeLines.isChecked());
+            }
+        });
+
         Button refresh = root.findViewById(R.id.transit_refresh);
         refresh.setOnClickListener(new View.OnClickListener() {
             @Override

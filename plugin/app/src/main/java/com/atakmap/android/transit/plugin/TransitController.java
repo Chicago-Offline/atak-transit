@@ -48,6 +48,9 @@ public final class TransitController {
     private final Registry registry;
     private final RouteTable routes;
     private final TransitLayer layer;
+    /** Route geometry: fetched per agency from the repo, cached on disk. */
+    private final ShapeStore shapes;
+    private final ShapeLayer shapeLayer;
 
     private final Map<String, AgencyStatus> statuses = new HashMap<>();
     private final List<StatusListener> listeners = new ArrayList<>();
@@ -66,6 +69,55 @@ public final class TransitController {
         this.registry = new Registry(pluginContext, cacheDir);
         this.routes = new RouteTable(pluginContext);
         this.layer = new TransitLayer(mapView, routes);
+        this.shapes = new ShapeStore(cacheDir);
+        this.shapeLayer = new ShapeLayer(mapView, routes);
+    }
+
+    public ShapeLayer shapeLayer() {
+        return shapeLayer;
+    }
+
+    /**
+     * Applies the route-lines preference. Switching it on re-draws on the next
+     * poll from cache, which is why this only has to handle the off case.
+     */
+    public void setRouteLines(boolean on) {
+        prefs.setRouteLines(on);
+        if (!on) {
+            shapeLayer.clear();
+        } else {
+            pollNow();
+        }
+    }
+
+    /**
+     * Asks for an agency's route geometry and draws it when it lands.
+     *
+     * Deliberately not gated on the agency's API key. The geometry comes from
+     * the repo, not the agency, so a user who has enabled CTA but not yet
+     * pasted a Train Tracker key still gets to see where the 'L' runs --
+     * which is also the most useful possible prompt that the key is missing.
+     */
+    private void ensureRouteLines(final Agency agency) {
+        if (!prefs.routeLines()) {
+            return;
+        }
+        List<ShapeStore.Line> have = shapes.peek(agency.id);
+        if (have != null) {
+            if (!shapeLayer.hasAgency(agency.id)) {
+                shapeLayer.show(agency, have);
+            }
+            return;
+        }
+        shapes.request(agency.id, new Runnable() {
+            @Override
+            public void run() {
+                List<ShapeStore.Line> lines = shapes.peek(agency.id);
+                if (lines != null) {
+                    shapeLayer.show(agency, lines);
+                }
+            }
+        });
     }
 
     public RouteTable routes() {
@@ -204,6 +256,7 @@ public final class TransitController {
                 record(id, "not in registry", 0, true);
                 continue;
             }
+            ensureRouteLines(a);
             if (!a.supported) {
                 record(id, a.protocol + " adapter not implemented", 0, true);
                 continue;
@@ -282,6 +335,7 @@ public final class TransitController {
         prefs.setEnabled(agencyId, on);
         if (!on) {
             layer.removeAgency(agencyId);
+            shapeLayer.removeAgency(agencyId);
             synchronized (statuses) {
                 statuses.remove(agencyId);
             }
