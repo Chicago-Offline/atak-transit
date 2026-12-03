@@ -1,0 +1,578 @@
+{
+  "_comment": "Hand-curated layer over the MobilityData catalog. Three jobs: (1) name the metros we care about and give each a center point, (2) carry feeds and protocols MDB does not model well (BusTime/TrueTime and OneBusAway are not GTFS-RT and will never appear in a gtfs-rt filter), (3) keep aliases unambiguous. Metro assignment is primarily GEOGRAPHIC — an agency is assigned to the nearest metro center within RADIUS_KM of its bounding-box centroid. Alias matching is only a fallback for feeds with no bbox, because substring matching on agency names is a trap: 'Metro' matches Cincinnati Metro, Valley Metro and Metro St. Louis; 'DART' matches Des Moines Area Regional Transit as readily as Dallas.",
+  "metros": [
+    {
+      "metro": "chicago",
+      "city": "Chicago",
+      "aliases": [
+        "Chicago Transit Authority",
+        "Metra",
+        "Pace Suburban Bus"
+      ],
+      "center": [
+        -87.63,
+        41.88
+      ]
+    },
+    {
+      "metro": "nyc",
+      "city": "New York",
+      "aliases": [
+        "Metropolitan Transit Authority",
+        "MTA New York",
+        "NJ TRANSIT",
+        "Port Authority Trans-Hudson",
+        "Staten Island Railway"
+      ],
+      "center": [
+        -73.97,
+        40.75
+      ]
+    },
+    {
+      "metro": "la",
+      "city": "Los Angeles",
+      "aliases": [
+        "LACMTA",
+        "Los Angeles County Metropolitan",
+        "Orange County Transportation Authority",
+        "Long Beach Transit"
+      ],
+      "center": [
+        -118.24,
+        34.05
+      ]
+    },
+    {
+      "metro": "bay",
+      "city": "Bay Area",
+      "aliases": [
+        "Bay Area Rapid Transit",
+        "Caltrain",
+        "AC Transit",
+        "SamTrans",
+        "Santa Clara Valley Transportation",
+        "San Francisco Municipal"
+      ],
+      "center": [
+        -122.27,
+        37.8
+      ]
+    },
+    {
+      "metro": "boston",
+      "city": "Boston",
+      "aliases": [
+        "Massachusetts Bay Transportation Authority",
+        "MBTA"
+      ],
+      "center": [
+        -71.06,
+        42.36
+      ]
+    },
+    {
+      "metro": "philly",
+      "city": "Philadelphia",
+      "aliases": [
+        "Southeastern Pennsylvania Transportation Authority",
+        "SEPTA"
+      ],
+      "center": [
+        -75.16,
+        39.95
+      ]
+    },
+    {
+      "metro": "dc",
+      "city": "Washington",
+      "aliases": [
+        "Washington Metropolitan Area Transit",
+        "WMATA",
+        "Arlington Transit",
+        "Fairfax Connector"
+      ],
+      "center": [
+        -77.04,
+        38.9
+      ]
+    },
+    {
+      "metro": "seattle",
+      "city": "Seattle",
+      "aliases": [
+        "King County Metro",
+        "Sound Transit",
+        "Community Transit",
+        "Everett Transit",
+        "Pierce Transit"
+      ],
+      "center": [
+        -122.33,
+        47.61
+      ]
+    },
+    {
+      "metro": "portland",
+      "city": "Portland",
+      "aliases": [
+        "TriMet",
+        "Portland Streetcar"
+      ],
+      "center": [
+        -122.68,
+        45.52
+      ]
+    },
+    {
+      "metro": "denver",
+      "city": "Denver",
+      "aliases": [
+        "Regional Transportation District"
+      ],
+      "center": [
+        -104.99,
+        39.74
+      ]
+    },
+    {
+      "metro": "msp",
+      "city": "Minneapolis",
+      "aliases": [
+        "Metro Transit Minneapolis",
+        "Minnesota Valley Transit"
+      ],
+      "center": [
+        -93.27,
+        44.98
+      ]
+    },
+    {
+      "metro": "atlanta",
+      "city": "Atlanta",
+      "aliases": [
+        "Metropolitan Atlanta Rapid Transit",
+        "MARTA"
+      ],
+      "center": [
+        -84.39,
+        33.75
+      ]
+    },
+    {
+      "metro": "miami",
+      "city": "Miami",
+      "aliases": [
+        "Miami-Dade Transit",
+        "Broward County Transit",
+        "Tri-Rail",
+        "Palm Tran"
+      ],
+      "center": [
+        -80.19,
+        25.77
+      ]
+    },
+    {
+      "metro": "houston",
+      "city": "Houston",
+      "aliases": [
+        "Metropolitan Transit Authority of Harris County",
+        "Houston METRO"
+      ],
+      "center": [
+        -95.37,
+        29.76
+      ]
+    },
+    {
+      "metro": "dallas",
+      "city": "Dallas",
+      "aliases": [
+        "Dallas Area Rapid Transit",
+        "Trinity Metro",
+        "Denton County Transportation"
+      ],
+      "center": [
+        -96.8,
+        32.78
+      ]
+    },
+    {
+      "metro": "austin",
+      "city": "Austin",
+      "aliases": [
+        "Capital Metropolitan Transportation Authority"
+      ],
+      "center": [
+        -97.74,
+        30.27
+      ]
+    },
+    {
+      "metro": "sanantonio",
+      "city": "San Antonio",
+      "aliases": [
+        "VIA Metropolitan Transit"
+      ],
+      "center": [
+        -98.49,
+        29.42
+      ]
+    },
+    {
+      "metro": "phoenix",
+      "city": "Phoenix",
+      "aliases": [
+        "Valley Metro Phoenix"
+      ],
+      "center": [
+        -112.07,
+        33.45
+      ]
+    },
+    {
+      "metro": "sandiego",
+      "city": "San Diego",
+      "aliases": [
+        "San Diego Metropolitan Transit System",
+        "North County Transit District"
+      ],
+      "center": [
+        -117.16,
+        32.72
+      ]
+    },
+    {
+      "metro": "lasvegas",
+      "city": "Las Vegas",
+      "aliases": [
+        "Regional Transportation Commission of Southern Nevada"
+      ],
+      "center": [
+        -115.14,
+        36.17
+      ]
+    },
+    {
+      "metro": "detroit",
+      "city": "Detroit",
+      "aliases": [
+        "Detroit Department of Transportation",
+        "Suburban Mobility Authority"
+      ],
+      "center": [
+        -83.05,
+        42.33
+      ]
+    },
+    {
+      "metro": "pittsburgh",
+      "city": "Pittsburgh",
+      "aliases": [
+        "Pittsburgh Regional Transit",
+        "Port Authority of Allegheny"
+      ],
+      "center": [
+        -79.996,
+        40.44
+      ]
+    },
+    {
+      "metro": "cleveland",
+      "city": "Cleveland",
+      "aliases": [
+        "Greater Cleveland Regional Transit"
+      ],
+      "center": [
+        -81.69,
+        41.5
+      ]
+    },
+    {
+      "metro": "stlouis",
+      "city": "St. Louis",
+      "aliases": [
+        "Bi-State Development",
+        "Metro St. Louis"
+      ],
+      "center": [
+        -90.2,
+        38.63
+      ]
+    },
+    {
+      "metro": "baltimore",
+      "city": "Baltimore",
+      "aliases": [
+        "Maryland Transit Administration"
+      ],
+      "center": [
+        -76.61,
+        39.29
+      ]
+    },
+    {
+      "metro": "charlotte",
+      "city": "Charlotte",
+      "aliases": [
+        "Charlotte Area Transit"
+      ],
+      "center": [
+        -80.84,
+        35.23
+      ]
+    },
+    {
+      "metro": "nashville",
+      "city": "Nashville",
+      "aliases": [
+        "WeGo Public Transit"
+      ],
+      "center": [
+        -86.78,
+        36.16
+      ]
+    },
+    {
+      "metro": "neworleans",
+      "city": "New Orleans",
+      "aliases": [
+        "New Orleans Regional Transit"
+      ],
+      "center": [
+        -90.07,
+        29.95
+      ]
+    },
+    {
+      "metro": "saltlake",
+      "city": "Salt Lake City",
+      "aliases": [
+        "Utah Transit Authority"
+      ],
+      "center": [
+        -111.89,
+        40.76
+      ]
+    },
+    {
+      "metro": "kansascity",
+      "city": "Kansas City",
+      "aliases": [
+        "Kansas City Area Transportation"
+      ],
+      "center": [
+        -94.58,
+        39.1
+      ]
+    },
+    {
+      "metro": "milwaukee",
+      "city": "Milwaukee",
+      "aliases": [
+        "Milwaukee County Transit"
+      ],
+      "center": [
+        -87.91,
+        43.04
+      ]
+    },
+    {
+      "metro": "indianapolis",
+      "city": "Indianapolis",
+      "aliases": [
+        "IndyGo"
+      ],
+      "center": [
+        -86.16,
+        39.77
+      ]
+    },
+    {
+      "metro": "columbus",
+      "city": "Columbus",
+      "aliases": [
+        "Central Ohio Transit"
+      ],
+      "center": [
+        -82.999,
+        39.96
+      ]
+    },
+    {
+      "metro": "sacramento",
+      "city": "Sacramento",
+      "aliases": [
+        "Sacramento Regional Transit"
+      ],
+      "center": [
+        -121.49,
+        38.58
+      ]
+    },
+    {
+      "metro": "honolulu",
+      "city": "Honolulu",
+      "aliases": [
+        "TheBus Honolulu"
+      ],
+      "center": [
+        -157.86,
+        21.31
+      ]
+    },
+    {
+      "metro": "toronto",
+      "city": "Toronto",
+      "aliases": [
+        "Toronto Transit Commission",
+        "GO Transit",
+        "Metrolinx",
+        "York Region Transit",
+        "MiWay",
+        "Brampton Transit"
+      ],
+      "center": [
+        -79.38,
+        43.65
+      ]
+    },
+    {
+      "metro": "montreal",
+      "city": "Montréal",
+      "aliases": [
+        "Société de transport de Montréal",
+        "Réseau de transport métropolitain",
+        "exo"
+      ],
+      "center": [
+        -73.57,
+        45.5
+      ]
+    },
+    {
+      "metro": "vancouver",
+      "city": "Vancouver",
+      "aliases": [
+        "TransLink",
+        "Coast Mountain Bus"
+      ],
+      "center": [
+        -123.12,
+        49.28
+      ]
+    },
+    {
+      "metro": "ottawa",
+      "city": "Ottawa",
+      "aliases": [
+        "OC Transpo"
+      ],
+      "center": [
+        -75.7,
+        45.42
+      ]
+    },
+    {
+      "metro": "calgary",
+      "city": "Calgary",
+      "aliases": [
+        "Calgary Transit"
+      ],
+      "center": [
+        -114.07,
+        51.05
+      ]
+    },
+    {
+      "metro": "edmonton",
+      "city": "Edmonton",
+      "aliases": [
+        "Edmonton Transit Service"
+      ],
+      "center": [
+        -113.49,
+        53.55
+      ]
+    }
+  ],
+  "extra": [
+    {
+      "id": "us-il-cta-bus",
+      "metro": "chicago",
+      "name": "CTA Bus",
+      "protocol": "bustime",
+      "feeds": {
+        "vehicle_positions": "https://www.ctabustracker.com/bustime/api/v2/getvehicles?format=json"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://www.transitchicago.com/developers/bustracker/"
+      },
+      "note": "BusTime v2. 10,000 requests/day/key. rt= or vid= required per call, so viewport fan-out costs quota."
+    },
+    {
+      "id": "us-il-cta-rail",
+      "metro": "chicago",
+      "name": "CTA Train Tracker",
+      "protocol": "ttpositions",
+      "feeds": {
+        "vehicle_positions": "https://lapi.transitchicago.com/api/1.0/ttpositions.aspx"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://www.transitchicago.com/developers/traintrackerapply/"
+      },
+      "note": "Separate key from the bus API. XML. rt= takes a comma list of the eight lines."
+    },
+    {
+      "id": "us-pa-prt-bustime",
+      "metro": "pittsburgh",
+      "name": "Pittsburgh Regional Transit (TrueTime)",
+      "protocol": "bustime",
+      "feeds": {
+        "vehicle_positions": "https://truetime.portauthority.org/bustime/api/v3/getvehicles"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://truetime.portauthority.org/bustime/home.jsp"
+      },
+      "note": "Same BusTime family as CTA — one adapter serves both."
+    },
+    {
+      "id": "us-ny-mta-bustime",
+      "metro": "nyc",
+      "name": "MTA Bus Time (SIRI)",
+      "protocol": "siri",
+      "feeds": {
+        "vehicle_positions": "https://bustime.mta.info/api/siri/vehicle-monitoring.json"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://bustime.mta.info/wiki/Developers/Index"
+      },
+      "note": "Bus only and keyed, unlike the subway GTFS-RT which is open."
+    },
+    {
+      "id": "us-wa-pugetsound-oba",
+      "metro": "seattle",
+      "name": "Puget Sound (OneBusAway)",
+      "protocol": "onebusaway",
+      "feeds": {
+        "api_root": "https://api.pugetsound.onebusaway.org/api/where"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://developer.onebusaway.org/",
+        "public_test_key": "TEST"
+      },
+      "note": "OBA REST covers Sound Transit plus regional operators in one API. key=TEST answers today."
+    }
+  ]
+}

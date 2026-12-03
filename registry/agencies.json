@@ -1,0 +1,5923 @@
+{
+  "schema": "chioff.transit.registry.v1",
+  "generated_at": "2026-12-03T04:14:21+00:00",
+  "generator": "tools/probe_feeds.py",
+  "note": "Regenerate with tools/fetch_catalog.py && tools/build_candidates.py && tools/probe_feeds.py. Verdicts are observations with a timestamp, not guarantees.",
+  "tally": {
+    "open": 39,
+    "dead": 23,
+    "needs_key": 57
+  },
+  "agencies": [
+    {
+      "id": "atlanta-metropolitan-atlanta-rapid-transit-authority-marta",
+      "metro": "atlanta",
+      "city": "Atlanta",
+      "name": "Metropolitan Atlanta Rapid Transit Authority (MARTA)",
+      "region": "Georgia, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://gtfs-rt.itsmarta.com/TMGTFSRealTimeWebService/tripupdate/tripupdates.pb",
+        "vehicle_positions": "https://gtfs-rt.itsmarta.com/TMGTFSRealTimeWebService/vehicle/vehiclepositions.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -84.669803,
+        33.432372,
+        -84.083398,
+        34.105822
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 2.5,
+      "static_gtfs": "https://itsmarta.com/google_transit_feed/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1600",
+        "1601"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "trip_updates": {
+            "status": 200,
+            "bytes": 613421,
+            "ok": true,
+            "entities": 284,
+            "vehicle_positions": 0,
+            "trip_updates": 284,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 11517,
+            "ok": true,
+            "entities": 141,
+            "vehicle_positions": 141,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 33.67557,
+              "lon": -84.29516
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "austin-capital-metro",
+      "metro": "austin",
+      "city": "Austin",
+      "name": "Capital Metro",
+      "region": "Texas, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://data.texas.gov/download/eiei-9rpf/application%2Foctet-stream",
+        "alerts": "https://data.texas.gov/download/9zu9-jwr2/text%2Fplain",
+        "trip_updates": "https://data.texas.gov/download/rmk2-acnw/application%2Foctet-stream"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -97.9911,
+        30.147252,
+        -97.370389,
+        30.587897
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 12.3,
+      "static_gtfs": "https://data.texas.gov/download/r4v4-vz24/application/zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1427",
+        "1428",
+        "1429"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 58064,
+            "ok": false,
+            "reason": "not_gtfs_rt",
+            "content_type": "application/octet-stream"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 354091,
+            "ok": true,
+            "entities": 2089,
+            "vehicle_positions": 0,
+            "trip_updates": 2089,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 22420,
+            "ok": true,
+            "entities": 276,
+            "vehicle_positions": 276,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 30.30271,
+              "lon": -97.69981
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "baltimore-cecil-transit",
+      "metro": "baltimore",
+      "city": "Baltimore",
+      "name": "Cecil Transit",
+      "region": "Maryland, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://passio3.com/cecil/passioTransit/gtfs/realtime/serviceAlerts",
+        "trip_updates": "https://passio3.com/cecil/passioTransit/gtfs/realtime/tripUpdates",
+        "vehicle_positions": "https://passio3.com/cecil/passioTransit/gtfs/realtime/vehiclePositions"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -76.0763,
+        39.549919,
+        -75.7435,
+        39.6832
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 70.2,
+      "static_gtfs": "https://passio3.com/cecil/passioTransit/gtfs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3078",
+        "3079",
+        "3080"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          }
+        }
+      }
+    },
+    {
+      "id": "baltimore-maryland-transit-administration",
+      "metro": "baltimore",
+      "city": "Baltimore",
+      "name": "Maryland Transit Administration",
+      "region": "Maryland, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://mdotmta-gtfs-rt.s3.amazonaws.com/MARC+RT/marc.pb",
+        "trip_updates": "https://mdotmta-gtfs-rt.s3.amazonaws.com/MARC+RT/marc.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -77.961655,
+        38.899036,
+        -76.07318,
+        39.558089
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 35.7,
+      "static_gtfs": "https://mdotmta-gtfs.s3.amazonaws.com/mdotmta_gtfs_marc.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1619"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "trip_updates": {
+            "status": 200,
+            "bytes": 13,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 13,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          }
+        }
+      }
+    },
+    {
+      "id": "baltimore-maryland-transit-administration-mta-light-rail",
+      "metro": "baltimore",
+      "city": "Baltimore",
+      "name": "Maryland Transit Administration (MTA) Light Rail",
+      "region": "Maryland, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/mta-maryland-light-rail/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/mta-maryland-light-rail/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "Authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -76.673208,
+        39.171932,
+        -76.61611,
+        39.496307
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 5.7,
+      "static_gtfs": "https://mdotmta-gtfs.s3.amazonaws.com/mdotmta_gtfs_lightrail.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3086",
+        "3087"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "baltimore-maryland-transit-administration-mta-local-bus",
+      "metro": "baltimore",
+      "city": "Baltimore",
+      "name": "Maryland Transit Administration (MTA) Local Bus",
+      "region": "Maryland, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/mta-maryland/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/mta-maryland/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "Authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -76.889459,
+        38.978294,
+        -76.379313,
+        39.502231
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 5.9,
+      "static_gtfs": "https://mdotmta-gtfs.s3.amazonaws.com/mdotmta_gtfs_localbus.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3088",
+        "3089"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "baltimore-maryland-transit-administration-mta-metro",
+      "metro": "baltimore",
+      "city": "Baltimore",
+      "name": "Maryland Transit Administration (MTA) Metro",
+      "region": "Maryland, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/mta-maryland-metro/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/mta-maryland-metro/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "Authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -76.780768,
+        39.2893568,
+        -76.594107,
+        39.4081468
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 9.3,
+      "static_gtfs": "https://mdotmta-gtfs.s3.amazonaws.com/mdotmta_gtfs_metro.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3082",
+        "3083"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "baltimore-regional-transportation-agency-of-central-maryland-rta",
+      "metro": "baltimore",
+      "city": "Baltimore",
+      "name": "Regional Transportation Agency of Central Maryland (RTA)",
+      "region": "Maryland, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.goswift.ly/real-time/rtamaryland/gtfs-rt-vehicle-positions",
+        "alerts": "https://api.goswift.ly/real-time/rtamaryland/gtfs-rt-alerts",
+        "trip_updates": "https://api.goswift.ly/real-time/rtamaryland/gtfs-rt-trip-updates"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -76.91581,
+        38.999445,
+        -76.724395,
+        39.29077
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 24.2,
+      "static_gtfs": "http://data.trilliumtransit.com/gtfs/centralmarylandrta-md-us/centralmarylandrta-md-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1657",
+        "1658",
+        "1659"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "bay-alameda-contra-costa-transit-district-ac-transit",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "Alameda-Contra Costa Transit District (AC Transit)",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://api.actransit.org/transit/gtfsrt/vehicles",
+        "alerts": "http://api.actransit.org/transit/gtfsrt/alerts",
+        "trip_updates": "http://api.actransit.org/transit/gtfsrt/tripupdates"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://api.actransit.org/transit/Account/Register"
+      },
+      "bbox": [
+        -122.421947,
+        37.409768,
+        -121.886829,
+        38.017813
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 14.0,
+      "static_gtfs": "https://api.actransit.org/transit/gtfs/download",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1399",
+        "1400",
+        "1401"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "bay-bay-area-rapid-transit-bart",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "Bay Area Rapid Transit (BART)",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "http://api.bart.gov/gtfsrt/alerts.aspx",
+        "trip_updates": "http://api.bart.gov/gtfsrt/tripupdate.aspx"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.468908,
+        37.368473,
+        -121.780346,
+        38.01891
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 17.4,
+      "static_gtfs": "http://www.bart.gov/dev/schedules/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1385",
+        "1386"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "bay-caltrain",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "Caltrain",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://api.511.org/transit/vehiclepositions?agency=CT",
+        "trip_updates": "http://api.511.org/transit/tripupdates?agency=CT",
+        "alerts": "http://api.511.org/transit/servicealerts?agency=CT"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "api_key",
+        "signup": "https://511.org/open-data/token"
+      },
+      "bbox": [
+        -122.411709050687,
+        37.003485,
+        -121.566088,
+        37.776404
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 51.9,
+      "static_gtfs": "http://data.trilliumtransit.com/gtfs/caltrain-ca-us/caltrain-ca-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3053",
+        "3054",
+        "3055"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "bay-emery-go-round",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "Emery Go-Round",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://emerygoround.tripshot.com/v1/gtfs/realtime/feed/egr?types=Alert",
+        "trip_updates": "https://emerygoround.tripshot.com/v1/gtfs/realtime/feed/egr?types=TripUpdate",
+        "vehicle_positions": "https://emerygoround.tripshot.com/v1/gtfs/realtime/feed/egr?types=VehiclePosition"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.313403,
+        37.829424,
+        -122.266983,
+        37.852317
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 4.9,
+      "static_gtfs": "https://emerygoround.com/data/emerygoround-ca-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2225",
+        "2226",
+        "2227"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 13269,
+            "ok": true,
+            "entities": 18,
+            "vehicle_positions": 0,
+            "trip_updates": 18,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 905,
+            "ok": true,
+            "entities": 6,
+            "vehicle_positions": 6,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 37.83079,
+              "lon": -122.27507
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "bay-mountain-view-transportation-management-association-mvgo",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "Mountain View Transportation Management Association (MVgo)",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://mtma.tripshot.com/v1/gtfs/realtime/feed/mvgo?types=TripUpdate",
+        "vehicle_positions": "https://mtma.tripshot.com/v1/gtfs/realtime/feed/mvgo?types=VehiclePosition",
+        "alerts": "https://mtma.tripshot.com/v1/gtfs/realtime/feed/mvgo?types=Alert"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.111623478335,
+        37.387655512462,
+        -122.047760594783,
+        37.4314288965063
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 46.5,
+      "static_gtfs": "https://mvgo.org/data/gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2109",
+        "2110",
+        "2111"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 245,
+            "ok": true,
+            "entities": 2,
+            "vehicle_positions": 0,
+            "trip_updates": 2,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 161,
+            "ok": true,
+            "entities": 1,
+            "vehicle_positions": 1,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 37.3663,
+              "lon": -121.8987
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "bay-san-francisco-bay-ferry",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "San Francisco Bay Ferry",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://api.goswift.ly/real-time/sfbay-ferry/gtfs-rt-alerts/v2",
+        "trip_updates": "https://api.goswift.ly/real-time/sfbay-ferry/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/sfbay-ferry/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/api-key"
+      },
+      "bbox": [
+        -122.41209,
+        37.662676,
+        -122.25692,
+        38.10127
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 10.7,
+      "static_gtfs": "https://gtfs.sanfranciscobayferry.com/gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3616",
+        "3617",
+        "3618"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "bay-san-francisco-municipal-transportation-agency-sfmta-muni",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "San Francisco Municipal Transportation Agency (SFMTA - Muni)",
+      "region": "US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://api.511.org/transit/vehiclepositions?agency=SF",
+        "alerts": "http://api.511.org/transit/servicealerts?agency=SF",
+        "trip_updates": "http://api.511.org/transit/tripupdates?agency=SF"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "api_key",
+        "signup": "https://511.org/open-data/token"
+      },
+      "bbox": null,
+      "assigned_by": "alias",
+      "km_from_metro_center": null,
+      "static_gtfs": "https://muni-gtfs.apps.sfmta.com/data/muni_gtfs-current.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1843",
+        "1844",
+        "1845"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "bay-santa-clara-valley-transportation-authority-vta",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "Santa Clara Valley Transportation Authority (VTA)",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/vta/gtfs-rt-trip-updates/",
+        "vehicle_positions": "https://api.goswift.ly/real-time/vta/gtfs-rt-vehicle-positions/"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -122.173639,
+        36.974922,
+        -121.549029,
+        37.458086
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 74.2,
+      "static_gtfs": "https://gtfs.vta.org/gtfs_vta.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1742",
+        "1743"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "bay-sonoma-marin-area-rail-transit-smart",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "Sonoma-Marin Area Rail Transit (SMART)",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.511.org/transit/tripupdates?agency=SA",
+        "vehicle_positions": "https://api.511.org/transit/vehiclepositions?agency=SA"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "api_key",
+        "signup": "https://511.org/open-data/token"
+      },
+      "bbox": [
+        -122.784085789652,
+        37.94781,
+        -122.51248,
+        38.5098222070014
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 58.1,
+      "static_gtfs": "http://api.511.org/transit/datafeeds?operator_id=SA",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3223",
+        "3224"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "bay-tri-delta-transit",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "Tri Delta Transit",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.511.org/transit/tripupdates?agency=3D",
+        "vehicle_positions": "https://api.511.org/transit/vehiclepositions?agency=3D",
+        "alerts": "https://api.511.org/transit/servicealerts?agency=3D"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "api_key",
+        "signup": "https://511.org/open-data/token"
+      },
+      "bbox": [
+        -122.139478,
+        37.895701,
+        -121.6914,
+        38.039856
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 36.3,
+      "static_gtfs": "http://api.511.org/transit/datafeeds?operator_id=3D",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1975",
+        "1976",
+        "1977"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "bay-vine-transit",
+      "metro": "bay",
+      "city": "Bay Area",
+      "name": "VINE Transit",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/napa-valley/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/napa-valley/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -122.579754889011,
+        37.925323,
+        -122.041518688202,
+        38.583539
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 50.7,
+      "static_gtfs": "https://data.trilliumtransit.com/gtfs/vinetransit-ca-us/vinetransit-ca-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1522",
+        "1523"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "boston-massachusetts-bay-transportation-authority-mbta",
+      "metro": "boston",
+      "city": "Boston",
+      "name": "Massachusetts Bay Transportation Authority (MBTA)",
+      "region": "Massachusetts, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://cdn.mbta.com/realtime/VehiclePositions.pb",
+        "alerts": "https://cdn.mbta.com/realtime/Alerts.pb",
+        "trip_updates": "https://cdn.mbta.com/realtime/TripUpdates.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -71.848488,
+        41.581289,
+        -70.276583,
+        42.797837
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 19.0,
+      "static_gtfs": "https://cdn.mbta.com/MBTA_GTFS.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1602",
+        "1603",
+        "1604"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 211659,
+            "ok": true,
+            "entities": 93,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 93
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 544843,
+            "ok": true,
+            "entities": 1256,
+            "vehicle_positions": 0,
+            "trip_updates": 1256,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 39466,
+            "ok": true,
+            "entities": 332,
+            "vehicle_positions": 332,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 42.42476,
+              "lon": -71.08866
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "boston-merrimack-valley-regional-transit-authority-mvrta",
+      "metro": "boston",
+      "city": "Boston",
+      "name": "Merrimack Valley Regional Transit Authority (MVRTA)",
+      "region": "Massachusetts, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.goswift.ly/real-time/massdot-mvrta/gtfs-rt-vehicle-positions",
+        "trip_updates": "https://api.goswift.ly/real-time/massdot-mvrta/gtfs-rt-trip-updates"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -71.313978406335,
+        42.349565,
+        -70.8103630809593,
+        42.9102540306502
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 30.0,
+      "static_gtfs": "http://data.trilliumtransit.com/gtfs/merrimackvalley-ma-us/merrimackvalley-ma-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1516",
+        "1517"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "calgary-calgary-transit",
+      "metro": "calgary",
+      "city": "Calgary",
+      "name": "Calgary Transit",
+      "region": "Alberta, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://transitdata.calgary.ca/ctransit/vehiclepositions.pb",
+        "alerts": "http://transitdata.calgary.ca/ctransit/alerts.pb",
+        "trip_updates": "http://transitdata.calgary.ca/ctransit/tripupdates.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -114.269483,
+        50.854661,
+        -113.821508,
+        51.184083
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 3.8,
+      "static_gtfs": "https://data.calgary.ca/download/npk7-z3bj/application%2Fzip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1420",
+        "1421",
+        "1422"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "us-il-cta-bus",
+      "metro": "chicago",
+      "name": "CTA Bus",
+      "protocol": "bustime",
+      "feeds": {
+        "vehicle_positions": "https://www.ctabustracker.com/bustime/api/v2/getvehicles?format=json"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://www.transitchicago.com/developers/bustracker/"
+      },
+      "note": "BusTime v2. 10,000 requests/day/key. rt= or vid= required per call, so viewport fan-out costs quota.",
+      "city": "Chicago",
+      "region": "",
+      "bbox": null,
+      "static_gtfs": null,
+      "source": "curated",
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "bustime adapter not implemented in the prober"
+      }
+    },
+    {
+      "id": "us-il-cta-rail",
+      "metro": "chicago",
+      "name": "CTA Train Tracker",
+      "protocol": "ttpositions",
+      "feeds": {
+        "vehicle_positions": "https://lapi.transitchicago.com/api/1.0/ttpositions.aspx"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://www.transitchicago.com/developers/traintrackerapply/"
+      },
+      "note": "Separate key from the bus API. XML. rt= takes a comma list of the eight lines.",
+      "city": "Chicago",
+      "region": "",
+      "bbox": null,
+      "static_gtfs": null,
+      "source": "curated",
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "ttpositions adapter not implemented in the prober"
+      }
+    },
+    {
+      "id": "chicago-metra",
+      "metro": "chicago",
+      "city": "Chicago",
+      "name": "Metra",
+      "region": "Illinois, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://gtfspublic.metrarr.com/gtfs/public/alerts",
+        "trip_updates": "https://gtfspublic.metrarr.com/gtfs/public/tripupdates",
+        "vehicle_positions": "https://gtfspublic.metrarr.com/gtfs/public/positions"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "api_token",
+        "signup": "https://metra.com/developers"
+      },
+      "bbox": [
+        -88.6175,
+        41.4183333,
+        -87.5477778,
+        42.5858333
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 39.8,
+      "static_gtfs": "https://schedules.metrarail.com/gtfs/schedule.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3351",
+        "3352",
+        "3353"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "chicago-south-bend-public-transportation-corporation",
+      "metro": "chicago",
+      "city": "Chicago",
+      "name": "South Bend Public Transportation Corporation",
+      "region": "Indiana, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://passio3.com/transpo/passioTransit/gtfs/realtime/serviceAlerts",
+        "trip_updates": "https://passio3.com/transpo/passioTransit/gtfs/realtime/tripUpdates",
+        "vehicle_positions": "https://passio3.com/transpo/passioTransit/gtfs/realtime/vehiclePositions"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -87.6230556,
+        41.597858,
+        -86.310951,
+        41.8841667
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 57.1,
+      "static_gtfs": "http://www.mysouthshoreline.com/google/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3075",
+        "3076",
+        "3077"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 421,
+            "ok": true,
+            "entities": 1,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 1
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 1190,
+            "ok": true,
+            "entities": 3,
+            "vehicle_positions": 0,
+            "trip_updates": 3,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          }
+        }
+      }
+    },
+    {
+      "id": "cleveland-greater-cleveland-regional-transit-authority-gcrta",
+      "metro": "cleveland",
+      "city": "Cleveland",
+      "name": "Greater Cleveland Regional Transit Authority (GCRTA)",
+      "region": "Ohio, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://gtfs-rt.gcrta.vontascloud.com/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "trip_updates": "https://gtfs-rt.gcrta.vontascloud.com/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
+        "alerts": "https://gtfs-rt.gcrta.vontascloud.com/TMGTFSRealTimeWebService/Alert/Alerts.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -81.96736,
+        41.227828,
+        -81.437811,
+        41.637051
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 7.6,
+      "static_gtfs": "https://www.riderta.com/sites/default/files/gtfs/latest/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3410",
+        "3411",
+        "3413"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 47603,
+            "ok": true,
+            "entities": 66,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 66
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 423932,
+            "ok": true,
+            "entities": 162,
+            "vehicle_positions": 0,
+            "trip_updates": 162,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 14686,
+            "ok": true,
+            "entities": 233,
+            "vehicle_positions": 233,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 41.53166,
+              "lon": -81.58625
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "columbus-central-ohio-transit-authority",
+      "metro": "columbus",
+      "city": "Columbus",
+      "name": "Central Ohio Transit Authority",
+      "region": "Ohio, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://realtime.cota.com/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "alerts": "http://realtime.cota.com/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+        "trip_updates": "http://realtime.cota.com/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -83.162655,
+        39.830132,
+        -82.771726,
+        40.150499
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 4.3,
+      "static_gtfs": "http://www.cota.com/data/cota.gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1430",
+        "1431",
+        "1432"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "dallas-denton-county-transportation-authority",
+      "metro": "dallas",
+      "city": "Dallas",
+      "name": "Denton County Transportation Authority",
+      "region": "Texas, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://api.transitime.org/api/v1/key/dca04420/agency/dcta/command/gtfs-rt/vehiclePositions?format=bin",
+        "trip_updates": "http://api.transitime.org/api/v1/key/dca04420/agency/dcta/command/gtfs-rt/tripUpdates?format=bin"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -97.318639869811,
+        32.9219927592917,
+        -96.926476,
+        33.254102116153
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 45.6,
+      "static_gtfs": "http://trilliumtransit.com/transit_feeds/dentoncounty-tx-us/dentoncounty-tx-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1456",
+        "1457"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "denver-regional-transportation-district-rtd",
+      "metro": "denver",
+      "city": "Denver",
+      "name": "Regional Transportation District (RTD)",
+      "region": "Colorado, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://www.rtd-denver.com/files/gtfs-rt/TripUpdate.pb",
+        "alerts": "https://www.rtd-denver.com/files/gtfs-rt/Alerts.pb",
+        "vehicle_positions": "https://www.rtd-denver.com/files/gtfs-rt/VehiclePosition.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -105.584149,
+        39.456877,
+        -104.669533,
+        40.206556
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 15.5,
+      "static_gtfs": "https://www.rtd-denver.com/files/gtfs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1676",
+        "1677",
+        "1678"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 52542,
+            "ok": true,
+            "entities": 88,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 88
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 291166,
+            "ok": true,
+            "entities": 350,
+            "vehicle_positions": 0,
+            "trip_updates": 350,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 27023,
+            "ok": true,
+            "entities": 314,
+            "vehicle_positions": 314,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 40.0166,
+              "lon": -105.24904
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "denver-via-mobility",
+      "metro": "denver",
+      "city": "Denver",
+      "name": "Via Mobility",
+      "region": "Colorado, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://passio3.com/viaboulder/passioTransit/gtfs/realtime/serviceAlerts",
+        "trip_updates": "https://passio3.com/viaboulder/passioTransit/gtfs/realtime/tripUpdates",
+        "vehicle_positions": "https://passio3.com/viaboulder/passioTransit/gtfs/realtime/vehiclePositions"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -105.594805,
+        39.930438,
+        -105.16944,
+        40.0633309480155
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 44.0,
+      "static_gtfs": "https://passio3.com/viaboulder/passioTransit/gtfs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2396",
+        "2397",
+        "2398"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 3591,
+            "ok": true,
+            "entities": 8,
+            "vehicle_positions": 0,
+            "trip_updates": 8,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 390,
+            "ok": true,
+            "entities": 5,
+            "vehicle_positions": 5,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 40.02713,
+              "lon": -105.21262
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "detroit-qline-detroit",
+      "metro": "detroit",
+      "city": "Detroit",
+      "name": "Qline Detroit",
+      "region": "Michigan, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.goswift.ly/real-time/detroit-m1-rail/gtfs-rt-vehicle-positions",
+        "alerts": "https://api.goswift.ly/real-time/detroit-m1-rail/gtfs-rt-alerts/",
+        "trip_updates": "https://api.goswift.ly/real-time/detroit-m1-rail/gtfs-rt-trip-updates"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -83.0735324639556,
+        42.32981,
+        -83.045533,
+        42.3706148199718
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 2.4,
+      "static_gtfs": "http://data.trilliumtransit.com/gtfs/qline-mi-us/qline-mi-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1571",
+        "1572",
+        "1573"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "detroit-suburban-mobility-authority-for-regional-transit-smart",
+      "metro": "detroit",
+      "city": "Detroit",
+      "name": "Suburban Mobility Authority for Regional Transit (SMART)",
+      "region": "Michigan, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.goswift.ly/real-time/detroit-smartbus/gtfs-rt-vehicle-positions",
+        "alerts": "https://api.goswift.ly/real-time/detroit-smartbus/gtfs-rt-alerts/",
+        "trip_updates": "https://api.goswift.ly/real-time/detroit-smartbus/gtfs-rt-trip-updates"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -83.436741,
+        42.116304,
+        -82.832411,
+        42.70713
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 11.4,
+      "static_gtfs": "https://apps1.smartbus.org/gtfs/smart_gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1442",
+        "1443",
+        "1444"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "edmonton-edmonton-transit-system",
+      "metro": "edmonton",
+      "city": "Edmonton",
+      "name": "Edmonton Transit System",
+      "region": "Alberta, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+        "alerts": "http://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+        "trip_updates": "http://gtfs.edmonton.ca/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -113.934884,
+        53.302688,
+        -113.218139,
+        53.704407
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 7.7,
+      "static_gtfs": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/GTFS/GTFS.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1496",
+        "1497",
+        "1498"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "honolulu-thebus",
+      "metro": "honolulu",
+      "city": "Honolulu",
+      "name": "TheBus",
+      "region": "Hawaii, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.goswift.ly/real-time/thebus/gtfs-rt-vehicle-positions",
+        "trip_updates": "https://api.goswift.ly/real-time/thebus/gtfs-rt-trip-updates"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -158.228463,
+        21.255957,
+        -157.662429,
+        21.70327
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 20.8,
+      "static_gtfs": "http://webapps.thebus.org/transitdata/Production/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1518",
+        "1519"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "kansascity-kansas-city-area-transportation-authority-kcata",
+      "metro": "kansascity",
+      "city": "Kansas City",
+      "name": "Kansas City Area Transportation Authority (KCATA)",
+      "region": "Missouri, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/kcata/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/kcata/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -95.262773,
+        38.767456,
+        -94.27259,
+        39.30926
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 17.6,
+      "static_gtfs": "https://ridekc.org/static-gtfs",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1684",
+        "1685"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "lasvegas-regional-transportation-commission-of-southern-nevada-r",
+      "metro": "lasvegas",
+      "city": "Las Vegas",
+      "name": "Regional Transportation Commission of Southern Nevada (RTC)",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/las-vegas-rtc/gtfs-rt-trip-updates",
+        "alerts": "https://api.goswift.ly/real-time/las-vegas-rtc/gtfs-rt-alerts/",
+        "vehicle_positions": "https://api.goswift.ly/real-time/las-vegas-rtc/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -115.331538,
+        35.960432,
+        -114.825897,
+        36.314247
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 6.6,
+      "static_gtfs": "http://rtcws.rtcsnv.com/g/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1666",
+        "1667",
+        "1668"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "la-beach-cities-transit",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "Beach Cities Transit",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://redondobeachbct.com/gtfs-rt/tripupdates",
+        "alerts": "https://redondobeachbct.com/gtfs-rt/alerts",
+        "vehicle_positions": "https://redondobeachbct.com/gtfs-rt/vehiclepositions"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -118.417662,
+        33.816115,
+        -118.352743,
+        33.949355
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 22.9,
+      "static_gtfs": "https://www.redondo.org/civicax/filebank/blobdload.aspx?BlobID=33555",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1564",
+        "1565",
+        "1566"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 5613,
+            "ok": true,
+            "entities": 4,
+            "vehicle_positions": 0,
+            "trip_updates": 4,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 625,
+            "ok": true,
+            "entities": 5,
+            "vehicle_positions": 5,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 33.86802,
+              "lon": -118.35686
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "la-big-blue-bus",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "Big Blue Bus",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://gtfs.bigbluebus.com/vehiclepositions.bin",
+        "alerts": "http://gtfs.bigbluebus.com/alerts.bin",
+        "trip_updates": "http://gtfs.bigbluebus.com/tripupdates.bin"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -118.549205,
+        33.929498,
+        -118.237266,
+        34.075669
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 15.1,
+      "static_gtfs": "http://gtfs.bigbluebus.com/current.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1436",
+        "1437",
+        "1438"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "la-commerce-municipal-bus-lines",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "Commerce Municipal Bus Lines",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://citycommbus.com/gtfs-rt/vehiclepositions",
+        "trip_updates": "https://citycommbus.com/gtfs-rt/tripupdates",
+        "alerts": "https://citycommbus.com/gtfs-rt/alerts"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -118.264252,
+        33.965568,
+        -118.127642,
+        34.063075
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 5.7,
+      "static_gtfs": "https://citycommbus.com/gtfs",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1794",
+        "1795",
+        "1796"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 4395,
+            "ok": true,
+            "entities": 7,
+            "vehicle_positions": 0,
+            "trip_updates": 7,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 672,
+            "ok": true,
+            "entities": 7,
+            "vehicle_positions": 7,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 34.01743,
+              "lon": -118.14968
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "la-foothill-transit",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "Foothill Transit",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://foothill_3rdparty.rideralerts.com/myStop/GTFS-Realtime.ashx?&Type=Alert",
+        "vehicle_positions": "https://foothill_3rdparty.rideralerts.com/myStop/GTFS-Realtime.ashx?&Type=VehiclePosition&serverid=0",
+        "trip_updates": "https://foothill_3rdparty.rideralerts.com/myStop/GTFS-Realtime.ashx?&Type=TripUpdate"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -118.267203,
+        33.91615,
+        -117.690366,
+        34.151565
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 24.1,
+      "static_gtfs": "https://foothilltransit.rideralerts.com/myStop/GTFS-Zip.ashx",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2228",
+        "2229",
+        "2230"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": null,
+            "bytes": 0,
+            "ok": false,
+            "reason": "error:URLError:<urlopen error Tunnel connection failed: 400 Bad Request>"
+          },
+          "trip_updates": {
+            "status": null,
+            "bytes": 0,
+            "ok": false,
+            "reason": "error:URLError:<urlopen error Tunnel connection failed: 400 Bad Request>"
+          },
+          "vehicle_positions": {
+            "status": null,
+            "bytes": 0,
+            "ok": false,
+            "reason": "error:URLError:<urlopen error Tunnel connection failed: 400 Bad Request>"
+          }
+        }
+      }
+    },
+    {
+      "id": "la-la-metro",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "LA Metro",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.goswift.ly/real-time/lametro/gtfs-rt-vehicle-positions",
+        "trip_updates": "https://api.goswift.ly/real-time/lametro/gtfs-rt-trip-updates"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -118.49189,
+        33.76804,
+        -117.89085,
+        34.16906
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 10.1,
+      "static_gtfs": "https://gitlab.com/LACMTA/gtfs_rail/raw/master/gtfs_rail.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1574",
+        "1575"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "la-metrolink",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "MetroLink",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://cdn.simplifytransit.com/metrolink/alerts/service-alerts.pb",
+        "trip_updates": "https://metrolink-gtfsrt.gbsdigital.us/feed/gtfsrt-trips",
+        "vehicle_positions": "https://metrolink-gtfsrt.gbsdigital.us/feed/gtfsrt-vehicles"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "X-Api-Key",
+        "signup": "https://metrolinktrains.com/about/gtfs/gtfs-rt-access/"
+      },
+      "bbox": [
+        -119.205025,
+        33.192554,
+        -117.205711,
+        34.696579
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 12.2,
+      "static_gtfs": "https://metrolinktrains.com/globalassets/about/gtfs/gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2891",
+        "2892",
+        "2893"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "la-montebello-bus-lines",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "Montebello Bus Lines",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://mbl.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+        "vehicle_positions": "https://mbl.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "trip_updates": "https://mbl.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -118.266356,
+        33.891737,
+        -117.994749,
+        34.11098
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 11.4,
+      "static_gtfs": "https://mbl.rideralerts.com/infopoint/gtfs-zip.ashx",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2217",
+        "2218",
+        "2219"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 783,
+            "ok": true,
+            "entities": 5,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 5
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 68622,
+            "ok": true,
+            "entities": 53,
+            "vehicle_positions": 0,
+            "trip_updates": 53,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 2616,
+            "ok": true,
+            "entities": 29,
+            "vehicle_positions": 29,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 33.98785,
+              "lon": -118.06087
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "la-orange-county-transportation-authority-octa",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "Orange County Transportation Authority (OCTA)",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.octa.net/GTFSRealTime/protoBuf/tripupdates.aspx",
+        "alerts": "http://api.octa.net/GTFSRealTime/protoBuf/servicealerts.aspx",
+        "vehicle_positions": "http://api.octa.net/GTFSRealTime/protoBuf/VehiclePositions.aspx"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -118.11913,
+        33.39627,
+        -117.57766,
+        33.93947
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 55.8,
+      "static_gtfs": "https://www.octa.net/current/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1641",
+        "1642",
+        "1643"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 18152,
+            "ok": true,
+            "entities": 185,
+            "vehicle_positions": 0,
+            "trip_updates": 185,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "la-pasadena-transit",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "Pasadena Transit",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "http://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+        "trip_updates": "http://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -118.185589,
+        34.127464,
+        -118.068852,
+        34.197933
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 16.3,
+      "static_gtfs": "http://rt.pasadenatransit.net/rtt/public/utility/gtfs.aspx",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1654",
+        "1655"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "la-spirit-bus",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "Spirit Bus",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://passio3.com/montereyp/passioTransit/gtfs/realtime/tripUpdates",
+        "vehicle_positions": "https://passio3.com/montereyp/passioTransit/gtfs/realtime/vehiclePositions",
+        "alerts": "https://passio3.com/montereyp/passioTransit/gtfs/realtime/serviceAlerts"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -118.168829564,
+        34.035095427,
+        -118.108725112,
+        34.0697248
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 9.3,
+      "static_gtfs": "https://passio3.com/montereyp/passioTransit/gtfs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2220",
+        "2221",
+        "2222"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 1541,
+            "ok": true,
+            "entities": 4,
+            "vehicle_positions": 0,
+            "trip_updates": 4,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 166,
+            "ok": true,
+            "entities": 2,
+            "vehicle_positions": 2,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 34.08726,
+              "lon": -118.05322
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "la-thousand-oaks-transit",
+      "metro": "la",
+      "city": "Los Angeles",
+      "name": "Thousand Oaks Transit",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/thousandoaks-ca-us/service_alerts.proto"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -118.981959,
+        34.021383769332,
+        -118.815668825,
+        34.285345
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 61.7,
+      "static_gtfs": "http://data.trilliumtransit.com/gtfs/thousandoaks-ca-us/thousandoaks-ca-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1689"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "miami-broward-county-transit",
+      "metro": "miami",
+      "city": "Miami",
+      "name": "Broward County Transit",
+      "region": "Florida, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://myride2.broward.org/gtfsrealtime/api/vehiclepositions",
+        "alerts": "https://myride2.broward.org/gtfsrealtime/api/alerts",
+        "trip_updates": "https://myride2.broward.org/gtfsrealtime/api/trips"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -80.428505,
+        25.761776,
+        -80.075905,
+        26.350899
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 32.4,
+      "static_gtfs": "https://www.arcgis.com/sharing/rest/content/items/acd9791dc1fd49a8aaeaab261dd61b89/data",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3475",
+        "3476",
+        "3524"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 1587,
+            "ok": true,
+            "entities": 1,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 1
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 70808,
+            "ok": true,
+            "entities": 83,
+            "vehicle_positions": 0,
+            "trip_updates": 83,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 9843,
+            "ok": true,
+            "entities": 75,
+            "vehicle_positions": 75,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 26.09707,
+              "lon": -80.1366
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "miami-miami-dade-transit",
+      "metro": "miami",
+      "city": "Miami",
+      "name": "Miami Dade Transit",
+      "region": "Florida, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/miami/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/miami/gtfs-rt-vehicle-positions/"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -81.075723,
+        24.71614,
+        -80.12016,
+        26.123095
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 56.5,
+      "static_gtfs": "http://www.miamidade.gov/transit/googletransit/current/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1738",
+        "1739"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "miami-south-florida-regional-transportation-authority-tri-rail",
+      "metro": "miami",
+      "city": "Miami",
+      "name": "South Florida Regional Transportation Authority (Tri-Rail)",
+      "region": "Florida, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://gtfsr.tri-rail.com/download.aspx?file=trip_updates.pb",
+        "alerts": "https://gtfsr.tri-rail.com/download.aspx?file=alerts.pb",
+        "vehicle_positions": "https://gtfsr.tri-rail.com/download.aspx?file=position_updates.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -80.2596206665,
+        25.7959403992,
+        -80.062538147,
+        26.7587432861
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 56.5,
+      "static_gtfs": "https://gtfs.tri-rail.com/gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3672",
+        "3673",
+        "3674"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 80,
+            "ok": true,
+            "entities": 1,
+            "vehicle_positions": 0,
+            "trip_updates": 1,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 94,
+            "ok": true,
+            "entities": 1,
+            "vehicle_positions": 1,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 26.45401,
+              "lon": -80.09093
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "milwaukee-milwaukee-county-transit-system-mcts",
+      "metro": "milwaukee",
+      "city": "Milwaukee",
+      "name": "Milwaukee County Transit System (MCTS)",
+      "region": "Wisconsin, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://realtime.ridemcts.com/gtfsrt/trips",
+        "alerts": "https://realtime.ridemcts.com/gtfsrt/alerts",
+        "vehicle_positions": "https://realtime.ridemcts.com/gtfsrt/vehicles"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -88.1150233,
+        42.8707516,
+        -87.84947,
+        43.3841549
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 11.4,
+      "static_gtfs": "https://kamino.mcts.org/gtfs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2128",
+        "2129",
+        "2130"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:18+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 2615,
+            "ok": true,
+            "entities": 6,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 6
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 231839,
+            "ok": true,
+            "entities": 223,
+            "vehicle_positions": 0,
+            "trip_updates": 148,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 6801,
+            "ok": true,
+            "entities": 109,
+            "vehicle_positions": 109,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 43.17122,
+              "lon": -88.00445
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "msp-metro-transit",
+      "metro": "msp",
+      "city": "Minneapolis",
+      "name": "Metro Transit",
+      "region": "Minnesota, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://svc.metrotransit.org/mtgtfs/tripupdates.pb",
+        "alerts": "https://svc.metrotransit.org/mtgtfs/alerts.pb",
+        "vehicle_positions": "https://svc.metrotransit.org/mtgtfs/vehiclepositions.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -94.157367,
+        44.725492,
+        -92.805903,
+        45.560123
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 24.6,
+      "static_gtfs": "https://svc.metrotransit.org/mtgtfs/gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1681",
+        "1682",
+        "1683"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 61353,
+            "ok": true,
+            "entities": 85,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 85
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 372019,
+            "ok": true,
+            "entities": 375,
+            "vehicle_positions": 0,
+            "trip_updates": 375,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 29208,
+            "ok": true,
+            "entities": 338,
+            "vehicle_positions": 338,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 44.97808,
+              "lon": -93.27129
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "msp-minnesota-valley-transit-authority",
+      "metro": "msp",
+      "city": "Minneapolis",
+      "name": "Minnesota Valley Transit Authority",
+      "region": "Minnesota, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://srv.mvta.com/infoPoint/GTFS-realtime.ashx?Type=VehiclePosition"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -93.554253,
+        44.688092,
+        -93.080275,
+        44.982204
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 16.5,
+      "static_gtfs": "http://srv.mvta.com/InfoPoint/GTFS-Zip.ashx",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1969"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "vehicle_positions": {
+            "status": 404,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "msp-university-of-minnesota",
+      "metro": "msp",
+      "city": "Minneapolis",
+      "name": "University of Minnesota",
+      "region": "Minnesota, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://data.peaktransit.com/gtfsrt/88/ServiceAlert.pb",
+        "trip_updates": "https://data.peaktransit.com/gtfsrt/88/TripUpdate.pb",
+        "vehicle_positions": "https://data.peaktransit.com/gtfsrt/88/VehiclePosition.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -94.157367,
+        44.725492,
+        -92.805903,
+        45.560123
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 24.6,
+      "static_gtfs": "https://svc.metrotransit.org/mtgtfs/gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3526",
+        "3527",
+        "3528"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 761,
+            "ok": true,
+            "entities": 4,
+            "vehicle_positions": 0,
+            "trip_updates": 4,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 412,
+            "ok": true,
+            "entities": 5,
+            "vehicle_positions": 5,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 44.98453,
+              "lon": -93.1861
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "montreal-exo",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://exo.chrono-saeiv.com/api/opendata/v1/TRAINS/alert",
+        "trip_updates": "https://exo.chrono-saeiv.com/api/opendata/v1/TRAINS/tripupdate",
+        "vehicle_positions": "https://exo.chrono-saeiv.com/api/opendata/v1/TRAINS/vehicleposition"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -74.140935,
+        45.360651,
+        -73.1785,
+        45.773179
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 10.2,
+      "static_gtfs": "https://exo.quebec/xdata/trains/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3015",
+        "3016",
+        "3017"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-chambly-richelieu-carignan",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo Chambly-Richelieu-Carignan",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://exo.chrono-saeiv.com/api/opendata/v1/CITCRC/alert",
+        "trip_updates": "https://exo.chrono-saeiv.com/api/opendata/v1/CITCRC/tripupdate",
+        "vehicle_positions": "https://exo.chrono-saeiv.com/api/opendata/v1/CITCRC/vehicleposition"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -73.566033,
+        45.297053,
+        -73.143402,
+        45.540842
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 19.1,
+      "static_gtfs": "https://exo.quebec/xdata/citcrc/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3024",
+        "3025",
+        "3026"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-haut-saint-laurent",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo Haut-Saint-Laurent",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://opendata.exo.quebec/ServiceGTFSR/TripUpdate.pb?agency=CITHSL",
+        "alerts": "https://opendata.exo.quebec/ServiceGTFSR/Alert.pb?agency=CITHSL",
+        "vehicle_positions": "https://opendata.exo.quebec/ServiceGTFSR/VehiclePosition.pb?agency=CITHSL"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -73.811902,
+        45.235,
+        -73.564724,
+        45.498306
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 17.5,
+      "static_gtfs": "https://exo.quebec/xdata/cithsl/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1366",
+        "1367",
+        "1368"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-l-assomption",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo L'Assomption",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://exo.chrono-saeiv.com/api/opendata/v1/MRCLASSO/alert",
+        "trip_updates": "https://exo.chrono-saeiv.com/api/opendata/v1/MRCLASSO/tripupdate",
+        "vehicle_positions": "https://exo.chrono-saeiv.com/api/opendata/v1/MRCLASSO/vehicleposition"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -73.539828,
+        45.589483,
+        -73.277404,
+        45.901438
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 30.0,
+      "static_gtfs": "https://exo.quebec/xdata/mrclasso/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3009",
+        "3010",
+        "3011"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-la-presqu-île",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo La Presqu'île",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://exo.chrono-saeiv.com/api/opendata/v1/CITPI/tripupdate",
+        "vehicle_positions": "https://exo.chrono-saeiv.com/api/opendata/v1/CITPI/vehicleposition",
+        "alerts": "https://exo.chrono-saeiv.com/api/opendata/v1/CITPI/alert"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -74.315165,
+        45.350844,
+        -73.682942,
+        45.513436
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 34.3,
+      "static_gtfs": "https://exo.quebec/xdata/citpi/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2998",
+        "2999",
+        "3030"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-laurentides",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo Laurentides",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://exo.chrono-saeiv.com/api/opendata/v1/CITLA/alert",
+        "trip_updates": "https://exo.chrono-saeiv.com/api/opendata/v1/CITLA/tripupdate",
+        "vehicle_positions": "https://exo.chrono-saeiv.com/api/opendata/v1/CITLA/vehicleposition"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -74.206726,
+        45.460471,
+        -73.56419,
+        45.813779
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 28.9,
+      "static_gtfs": "https://exo.quebec/xdata/citla/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3027",
+        "3028",
+        "3029"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-le-richelain-et-roussillon",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo Le Richelain et Roussillon",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://opendata.exo.quebec/ServiceGTFSR/Alert.pb?agency=LRRS",
+        "trip_updates": "https://opendata.exo.quebec/ServiceGTFSR/TripUpdate.pb?agency=LRRS",
+        "vehicle_positions": "https://opendata.exo.quebec/ServiceGTFSR/VehiclePosition.pb?agency=LRRS"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -73.649157,
+        45.347647,
+        -73.387584,
+        45.541144
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 7.4,
+      "static_gtfs": "https://exo.quebec/xdata/lrrs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3021",
+        "3022",
+        "3023"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-sorel-varennes",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo Sorel-Varennes",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://exo.chrono-saeiv.com/api/opendata/v1/CITSV/alert",
+        "trip_updates": "https://exo.chrono-saeiv.com/api/opendata/v1/CITSV/tripupdate",
+        "vehicle_positions": "https://exo.chrono-saeiv.com/api/opendata/v1/CITSV/vehicleposition"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -73.540802,
+        45.524297,
+        -73.084444,
+        46.046225
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 37.5,
+      "static_gtfs": "https://exo.quebec/xdata/citsv/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3000",
+        "3001",
+        "3002"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-sud-ouest",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo Sud-ouest",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://exo.chrono-saeiv.com/api/opendata/v1/CITSO/alert",
+        "trip_updates": "https://exo.chrono-saeiv.com/api/opendata/v1/CITSO/tripupdate",
+        "vehicle_positions": "https://exo.chrono-saeiv.com/api/opendata/v1/CITSO/vehicleposition"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -74.132096,
+        45.251963,
+        -73.564442,
+        45.4981
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 25.8,
+      "static_gtfs": "https://exo.quebec/xdata/citso/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3003",
+        "3004",
+        "3005"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-terrebonne-mascouche",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo Terrebonne-Mascouche",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://exo.chrono-saeiv.com/api/opendata/v1/MRCLM/alert",
+        "trip_updates": "https://exo.chrono-saeiv.com/api/opendata/v1/MRCLM/tripupdate",
+        "vehicle_positions": "https://exo.chrono-saeiv.com/api/opendata/v1/MRCLM/vehicleposition"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -73.842682,
+        45.5542,
+        -73.498242,
+        45.80231
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 21.3,
+      "static_gtfs": "https://exo.quebec/xdata/mrclm/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3012",
+        "3013",
+        "3014"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-vallée-du-richelieu",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo Vallée du Richelieu",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://exo.chrono-saeiv.com/api/opendata/v1/CITVR/alert",
+        "trip_updates": "https://exo.chrono-saeiv.com/api/opendata/v1/CITVR/tripupdate",
+        "vehicle_positions": "https://exo.chrono-saeiv.com/api/opendata/v1/CITVR/vehicleposition"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -73.564192,
+        45.496375,
+        -72.88893,
+        45.652233
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 28.0,
+      "static_gtfs": "https://exo.quebec/xdata/citvr/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3006",
+        "3007",
+        "3008"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-exo-ville-de-sainte-julie",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "Exo Ville de Sainte-Julie",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://opendata.exo.quebec/ServiceGTFSR/Alert.pb?agency=OMITSJU",
+        "trip_updates": "https://opendata.exo.quebec/ServiceGTFSR/TripUpdate.pb?agency=OMITSJU",
+        "vehicle_positions": "https://opendata.exo.quebec/ServiceGTFSR/VehiclePosition.pb?agency=OMITSJU"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "token",
+        "signup": "https://exo.quebec/fr/a-propos/donnees-ouvertes/FormulaireDemandeAcces"
+      },
+      "bbox": [
+        -73.56448,
+        45.497418,
+        -73.288934,
+        45.63169
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 13.3,
+      "static_gtfs": "https://exo.quebec/xdata/omitsju/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3018",
+        "3019",
+        "3020"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "montreal-stm",
+      "metro": "montreal",
+      "city": "Montréal",
+      "name": "STM",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://api.stm.info/pub/od/i3/v2/messages/etatservice",
+        "trip_updates": "https://api.stm.info/pub/od/gtfs-rt/ic/v2/tripUpdates",
+        "vehicle_positions": "https://api.stm.info/pub/od/gtfs-rt/ic/v2/vehiclePositions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "apiKey",
+        "signup": "https://portail.developpeurs.stm.info/apihub/#/"
+      },
+      "bbox": [
+        -73.956204,
+        45.402668,
+        -73.480581,
+        45.701116
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 12.9,
+      "static_gtfs": "https://www.stm.info/sites/default/files/gtfs/gtfs_stm.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3345",
+        "3346",
+        "3347"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "nashville-nashville-mta-wego-public-transit",
+      "metro": "nashville",
+      "city": "Nashville",
+      "name": "Nashville MTA WeGo Public Transit",
+      "region": "Tennessee, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "http://transitdata.nashvillemta.org/TMGTFSRealTimeWebService/tripupdate/tripupdates.pb",
+        "alerts": "http://transitdata.nashvillemta.org/TMGTFSRealTimeWebService/alert/alerts.pb",
+        "vehicle_positions": "http://transitdata.nashvillemta.org/TMGTFSRealTimeWebService/vehicle/vehiclepositions.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -87.379122,
+        35.7416,
+        -86.29724,
+        36.525005
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 6.0,
+      "static_gtfs": "https://www.wegotransit.com/googleexport/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1620",
+        "1621",
+        "1622"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "nyc-cobblinc",
+      "metro": "nyc",
+      "city": "New York",
+      "name": "CobbLinc",
+      "region": "Georgia, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://cobb.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert&Debug=True",
+        "vehicle_positions": "https://cobb.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition&Debug=True",
+        "trip_updates": "https://cobb.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate&Debug=True"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -74.078826,
+        40.433258,
+        -73.870225,
+        41.505781
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 24.4,
+      "static_gtfs": "https://cobb.rideralerts.com/InfoPoint/GTFS-Zip.ashx",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3194",
+        "3195",
+        "3196"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 96,
+            "ok": false,
+            "reason": "not_gtfs_rt",
+            "content_type": "application/json; charset=utf-8"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 130348,
+            "ok": false,
+            "reason": "not_gtfs_rt",
+            "content_type": "application/json; charset=utf-8"
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 5473,
+            "ok": false,
+            "reason": "not_gtfs_rt",
+            "content_type": "application/json; charset=utf-8"
+          }
+        }
+      }
+    },
+    {
+      "id": "us-ny-mta-bustime",
+      "metro": "nyc",
+      "name": "MTA Bus Time (SIRI)",
+      "protocol": "siri",
+      "feeds": {
+        "vehicle_positions": "https://bustime.mta.info/api/siri/vehicle-monitoring.json"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://bustime.mta.info/wiki/Developers/Index"
+      },
+      "note": "Bus only and keyed, unlike the subway GTFS-RT which is open.",
+      "city": "New York",
+      "region": "",
+      "bbox": null,
+      "static_gtfs": null,
+      "source": "curated",
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "siri adapter not implemented in the prober"
+      }
+    },
+    {
+      "id": "nyc-metropolitan-transit-authority-mta",
+      "metro": "nyc",
+      "city": "New York",
+      "name": "Metropolitan Transit Authority (MTA)",
+      "region": "New York, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/camsys%2Fbus-alerts",
+        "vehicle_positions": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-ace",
+        "trip_updates": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-ace"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -74.016284,
+        40.566123,
+        -73.701761,
+        40.933637
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 9.3,
+      "static_gtfs": "http://web.mta.info/developers/data/busco/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1628",
+        "1629",
+        "1630",
+        "1631",
+        "1632",
+        "1633",
+        "1634",
+        "1635",
+        "1636"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 210253,
+            "ok": true,
+            "entities": 149,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 149
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 48080,
+            "ok": true,
+            "entities": 114,
+            "vehicle_positions": 57,
+            "trip_updates": 57,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 48080,
+            "ok": true,
+            "entities": 114,
+            "vehicle_positions": 57,
+            "trip_updates": 57,
+            "alerts": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "nyc-ny-waterway",
+      "metro": "nyc",
+      "city": "New York",
+      "name": "NY Waterway",
+      "region": "New York, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://nywaterway.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+        "trip_updates": "https://nywaterway.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "vehicle_positions": "https://nywaterway.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -74.078826,
+        40.433258,
+        -73.870225,
+        41.505781
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 24.4,
+      "static_gtfs": "https://nywaterway.connexionz.net/rtt/public/resource/gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3197",
+        "3198",
+        "3199",
+        "3200"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          }
+        }
+      }
+    },
+    {
+      "id": "nyc-nyc-ferry",
+      "metro": "nyc",
+      "city": "New York",
+      "name": "NYC Ferry",
+      "region": "New York, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "http://nycferry.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+        "alerts": "http://nycferry.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -74.074171,
+        40.566157,
+        -73.769134,
+        40.805455
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 8.2,
+      "static_gtfs": "http://nycferry.connexionz.net/rtt/public/utility/gtfs.aspx",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1638",
+        "1639"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "nyc-nassau-inter-county-express-nice-bus",
+      "metro": "nyc",
+      "city": "New York",
+      "name": "Nassau Inter-County Express (NICE Bus)",
+      "region": "New York, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "http://nicebus.com/downloads/gtfs/NYC_NICE.proto"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -73.829537,
+        40.585956,
+        -73.408864,
+        40.863322
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 29.7,
+      "static_gtfs": "https://www.nicebus.com/NICE/media/nicebus-gtfs/NICE_GTFS.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1623"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "nyc-staten-island-railway",
+      "metro": "nyc",
+      "city": "New York",
+      "name": "Staten Island Railway",
+      "region": "New York, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-si",
+        "trip_updates": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-si"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -74.251961,
+        40.512764,
+        -73.755405,
+        40.903125
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 5.5,
+      "static_gtfs": "http://web.mta.info/developers/data/nyct/subway/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1637"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "trip_updates": {
+            "status": 200,
+            "bytes": 6050,
+            "ok": true,
+            "entities": 16,
+            "vehicle_positions": 8,
+            "trip_updates": 8,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 6050,
+            "ok": true,
+            "entities": 16,
+            "vehicle_positions": 8,
+            "trip_updates": 8,
+            "alerts": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "ottawa-régie-intermunicipale-de-transport-des-collines-transcoll",
+      "metro": "ottawa",
+      "city": "Ottawa",
+      "name": "Régie intermunicipale de transport des Collines (Transcollines)",
+      "region": "Québec, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://67.212.79.244:8080/hermes_st_Transcollines/pb/vehiclePositions.pb",
+        "trip_updates": "http://67.212.79.244:8080/hermes_st_Transcollines/pb/tripUpdates.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -77.076473,
+        45.407263,
+        -75.617139,
+        45.919647
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 57.2,
+      "static_gtfs": "https://github.com/transcollines/gtfs/raw/master/transcollines-qc-ca.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1471",
+        "1472"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "philly-southeastern-pennsylvania-transportation-authority-septa",
+      "metro": "philly",
+      "city": "Philadelphia",
+      "name": "Southeastern Pennsylvania Transportation Authority (SEPTA)",
+      "region": "Pennsylvania, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://www3.septa.org/gtfsrt/septarail-pa-us/Service/rtServiceAlerts.pb",
+        "vehicle_positions": "https://www3.septa.org/gtfsrt/septarail-pa-us/Vehicle/rtVehiclePosition.pb",
+        "trip_updates": "https://www3.septa.org/gtfsrt/septarail-pa-us/Trip/rtTripUpdates.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -75.7636111,
+        39.6705556,
+        -74.755,
+        40.3063889
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 9.5,
+      "static_gtfs": "https://www3.septa.org/developer/google_rail.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2409",
+        "2410",
+        "3060",
+        "3061",
+        "3062",
+        "3063"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 8588,
+            "ok": true,
+            "entities": 26,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 26
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 5642,
+            "ok": true,
+            "entities": 59,
+            "vehicle_positions": 0,
+            "trip_updates": 59,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 5682,
+            "ok": true,
+            "entities": 45,
+            "vehicle_positions": 45,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 40.20052,
+              "lon": -74.77729
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "phoenix-valley-metro",
+      "metro": "phoenix",
+      "city": "Phoenix",
+      "name": "Valley Metro",
+      "region": "Arizona, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://app.mecatran.com/utw/ws/gtfsfeed/realtime/valleymetro?apiKey=4f22263f69671d7f49726c3011333e527368211f",
+        "alerts": "https://app.mecatran.com/utw/ws/gtfsfeed/alerts/valleymetro?apiKey=4f22263f69671d7f49726c3011333e527368211f",
+        "vehicle_positions": "https://app.mecatran.com/utw/ws/gtfsfeed/vehicles/valleymetro?apiKey=4f22263f69671d7f49726c3011333e527368211f"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -112.872185,
+        32.382706,
+        -111.660913,
+        33.743306
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 46.8,
+      "static_gtfs": "https://phoenixopendata.com/dataset/3eae9a4a-98b9-40c8-8df7-8c00c1756235/resource/28ccc0a5-49c8-495c-b91f-193de5ce2cb7/download/googletransit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1720",
+        "1721",
+        "1722"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 21586,
+            "ok": true,
+            "entities": 25,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 25
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 280380,
+            "ok": true,
+            "entities": 399,
+            "vehicle_positions": 0,
+            "trip_updates": 399,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 49953,
+            "ok": true,
+            "entities": 539,
+            "vehicle_positions": 539,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 33.48023,
+              "lon": -111.93408
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "us-pa-prt-bustime",
+      "metro": "pittsburgh",
+      "name": "Pittsburgh Regional Transit (TrueTime)",
+      "protocol": "bustime",
+      "feeds": {
+        "vehicle_positions": "https://truetime.portauthority.org/bustime/api/v3/getvehicles"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://truetime.portauthority.org/bustime/home.jsp"
+      },
+      "note": "Same BusTime family as CTA — one adapter serves both.",
+      "city": "Pittsburgh",
+      "region": "",
+      "bbox": null,
+      "static_gtfs": null,
+      "source": "curated",
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "bustime adapter not implemented in the prober"
+      }
+    },
+    {
+      "id": "pittsburgh-port-authority-of-allegheny-county",
+      "metro": "pittsburgh",
+      "city": "Pittsburgh",
+      "name": "Port Authority of Allegheny County",
+      "region": "Pennsylvania, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://truetime.portauthority.org/gtfsrt-train/vehicles",
+        "trip_updates": "http://truetime.portauthority.org/gtfsrt-train/trips",
+        "alerts": "http://truetime.portauthority.org/gtfsrt-train/alerts"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -80.258865,
+        40.273078,
+        -79.70545,
+        40.667597
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 3.6,
+      "static_gtfs": "https://www.portauthority.org/developerresources/GTFS.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1711",
+        "1712",
+        "1713",
+        "1714",
+        "1715",
+        "1716"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "portland-c-tran",
+      "metro": "portland",
+      "city": "Portland",
+      "name": "C-TRAN",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://gtfs-rt.c-tran.org/gtfsrealtime/VehiclePostions",
+        "trip_updates": "http://gtfs-rt.c-tran.org/gtfsrealtime/TripUpdates"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.708252,
+        45.496521,
+        -122.321617,
+        45.866879
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 22.1,
+      "static_gtfs": "https://www.c-tran.com/images/Google/GoogleTransitUpload.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1921",
+        "1922"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "portland-sandy-area-metro",
+      "metro": "portland",
+      "city": "Portland",
+      "name": "Sandy Area Metro",
+      "region": "Oregon, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://passio3.com/sandyor/passioTransit/gtfs/realtime/serviceAlerts",
+        "trip_updates": "https://passio3.com/sandyor/passioTransit/gtfs/realtime/tripUpdates",
+        "vehicle_positions": "https://passio3.com/sandyor/passioTransit/gtfs/realtime/vehiclePositions"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.427862,
+        45.285866,
+        -121.7089955,
+        45.502997144364
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 49.7,
+      "static_gtfs": "https://passio3.com/sandyor/passioTransit/gtfs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2745",
+        "2746",
+        "2747"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 249,
+            "ok": true,
+            "entities": 1,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 1
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 3013,
+            "ok": true,
+            "entities": 5,
+            "vehicle_positions": 0,
+            "trip_updates": 5,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 322,
+            "ok": true,
+            "entities": 4,
+            "vehicle_positions": 4,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 45.40214,
+              "lon": -122.29642
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "portland-south-metro-area-regional-transit-smart",
+      "metro": "portland",
+      "city": "Portland",
+      "name": "South Metro Area Regional Transit (SMART)",
+      "region": "Oregon, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://mysmartbus.com/gtfs-rt/tripupdates",
+        "vehicle_positions": "https://mysmartbus.com/gtfs-rt/vehiclepositions",
+        "alerts": "https://mysmartbus.com/gtfs-rt/alerts"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -123.035021,
+        44.937789,
+        -122.691596,
+        45.394674
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 41.9,
+      "static_gtfs": "https://mysmartbus.com/gtfs",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2697",
+        "2707",
+        "3414"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 1553,
+            "ok": true,
+            "entities": 5,
+            "vehicle_positions": 0,
+            "trip_updates": 5,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 499,
+            "ok": true,
+            "entities": 5,
+            "vehicle_positions": 5,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 45.36206,
+              "lon": -122.76102
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "portland-sunset-empire-transportation-district",
+      "metro": "portland",
+      "city": "Portland",
+      "name": "Sunset Empire Transportation District",
+      "region": "Oregon, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.goswift.ly/real-time/setd/gtfs-rt-vehicle-positions",
+        "trip_updates": "https://api.goswift.ly/real-time/setd/gtfs-rt-trip-updates"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -124.010371416807,
+        44.924787739481,
+        -122.677082455061,
+        46.19935
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 51.9,
+      "static_gtfs": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/tillamookcounty-or-us/tillamookcounty-or-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1504",
+        "1505"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "portland-tillamook-county-transportation-district",
+      "metro": "portland",
+      "city": "Portland",
+      "name": "Tillamook County Transportation District",
+      "region": "Oregon, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/tillamook/gtfs-rt-trip-updates",
+        "alerts": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/tillamook-or-us/service_alerts.proto",
+        "vehicle_positions": "https://api.goswift.ly/real-time/tillamook/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -124.010371416807,
+        44.924787739481,
+        -122.677082455061,
+        46.19935
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 51.9,
+      "static_gtfs": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/tillamookcounty-or-us/tillamookcounty-or-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1476",
+        "1477",
+        "1478"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "portland-trimet",
+      "metro": "portland",
+      "city": "Portland",
+      "name": "TriMet",
+      "region": "Oregon, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "http://developer.trimet.org/ws/V1/TripUpdate",
+        "alerts": "http://developer.trimet.org/ws/V1/FeedSpecAlerts/",
+        "vehicle_positions": "http://developer.trimet.org/ws/V1/VehiclePositions"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "AppID",
+        "signup": "https://developer.trimet.org/GTFS.shtml"
+      },
+      "bbox": [
+        -123.115448,
+        45.285216,
+        -122.333048,
+        45.637726
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 7.4,
+      "static_gtfs": "http://developer.trimet.org/schedule/gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1708",
+        "1709",
+        "1710"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "portland-washington-park-shuttle",
+      "metro": "portland",
+      "city": "Portland",
+      "name": "Washington Park Shuttle",
+      "region": "Oregon, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/washington-park/gtfs-rt-trip-updates",
+        "alerts": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/washingtonparkshuttle-or-us/service_alerts.proto",
+        "vehicle_positions": "https://api.goswift.ly/real-time/washington-park/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -122.716926,
+        45.510506,
+        -122.700742129279,
+        45.521694
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 2.3,
+      "static_gtfs": "https://oregon-gtfs.trilliumtransit.com/gtfs_data/washingtonparkshuttle-or-us/washingtonparkshuttle-or-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1744",
+        "1745",
+        "1746"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "sacramento-nevada-county-connects-gold-country-stage",
+      "metro": "sacramento",
+      "city": "Sacramento",
+      "name": "Nevada County Connects (Gold Country Stage)",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/gold-country-stage/gtfs-rt-trip-updates",
+        "alerts": "https://api.goswift.ly/real-time/gold-country-stage/gtfs-rt-alerts/",
+        "vehicle_positions": "https://api.goswift.ly/real-time/gold-country-stage/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -121.20505269,
+        38.90302085,
+        -120.990358820743,
+        39.3707053363352
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 70.6,
+      "static_gtfs": "http://data.trilliumtransit.com/gtfs/goldcountrystage-ca-us/goldcountrystage-ca-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1669",
+        "1670",
+        "1671"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "sacramento-san-joaquin-regional-transit-district-rtd",
+      "metro": "sacramento",
+      "city": "Sacramento",
+      "name": "San Joaquin Regional Transit District (RTD)",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/san-joaquin/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/san-joaquin/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -121.890123,
+        37.68719,
+        -120.994762,
+        38.579931
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 49.8,
+      "static_gtfs": "http://sjrtd.com/RTD-GTFS/RTD-GTFS.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1687",
+        "1688"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "sandiego-north-county-transit-district-nctd",
+      "metro": "sandiego",
+      "city": "San Diego",
+      "name": "North County Transit District (NCTD)",
+      "region": "California, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.goswift.ly/real-time/nctd/gtfs-rt-vehicle-positions",
+        "alerts": "https://api.goswift.ly/real-time/nctd/gtfs-rt-alerts/",
+        "trip_updates": "https://api.goswift.ly/real-time/nctd/gtfs-rt-trip-updates"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -117.514206,
+        32.716895,
+        -116.869776,
+        33.394164
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 37.4,
+      "static_gtfs": "http://www.gonctd.com/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1439",
+        "1440",
+        "1441"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "seattle-city-of-seattle-streetcar",
+      "metro": "seattle",
+      "city": "Seattle",
+      "name": "City of Seattle - Streetcar",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/vehicle-positions-for-agency/23.pb",
+        "alerts": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/alerts-for-agency/23.pb",
+        "trip_updates": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/trip-updates-for-agency/23.pb"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/otd-downloads"
+      },
+      "bbox": null,
+      "assigned_by": "alias",
+      "km_from_metro_center": null,
+      "static_gtfs": "https://gtfs.sound.obaweb.org/prod/gtfs_puget_sound_consolidated.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1546",
+        "1547",
+        "1548"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "seattle-community-transit",
+      "metro": "seattle",
+      "city": "Seattle",
+      "name": "Community Transit",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://s3.amazonaws.com/commtrans-realtime-prod/vehiclepositions.pb",
+        "alerts": "https://s3.amazonaws.com/commtrans-realtime-prod/alerts.pb",
+        "trip_updates": "https://s3.amazonaws.com/commtrans-realtime-prod/tripupdates.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.38471,
+        47.592129,
+        -121.601001,
+        48.278539
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 44.1,
+      "static_gtfs": "https://www.communitytransit.org/docs/default-source/open-data/gtfs/current.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1448",
+        "1449",
+        "1450"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 3534,
+            "ok": true,
+            "entities": 12,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 12
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 106817,
+            "ok": true,
+            "entities": 149,
+            "vehicle_positions": 0,
+            "trip_updates": 149,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 10639,
+            "ok": true,
+            "entities": 86,
+            "vehicle_positions": 86,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 47.80692,
+              "lon": -122.32665
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "seattle-everett-transit",
+      "metro": "seattle",
+      "city": "Seattle",
+      "name": "Everett Transit",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://everett.mapstrat.com/current/gtfrealtime_ServiceAlerts.bin",
+        "trip_updates": "https://everett.mapstrat.com/current/gtfrealtime_TripUpdates.bin",
+        "vehicle_positions": "https://everett.mapstrat.com/current/gtfrealtime_VehiclePositions.bin"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.306381,
+        47.879951,
+        -122.184499,
+        48.009836
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 37.8,
+      "static_gtfs": "https://everett.prod.mapstrat.com/current/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3072",
+        "3073",
+        "3074"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 1292,
+            "ok": true,
+            "entities": 29,
+            "vehicle_positions": 0,
+            "trip_updates": 29,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 1447,
+            "ok": true,
+            "entities": 22,
+            "vehicle_positions": 22,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 48.00605,
+              "lon": -122.20008
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "seattle-intercity-transit",
+      "metro": "seattle",
+      "city": "Seattle",
+      "name": "Intercity Transit",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://its.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=VehiclePosition",
+        "alerts": "https://its.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=Alert",
+        "trip_updates": "https://its.rideralerts.com/InfoPoint/GTFS-Realtime.ashx?Type=TripUpdate"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.977127,
+        46.93304,
+        -122.483109,
+        47.1609191895
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 69.5,
+      "static_gtfs": "https://its.rideralerts.com/InfoPoint/gtfs-zip.ashx",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1537",
+        "1538",
+        "1539"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 3395,
+            "ok": true,
+            "entities": 7,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 7
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 215468,
+            "ok": true,
+            "entities": 231,
+            "vehicle_positions": 0,
+            "trip_updates": 231,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 4300,
+            "ok": true,
+            "entities": 48,
+            "vehicle_positions": 48,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 47.07364,
+              "lon": -122.77535
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "seattle-king-county-metro",
+      "metro": "seattle",
+      "city": "Seattle",
+      "name": "King County Metro",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/tripupdates.pb",
+        "alerts": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/alerts.pb",
+        "vehicle_positions": "https://s3.amazonaws.com/kcm-alerts-realtime-prod/vehiclepositions.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.506622,
+        47.189117,
+        -121.785835,
+        47.871063
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 16.4,
+      "static_gtfs": "https://gtfs.sound.obaweb.org/prod/1_gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1540",
+        "1541",
+        "1542"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 46978,
+            "ok": true,
+            "entities": 75,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 75
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 787709,
+            "ok": true,
+            "entities": 796,
+            "vehicle_positions": 0,
+            "trip_updates": 796,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 35029,
+            "ok": true,
+            "entities": 360,
+            "vehicle_positions": 360,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 47.64475,
+              "lon": -122.37016
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "seattle-kitsap-transit",
+      "metro": "seattle",
+      "city": "Seattle",
+      "name": "Kitsap Transit",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://kttracker.com/gtfsrt/trips?debug",
+        "vehicle_positions": "https://kttracker.com/gtfsrt/vehicles?debug",
+        "alerts": "https://cdn.simplifytransit.com/kitsap-transit/alerts/service-alerts.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.7108108,
+        47.3891906204372,
+        -122.337807,
+        47.8123792166667
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 14.6,
+      "static_gtfs": "http://pride.kitsaptransit.com/gtfs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2692",
+        "2693",
+        "2694"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 29009,
+            "ok": true,
+            "entities": 17,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 17
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 149147,
+            "ok": false,
+            "reason": "not_gtfs_rt",
+            "content_type": ""
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 21021,
+            "ok": false,
+            "reason": "not_gtfs_rt",
+            "content_type": ""
+          }
+        }
+      }
+    },
+    {
+      "id": "seattle-pierce-transit",
+      "metro": "seattle",
+      "city": "Seattle",
+      "name": "Pierce Transit",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/trip-updates-for-agency/3.pb",
+        "alerts": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/alerts-for-agency/3.pb",
+        "vehicle_positions": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/vehicle-positions-for-agency/3.pb"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/otd-downloads"
+      },
+      "bbox": [
+        -122.640023,
+        47.071828,
+        -122.133359,
+        47.663345
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 27.3,
+      "static_gtfs": "https://gtfs.sound.obaweb.org/prod/3_gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1543",
+        "1544",
+        "1545"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "us-wa-pugetsound-oba",
+      "metro": "seattle",
+      "name": "Puget Sound (OneBusAway)",
+      "protocol": "onebusaway",
+      "feeds": {
+        "api_root": "https://api.pugetsound.onebusaway.org/api/where"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://developer.onebusaway.org/",
+        "public_test_key": "TEST"
+      },
+      "note": "OBA REST covers Sound Transit plus regional operators in one API. key=TEST answers today.",
+      "city": "Seattle",
+      "region": "",
+      "bbox": null,
+      "static_gtfs": null,
+      "source": "curated",
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "onebusaway adapter not implemented in the prober"
+      }
+    },
+    {
+      "id": "seattle-seattle-children-s-hospital-shuttle",
+      "metro": "seattle",
+      "city": "Seattle",
+      "name": "Seattle Children's Hospital Shuttle",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/seattle-childrens/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/seattle-childrens/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -122.317474,
+        47.650082,
+        -122.256796,
+        47.678731
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 6.8,
+      "static_gtfs": "https://gtfs.sound.obaweb.org/prod/98_gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1674",
+        "1675"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "seattle-sound-transit",
+      "metro": "seattle",
+      "city": "Seattle",
+      "name": "Sound Transit",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/vehicle-positions-for-agency/40.pb",
+        "alerts": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/alerts-for-agency/40.pb",
+        "trip_updates": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/trip-updates-for-agency/40.pb"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/otd-downloads"
+      },
+      "bbox": [
+        -122.499103,
+        47.153189,
+        -122.197257,
+        47.974947
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 5.3,
+      "static_gtfs": "https://gtfs.sound.obaweb.org/prod/40_gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1552",
+        "1553",
+        "1554"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "seattle-washington-state-ferries",
+      "metro": "seattle",
+      "city": "Seattle",
+      "name": "Washington State Ferries",
+      "region": "Washington, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/vehicle-positions-for-agency/95.pb",
+        "alerts": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/alerts-for-agency/95.pb",
+        "trip_updates": "https://api.pugetsound.onebusaway.org/api/gtfs_realtime/trip-updates-for-agency/95.pb"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "key",
+        "signup": "https://www.soundtransit.org/help-contacts/business-information/open-transit-data-otd/otd-downloads"
+      },
+      "bbox": [
+        -123.398411,
+        47.30555,
+        -122.304313,
+        48.643641
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 56.2,
+      "static_gtfs": "https://gtfs.sound.obaweb.org/prod/95_gtfs.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1555",
+        "1556",
+        "1557"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "stlouis-metro-st-louis",
+      "metro": "stlouis",
+      "city": "St. Louis",
+      "name": "Metro St. Louis",
+      "region": "Missouri, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://www.metrostlouis.org/RealTimeData/StlRealTimeVehicles.pb",
+        "alerts": "https://www.metrostlouis.org/RealTimeData/StlRealTimeAlerts.pb",
+        "trip_updates": "http://www.metrostlouis.org/RealTimeData/StlRealTimeTrips.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -90.662094,
+        38.469747,
+        -89.874657,
+        38.825646
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 6.3,
+      "static_gtfs": "http://metrostlouis.org/Transit/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1414",
+        "1415",
+        "1416"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 17498,
+            "ok": true,
+            "entities": 24,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 24
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 7895,
+            "ok": true,
+            "entities": 82,
+            "vehicle_positions": 82,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 38.63614,
+              "lon": -90.31833
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "toronto-burlington-transit",
+      "metro": "toronto",
+      "city": "Toronto",
+      "name": "Burlington Transit",
+      "region": "Ontario, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "http://opendata.burlington.ca/gtfs-rt/GTFS_VehiclePositions.pb",
+        "alerts": "http://opendata.burlington.ca/gtfs-rt/GTFS_ServiceAlerts.pb",
+        "trip_updates": "http://opendata.burlington.ca/gtfs-rt/GTFS_TripUpdates.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -79.892603,
+        43.256679,
+        -79.725184,
+        43.411717
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 49.3,
+      "static_gtfs": "https://opendata.burlington.ca/gtfs-rt/GTFS_Data.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1417",
+        "1418",
+        "1419"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "alerts": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "toronto-durham-region-transit",
+      "metro": "toronto",
+      "city": "Toronto",
+      "name": "Durham Region Transit",
+      "region": "Ontario, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://drtonline.durhamregiontransit.com/gtfsrealtime/VehiclePositions",
+        "alerts": "https://maps.durham.ca/OpenDataGTFS/alerts.pb",
+        "trip_updates": "https://drtonline.durhamregiontransit.com/gtfsrealtime/TripUpdates"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -79.252857,
+        43.774936,
+        -78.674384,
+        44.112316
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 46.7,
+      "static_gtfs": "https://maps.durham.ca/OpenDataGTFS/GTFS_Durham_TXT.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1466",
+        "1467",
+        "1468"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 295,
+            "ok": true,
+            "entities": 1,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 1
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 97903,
+            "ok": true,
+            "entities": 82,
+            "vehicle_positions": 0,
+            "trip_updates": 82,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 4754,
+            "ok": true,
+            "entities": 48,
+            "vehicle_positions": 48,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 43.84322,
+              "lon": -79.0391
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "toronto-hamilton-street-railway",
+      "metro": "toronto",
+      "city": "Toronto",
+      "name": "Hamilton Street Railway",
+      "region": "London, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://opendata.hamilton.ca/GTFS-RT/GTFS_VehiclePositions.pb",
+        "alerts": "https://opendata.hamilton.ca/GTFS-RT/GTFS_ServiceAlerts.pb",
+        "trip_updates": "https://opendata.hamilton.ca/GTFS-RT/GTFS_TripUpdates.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -80.1281,
+        43.156343,
+        -79.63931,
+        43.337134
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 60.5,
+      "static_gtfs": "https://opendata.hamilton.ca/GTFS-Static/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1458",
+        "1459",
+        "1460"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:19+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 18303,
+            "ok": true,
+            "entities": 25,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 25
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 208610,
+            "ok": true,
+            "entities": 113,
+            "vehicle_positions": 0,
+            "trip_updates": 113,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 8959,
+            "ok": true,
+            "entities": 93,
+            "vehicle_positions": 93,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 43.21917,
+              "lon": -79.76741
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "toronto-miway",
+      "metro": "toronto",
+      "city": "Toronto",
+      "name": "MiWay",
+      "region": "Ontario, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://www.miapp.ca/GTFS_RT/TripUpdate/TripUpdates.pb",
+        "vehicle_positions": "https://www.miapp.ca/GTFS_RT/Vehicle/VehiclePositions.pb"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -79.797795,
+        43.469292,
+        -79.512874,
+        43.838069
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 22.2,
+      "static_gtfs": "https://www.miapp.ca/GTFS/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1611",
+        "1612"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "open",
+        "feeds": {
+          "trip_updates": {
+            "status": 200,
+            "bytes": 338404,
+            "ok": true,
+            "entities": 197,
+            "vehicle_positions": 0,
+            "trip_updates": 197,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 10740,
+            "ok": true,
+            "entities": 135,
+            "vehicle_positions": 135,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 43.55764,
+              "lon": -79.70426
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "toronto-toronto-transit-commission-ttc",
+      "metro": "toronto",
+      "city": "Toronto",
+      "name": "Toronto Transit Commission (TTC)",
+      "region": "Ontario, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://bustime.ttc.ca/gtfsrt/vehicles"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -79.649908,
+        43.591811,
+        -79.123111,
+        43.909707
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 11.2,
+      "static_gtfs": "https://ckan0.cf.opendata.inter.prod-toronto.ca/dataset/bd4809dd-e289-4de8-bbde-c5c00dafbf4f/resource/28514055-d011-4ed7-8bb0-97961dfe2b66/download/SurfaceGTFS.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2140"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "open",
+        "feeds": {
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 82056,
+            "ok": true,
+            "entities": 1313,
+            "vehicle_positions": 1313,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 43.72882,
+              "lon": -79.60516
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "toronto-york-region-transit",
+      "metro": "toronto",
+      "city": "Toronto",
+      "name": "York Region Transit",
+      "region": "Ontario, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "http://rtu.york.ca/gtfsrealtime/TripUpdates",
+        "vehicle_positions": "http://rtu.york.ca/gtfsrealtime/VehiclePositions"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -79.659289,
+        43.720413,
+        -79.212178,
+        44.32131
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 41.5,
+      "static_gtfs": "https://www.yrt.ca/google/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1749",
+        "1750"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "vancouver-bc-transit-central-fraser-valley-chilliwack-agassiz-ha",
+      "metro": "vancouver",
+      "city": "Vancouver",
+      "name": "BC Transit (Central Fraser Valley| Chilliwack| Agassiz-Harrison | Hope)",
+      "region": "British Columbia, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://bct.tmix.se/gtfs-realtime/alerts.pb?operatorIds=13",
+        "trip_updates": "https://bct.tmix.se/gtfs-realtime/tripupdates.pb?operatorIds=13",
+        "vehicle_positions": "https://bct.tmix.se/gtfs-realtime/vehicleupdates.pb?operatorIds=13"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -122.89531,
+        49.00422,
+        -121.42033,
+        49.38268
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 70.5,
+      "static_gtfs": "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=13",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2507",
+        "2516",
+        "2517"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 5053,
+            "ok": true,
+            "entities": 27,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 27
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 76199,
+            "ok": true,
+            "entities": 66,
+            "vehicle_positions": 0,
+            "trip_updates": 66,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 3344,
+            "ok": true,
+            "entities": 23,
+            "vehicle_positions": 23,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 49.04633,
+              "lon": -122.35619
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "vancouver-bc-transit-squamish",
+      "metro": "vancouver",
+      "city": "Vancouver",
+      "name": "BC Transit (Squamish)",
+      "region": "British Columbia, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://bct.tmix.se/gtfs-realtime/alerts.pb?operatorIds=43",
+        "trip_updates": "https://bct.tmix.se/gtfs-realtime/tripupdates.pb?operatorIds=43",
+        "vehicle_positions": "https://bct.tmix.se/gtfs-realtime/vehicleupdates.pb?operatorIds=43"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -123.157502,
+        49.696302,
+        -123.099042,
+        49.774333
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 50.6,
+      "static_gtfs": "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=43",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2564",
+        "2565",
+        "2566"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 1865,
+            "ok": true,
+            "entities": 7,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 7
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 11513,
+            "ok": true,
+            "entities": 11,
+            "vehicle_positions": 0,
+            "trip_updates": 11,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 449,
+            "ok": true,
+            "entities": 3,
+            "vehicle_positions": 3,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 49.72559,
+              "lon": -123.14151
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "vancouver-bc-transit-sunshine-coast-transit-system",
+      "metro": "vancouver",
+      "city": "Vancouver",
+      "name": "BC Transit (Sunshine Coast Transit System)",
+      "region": "British Columbia, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://bct.tmix.se/gtfs-realtime/alerts.pb?operatorIds=18",
+        "trip_updates": "https://bct.tmix.se/gtfs-realtime/tripupdates.pb?operatorIds=18",
+        "vehicle_positions": "https://bct.tmix.se/gtfs-realtime/vehicleupdates.pb?operatorIds=18"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -123.91146,
+        49.391845,
+        -123.47472,
+        49.51393
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 45.7,
+      "static_gtfs": "https://bct.tmix.se/Tmix.Cap.TdExport.WebApi/gtfs/?operatorIds=18",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2568",
+        "2569",
+        "2570"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 15,
+            "ok": false,
+            "entities": 0,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 0,
+            "reason": "empty_feed"
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 23121,
+            "ok": true,
+            "entities": 10,
+            "vehicle_positions": 0,
+            "trip_updates": 10,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 674,
+            "ok": true,
+            "entities": 5,
+            "vehicle_positions": 5,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 49.47071,
+              "lon": -123.76304
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "vancouver-translink-vancouver",
+      "metro": "vancouver",
+      "city": "Vancouver",
+      "name": "TransLink Vancouver",
+      "region": "British Columbia, CA",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://gtfsapi.translink.ca/v3/gtfsalerts",
+        "trip_updates": "https://gtfsapi.translink.ca/v3/gtfsrealtime",
+        "vehicle_positions": "https://gtfsapi.translink.ca/v3/gtfsposition"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "apikey",
+        "signup": "https://www.translink.ca/about-us/doing-business-with-translink/app-developer-resources/register"
+      },
+      "bbox": [
+        -123.423063,
+        49.004383,
+        -122.30486,
+        49.474111
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 19.1,
+      "static_gtfs": "https://gtfs-static.translink.ca/gtfs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3348",
+        "3349",
+        "3350"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "dc-alexandria-transit-company-dash",
+      "metro": "dc",
+      "city": "Washington",
+      "name": "Alexandria Transit Company (DASH)",
+      "region": "Virginia, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://api.goswift.ly/real-time/alexandria-dash/gtfs-rt-alerts/v2",
+        "trip_updates": "https://api.goswift.ly/real-time/alexandria-dash/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/alexandria-dash/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "Authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -77.142937,
+        38.797661,
+        -77.040077,
+        38.869018
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 8.7,
+      "static_gtfs": "http://dashbus.com/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "2843",
+        "2844",
+        "2845"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "dc-arlington-transit",
+      "metro": "dc",
+      "city": "Washington",
+      "name": "Arlington Transit",
+      "region": "Virginia, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://realtime.arlingtontransit.com/gtfsrt/trips",
+        "vehicle_positions": "https://realtime.arlingtontransit.com/gtfsrt/vehicles"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -77.162277,
+        38.839365,
+        -77.049105,
+        38.925147
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 6.0,
+      "static_gtfs": "https://www.arlingtontransit.com/shared/content/gtfs/art/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1372",
+        "1790"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "open",
+        "feeds": {
+          "trip_updates": {
+            "status": 200,
+            "bytes": 3463,
+            "ok": true,
+            "entities": 13,
+            "vehicle_positions": 0,
+            "trip_updates": 13,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 1046,
+            "ok": true,
+            "entities": 21,
+            "vehicle_positions": 21,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 38.85397,
+              "lon": -77.08064
+            },
+            "in_bbox": true
+          }
+        }
+      }
+    },
+    {
+      "id": "dc-dc-streetcar",
+      "metro": "dc",
+      "city": "Washington",
+      "name": "DC Streetcar",
+      "region": "District of Columbia, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.goswift.ly/real-time/dc-streetcar/gtfs-rt-vehicle-positions",
+        "alerts": "https://api.goswift.ly/real-time/dc-streetcar/gtfs-rt-alerts/",
+        "trip_updates": "https://api.goswift.ly/real-time/dc-streetcar/gtfs-rt-trip-updates"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -77.00466218,
+        38.897421983202,
+        -76.9667291977875,
+        38.90030625
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 4.7,
+      "static_gtfs": "http://data.trilliumtransit.com/gtfs/dcstreetcar-dc-us/dcstreetcar-dc-us.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1725",
+        "1726",
+        "1727"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "dc-maryland-transit-administration-mta-commuter-bus",
+      "metro": "dc",
+      "city": "Washington",
+      "name": "Maryland Transit Administration (MTA) Commuter Bus",
+      "region": "Maryland, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "https://api.goswift.ly/real-time/mta-maryland-commuter-bus/gtfs-rt-trip-updates",
+        "vehicle_positions": "https://api.goswift.ly/real-time/mta-maryland-commuter-bus/gtfs-rt-vehicle-positions"
+      },
+      "auth": {
+        "mode": "header_key",
+        "param": "Authorization",
+        "signup": "https://goswift.ly/realtime-api-key"
+      },
+      "bbox": [
+        -77.732109,
+        38.349762,
+        -76.091627,
+        39.601879
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 13.9,
+      "static_gtfs": "https://mdotmta-gtfs.s3.amazonaws.com/mdotmta_gtfs_commuterbus.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3084",
+        "3085"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "dc-virginia-railway-express",
+      "metro": "dc",
+      "city": "Washington",
+      "name": "Virginia Railway Express",
+      "region": "Virginia, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "trip_updates": "http://www.vre.org/gtfs-realtime/TripUpdateFeed",
+        "vehicle_positions": "http://www.vre.org/gtfs-realtime/VehiclePositionFeed"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -77.52548,
+        38.22099,
+        -77.00472,
+        38.89955
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 42.5,
+      "static_gtfs": "https://www.vre.org/gtfs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1733",
+        "1734"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "dead",
+        "feeds": {
+          "trip_updates": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          },
+          "vehicle_positions": {
+            "status": 502,
+            "bytes": 0,
+            "ok": false,
+            "reason": "http_error"
+          }
+        }
+      }
+    },
+    {
+      "id": "dc-washington-metropolitan-area-transit-authority-wmata",
+      "metro": "dc",
+      "city": "Washington",
+      "name": "Washington Metropolitan Area Transit Authority (WMATA)",
+      "region": "District of Columbia, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://api.wmata.com/gtfs/bus-gtfsrt-alerts.pb",
+        "trip_updates": "https://api.wmata.com/gtfs/bus-gtfsrt-tripupdates.pb",
+        "vehicle_positions": "https://api.wmata.com/gtfs/bus-gtfsrt-vehiclepositions.pb"
+      },
+      "auth": {
+        "mode": "query_key",
+        "param": "api_key",
+        "signup": "https://developer.wmata.com/signup/"
+      },
+      "bbox": [
+        -77.449456,
+        38.694263,
+        -76.720367,
+        39.155724
+      ],
+      "assigned_by": "geo",
+      "km_from_metro_center": 4.8,
+      "static_gtfs": "https://api.wmata.com/gtfs/bus-gtfs-static.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "1848",
+        "1849",
+        "1850",
+        "1851",
+        "1852",
+        "1853"
+      ],
+      "probe": {
+        "checked_at": "2026-12-03T04:14:20+00:00",
+        "verdict": "needs_key",
+        "feeds": {},
+        "detail": "credentialed feed; not probed without a key"
+      }
+    }
+  ]
+}
