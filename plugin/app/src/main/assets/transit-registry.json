@@ -1,8 +1,8 @@
 {
  "schema": "chioff.transit.runtime.v1",
- "generated_at": "2026-12-03T19:42:44+00:00",
+ "generated_at": "2026-12-03T20:03:23+00:00",
  "generator": "tools/build_runtime_registry.py",
- "source_generated_at": "2026-12-03T19:42:44+00:00",
+ "source_generated_at": "2026-12-03T20:03:23+00:00",
  "metros": {
   "chicago": {
    "name": "Chicago",
@@ -340,7 +340,7 @@
    "supported": true,
    "vp": "https://data.texas.gov/download/eiei-9rpf/application%2Foctet-stream",
    "auth": "none",
-   "status": "open",
+   "status": "unreachable",
    "bbox": [
     -97.9911,
     30.14725,
@@ -731,10 +731,10 @@
    "name": "CTA Train Tracker",
    "region": "",
    "protocol": "ttpositions",
-   "supported": false,
+   "supported": true,
    "vp": "https://lapi.transitchicago.com/api/1.0/ttpositions.aspx",
    "auth": "query_key",
-   "status": "needs_key",
+   "status": "open",
    "param": "key",
    "signup": "https://www.transitchicago.com/developers/traintrackerapply/"
   },

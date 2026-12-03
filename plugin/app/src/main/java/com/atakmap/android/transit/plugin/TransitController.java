@@ -224,7 +224,9 @@ public final class TransitController {
                 record(id, why, 0, true);
                 continue;
             }
-            GtfsRt.Result parsed = GtfsRt.parse(resp.body, id);
+            GtfsRt.Result parsed = TtPositions.PROTOCOL.equals(a.protocol)
+                    ? TtPositions.parse(resp.body, id)
+                    : GtfsRt.parse(resp.body, id);
             List<Vehicle> keep = filter(parsed.vehicles, view, viewportOnly, max);
             layer.apply(a, keep);
             String note = keep.size() + " shown";

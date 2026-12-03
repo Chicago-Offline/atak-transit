@@ -21,7 +21,10 @@ OUT_REG = os.path.join(ROOT, "registry", "runtime.json")
 # Protocols the on-device engine can actually decode today. Everything else is
 # carried in the registry so the UI can say "known feed, no adapter yet" rather
 # than silently hiding the agency.
-SUPPORTED = {"gtfs-rt"}
+# Protocols the plugin can actually decode. Anything else ships in the registry
+# so the UI can explain itself, but is marked unsupported and never polled.
+# ttpositions is CTA Train Tracker's own ctatt document; see TtPositions.java.
+SUPPORTED = {"gtfs-rt", "ttpositions"}
 
 
 def main():

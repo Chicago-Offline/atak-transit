@@ -38,6 +38,10 @@ final class FeedClient {
     /** Builds the request URL and headers for an agency, then fetches. */
     static Response fetchAgency(Agency agency, String apiKey) {
         String url = agency.vehiclePositionsUrl;
+        // Protocol-specific query arguments, added before the key so the key is
+        // always last and easy to spot (or redact) in a logged URL.
+        if (TtPositions.PROTOCOL.equals(agency.protocol))
+            url = TtPositions.decorate(url);
         String headerName = null;
         String headerValue = null;
         if (apiKey != null && apiKey.length() > 0) {
