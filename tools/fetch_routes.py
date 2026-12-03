@@ -99,15 +99,39 @@ def fetch(agency):
     return body, "fetched"
 
 
+def read_table(zf, filename):
+    """Read one GTFS table out of an open zip, tolerating sloppy producers.
+
+    The spec says no spaces around commas, and almost everyone complies -- but
+    Metra writes "route_id, route_short_name, ..." and csv.DictReader then keys
+    the columns with the leading space intact. Every lookup by the documented
+    name returns None, silently: Metra's eleven lines came out of the pipeline
+    with no short name, no colour, and defaulted to 'bus' for a commuter rail
+    operator. Nothing raised. Strip header names (and values) so a feed that is
+    merely untidy is not also wrong.
+    """
+    name = next((n for n in zf.namelist()
+                 if n.rsplit("/", 1)[-1].lower() == filename), None)
+    if name is None:
+        raise KeyError("no " + filename)
+    raw = zf.read(name).decode("utf-8-sig", "replace")
+    reader = csv.reader(io.StringIO(raw))
+    try:
+        header = [h.strip() for h in next(reader)]
+    except StopIteration:
+        return []
+    rows = []
+    for rec in reader:
+        row = {}
+        for i, col in enumerate(header):
+            row[col] = rec[i].strip() if i < len(rec) else ""
+        rows.append(row)
+    return rows
+
+
 def routes_from(body):
     """Parse routes.txt out of a GTFS zip. Returns rows or raises."""
-    zf = zipfile.ZipFile(io.BytesIO(body))
-    name = next((n for n in zf.namelist()
-                 if n.rsplit("/", 1)[-1].lower() == "routes.txt"), None)
-    if name is None:
-        raise KeyError("no routes.txt")
-    raw = zf.read(name).decode("utf-8-sig", "replace")
-    return list(csv.DictReader(io.StringIO(raw)))
+    return read_table(zipfile.ZipFile(io.BytesIO(body)), "routes.txt")
 
 
 def pack(rows):
