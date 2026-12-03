@@ -40,6 +40,17 @@ format directly — enough to count entities and pull the first vehicle's positi
 `open` means: the feed answered **200**, the body **decoded as GTFS-Realtime**, and it
 contained **at least one entity**, at the timestamp recorded in the row.
 
+The other verdicts exist because collapsing them into "dead" destroys information:
+
+| verdict | meaning |
+|---|---|
+| `open` | answered, decoded, had entities |
+| `needs_key` | credentialed; not probed without a key |
+| `empty` | valid GTFS-RT, zero entities — often just an agency that does not run at night |
+| `unreachable` | the network between here and the agency failed, not the agency |
+| `dead` | our URL is wrong or the endpoint is gone |
+| `suspect` | answered with vehicles outside the agency's own bounding box |
+
 It does not mean the agency will be up tomorrow, that the license permits redistribution,
 or that the data is good. And `dead` means *our URL failed* — never read it as "this
 agency has no realtime feed."
@@ -51,10 +62,12 @@ with buses in the wrong state is flagged `suspect` rather than counted as covera
 ## Current coverage
 
 See `docs/PROBE-REPORT.md` (generated). At last run: **119 agencies across 35 metros —
-39 open with no credential, 57 credentialed, 23 failed.**
+47 open with no credential, 58 credentialed, 5 empty, 6 unreachable from this host,
+3 genuinely dead.**
 
-Largest open feeds: TTC Toronto (~1,300 vehicles), Valley Metro Phoenix (~540),
-King County Metro (~360), Metro Transit MSP (~340), MBTA (~330), RTD Denver (~320).
+Largest open feeds: TTC Toronto (1,296 vehicles), Valley Metro Phoenix (530),
+King County Metro (366), MBTA (328), Metro Transit MSP (326), RTD Denver (316),
+Capital Metro Austin (275), Greater Cleveland RTA (232).
 
 Chicago is *not* in the open set. CTA bus and rail are separate keyed APIs in the BusTime
 and TrainTracker families — which is the reason this repo exists in Chicago-Offline and
@@ -67,6 +80,12 @@ not somewhere else.
 2. **Realtime rows in that catalog carry no location at all** — every geography column is
    blank. Location lives on the static sibling referenced by `static_reference`; you must
    join or you get nothing.
+3. **A probe host's own egress will lie to you.** This machine routes through a local
+   proxy that rejects plain `http://`, returning 502 with a ~55 byte error page. Twenty
+   agencies looked dead that way. York Region answers 502 on `http` and 200 with 6.5 KB
+   on `https` from the same machine, same second. The prober now upgrades to `https`
+   first, records which scheme actually worked (14 agencies needed it), and classifies
+   small 5xx bodies as `unreachable` rather than `dead`.
 
 And one design trap: assigning agencies to metros by matching their names is wrong.
 "Metro" matched Cincinnati Metro, Valley Metro and Metro St. Louis into Houston; "DART"

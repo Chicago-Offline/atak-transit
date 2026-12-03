@@ -35,15 +35,60 @@ MAX_BYTES = 4 * 1024 * 1024
 PAD = 0.75  # degrees of slack around a bbox; agencies run past their own box
 
 
-def fetch(url):
+PROXY_BODY_LIMIT = 512  # a 5xx this small is an intermediary's error page
+
+
+def _get(url):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             return r.status, r.read(MAX_BYTES), r.headers.get("Content-Type", "")
     except urllib.error.HTTPError as e:
-        return e.code, b"", e.headers.get("Content-Type", "") if e.headers else ""
+        body = b""
+        try:
+            body = e.read(PROXY_BODY_LIMIT)
+        except Exception:  # noqa: BLE001
+            pass
+        return e.code, body, (e.headers.get("Content-Type", "") if e.headers else "")
     except Exception as e:  # noqa: BLE001 - every failure mode is a datapoint
         return None, b"", f"error:{type(e).__name__}:{e}"[:160]
+
+
+def unreachable_here(status, body):
+    """Distinguish 'the network between us and the agency failed' from 'the
+    agency failed'.
+
+    This host egresses through a local proxy. Plain http:// requests come back
+    502 with a ~55 byte proxy error page, and CONNECT failures surface as
+    'Tunnel connection failed'. Recording those as dead feeds would have
+    condemned roughly twenty working agencies — York Region answers 502 on
+    http and 200 with 6.5 KB on https from this very machine.
+    """
+    if status is None:
+        return True
+    return status in (502, 503, 504) and len(body) < PROXY_BODY_LIMIT
+
+
+def fetch(url):
+    """Fetch, upgrading http:// to https:// first.
+
+    Much of the MobilityData catalog still lists http:// endpoints that have
+    since been TLS-only. Try the secure scheme, fall back to what the catalog
+    said, and report which one worked so the registry can be corrected.
+    """
+    attempts = [url]
+    if url.startswith("http://"):
+        attempts.insert(0, "https://" + url[len("http://"):])
+
+    last = (None, b"", "no attempt")
+    for candidate in attempts:
+        status, body, ctype = _get(candidate)
+        last = (status, body, ctype)
+        if status == 200 and body:
+            return status, body, ctype, candidate
+        if status is not None and not unreachable_here(status, body):
+            return status, body, ctype, candidate
+    return (*last, attempts[-1])
 
 
 def in_bbox(pt, box):
@@ -74,13 +119,21 @@ def probe_agency(agency):
 
     best = "dead"
     for kind, url in sorted(agency["feeds"].items()):
-        status, body, ctype = fetch(url)
+        status, body, ctype, used = fetch(url)
         f = {"status": status, "bytes": len(body)}
+        if used != url:
+            f["url_used"] = used
+            f["scheme_upgraded"] = True
         if status != 200 or not body:
             f["ok"] = False
-            f["reason"] = "http_error" if status else ctype
-            if status in (401, 403) or (status == 200 and not body):
-                best = "needs_key" if best == "dead" else best
+            if unreachable_here(status, body):
+                f["reason"] = "unreachable_from_this_host"
+                if best == "dead":
+                    best = "unreachable"
+            else:
+                f["reason"] = "http_error" if status else ctype
+            if status in (401, 403):
+                best = "needs_key" if best in ("dead", "unreachable") else best
         elif not gtfsrt_scan.looks_like_gtfs_rt(body):
             f["ok"] = False
             f["reason"] = "not_gtfs_rt"
@@ -102,6 +155,8 @@ def probe_agency(agency):
                         f["in_bbox"] = inside
                 if not f["ok"]:
                     f["reason"] = "empty_feed"
+                    if best in ("dead", "unreachable"):
+                        best = "empty"
                 elif f.get("in_bbox") is False:
                     f["reason"] = "vehicle_outside_agency_bbox"
                     best = "suspect"
