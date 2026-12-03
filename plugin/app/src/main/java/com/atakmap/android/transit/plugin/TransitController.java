@@ -46,6 +46,7 @@ public final class TransitController {
     private final Context pluginContext;
     private final TransitPrefs prefs;
     private final Registry registry;
+    private final RouteTable routes;
     private final TransitLayer layer;
 
     private final Map<String, AgencyStatus> statuses = new HashMap<>();
@@ -63,7 +64,12 @@ public final class TransitController {
         if (cacheDir == null)
             cacheDir = mapView.getContext().getCacheDir();
         this.registry = new Registry(pluginContext, cacheDir);
-        this.layer = new TransitLayer(mapView);
+        this.routes = new RouteTable(pluginContext);
+        this.layer = new TransitLayer(mapView, routes);
+    }
+
+    public RouteTable routes() {
+        return routes;
     }
 
     public Registry registry() {

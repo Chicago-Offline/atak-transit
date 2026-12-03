@@ -4,6 +4,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.RectF;
 import android.util.Base64;
 
@@ -19,9 +20,15 @@ import java.util.Map;
  *
  * Shipping a drawable per transit mode would be dead weight and would still not
  * tell you which route you are looking at. Instead each marker is a rounded chip
- * carrying the route short name in the agency's assigned colour, rendered once
- * per (label, colour) pair and cached as a base64 PNG that ATAK's Icon can take
- * directly.
+ * carrying the route short name, topped by a silhouette of the mode, rendered
+ * once per (label, mode, colour, stale) pair and cached as a base64 PNG that
+ * ATAK's Icon can take directly.
+ *
+ * Colour comes from the route's own GTFS route_color where the agency published
+ * one. That matters more than it sounds: colouring by agency meant all 22 South
+ * Bend buses were the same red, which tells a reader nothing. The agency-hash
+ * palette survives only as the fallback for the ~18% of routes with no colour
+ * and the agencies whose static feed we cannot fetch at all.
  */
 final class IconFactory {
 
@@ -37,12 +44,20 @@ final class IconFactory {
             0xFFFFD740
     };
 
-    private static final int SIZE = 56;
+    private static final int SIZE = 64;
+    /** The label chip. Its centre is the marker's anchor, so the chip sits on the fix. */
+    private static final RectF CHIP = new RectF(4, 26, SIZE - 4, SIZE - 6);
+    /** Mode silhouette, in the band above the chip. */
+    private static final RectF GLYPH = new RectF(22, 3, 42, 23);
+    private static final int ANCHOR_X = (int) CHIP.centerX();
+    private static final int ANCHOR_Y = (int) CHIP.centerY();
+
     private static final Map<String, String> CACHE = new HashMap<>();
 
     private IconFactory() {
     }
 
+    /** Fallback colour for routes whose agency never published route_color. */
     static int colorFor(String agencyId) {
         if (agencyId == null)
             return PALETTE[0];
@@ -52,26 +67,26 @@ final class IconFactory {
         return PALETTE[Math.abs(h) % PALETTE.length];
     }
 
-    static String uriFor(String label, int color, boolean stale) {
-        String key = label + "|" + Integer.toHexString(color) + "|" + stale;
+    static String uriFor(String label, String mode, int color, boolean stale) {
+        String key = label + "|" + mode + "|" + Integer.toHexString(color) + "|" + stale;
         synchronized (CACHE) {
             String uri = CACHE.get(key);
             if (uri == null) {
-                uri = "base64:/" + render(label, color, stale);
+                uri = "base64:/" + render(label, mode, color, stale);
                 CACHE.put(key, uri);
             }
             return uri;
         }
     }
 
-    static Icon iconFor(String label, int color, boolean stale) {
-        return fromUri(uriFor(label, color, stale));
+    static Icon iconFor(String label, String mode, int color, boolean stale) {
+        return fromUri(uriFor(label, mode, color, stale));
     }
 
     private static Icon fromUri(String uri) {
         Icon.Builder b = new Icon.Builder();
         b.setImageUri(Icon.STATE_DEFAULT, uri);
-        b.setAnchor(SIZE / 2, SIZE / 2);
+        b.setAnchor(ANCHOR_X, ANCHOR_Y);
         b.setSize(SIZE, SIZE);
         return b.build();
     }
@@ -85,48 +100,197 @@ final class IconFactory {
      * the Icon itself, because the type-driven mapper consults that key and
      * leaves the marker alone when it is already populated.
      */
-    static void apply(Marker m, String label, int color, boolean stale) {
-        String uri = uriFor(label, color, stale);
+    static void apply(Marker m, String label, String mode, int color, boolean stale) {
+        String uri = uriFor(label, mode, color, stale);
         m.setMetaString("iconUri", uri);
         m.setIcon(fromUri(uri));
         m.setColor(color);
     }
 
-    private static String render(String label, int color, boolean stale) {
+    private static String render(String label, String mode, int color, boolean stale) {
         Bitmap bmp = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         int fill = stale ? dim(color) : color;
-        RectF chip = new RectF(3, 13, SIZE - 3, SIZE - 13);
+        int outline = stale ? 0xFF555555 : 0xFF101010;
+
+        drawGlyph(c, mode, fill, outline);
 
         // Drop shadow keeps the chip readable over satellite imagery.
         p.setColor(0x66000000);
-        c.drawRoundRect(new RectF(chip.left + 2, chip.top + 2, chip.right + 2, chip.bottom + 2), 9, 9, p);
+        c.drawRoundRect(new RectF(CHIP.left + 2, CHIP.top + 2, CHIP.right + 2, CHIP.bottom + 2),
+                9, 9, p);
 
         p.setColor(fill);
-        c.drawRoundRect(chip, 9, 9, p);
+        c.drawRoundRect(CHIP, 9, 9, p);
 
         p.setStyle(Paint.Style.STROKE);
         p.setStrokeWidth(2f);
-        p.setColor(stale ? 0xFF555555 : 0xFF101010);
-        c.drawRoundRect(chip, 9, 9, p);
+        p.setColor(outline);
+        c.drawRoundRect(CHIP, 9, 9, p);
         p.setStyle(Paint.Style.FILL);
 
-        String text = label == null ? "?" : label;
+        String text = label == null || label.length() == 0 ? "?" : label;
         p.setColor(contrast(fill));
         p.setFakeBoldText(true);
         p.setTextAlign(Paint.Align.CENTER);
-        float size = text.length() <= 2 ? 22f : text.length() == 3 ? 18f : 14f;
-        p.setTextSize(size);
+        p.setTextSize(textSize(text));
         Paint.FontMetrics fm = p.getFontMetrics();
-        float baseline = chip.centerY() - (fm.ascent + fm.descent) / 2f;
-        c.drawText(text, chip.centerX(), baseline, p);
+        float baseline = CHIP.centerY() - (fm.ascent + fm.descent) / 2f;
+        c.drawText(text, CHIP.centerX(), baseline, p);
 
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         bmp.compress(Bitmap.CompressFormat.PNG, 100, bos);
         bmp.recycle();
         return Base64.encodeToString(bos.toByteArray(), Base64.NO_WRAP | Base64.URL_SAFE);
+    }
+
+    private static float textSize(String text) {
+        switch (text.length()) {
+            case 1:
+            case 2:
+                return 24f;
+            case 3:
+                return 20f;
+            case 4:
+                return 17f;
+            default:
+                return 14f;
+        }
+    }
+
+    // ---- mode silhouettes -------------------------------------------------
+    //
+    // Drawn with Path rather than shipped as drawables so the glyph picks up the
+    // route colour and the stale dim for free. Shapes are authored in a 0..1 box
+    // and scaled into GLYPH, so the layout survives a change to SIZE.
+
+    private static void drawGlyph(Canvas c, String mode, int fill, int outline) {
+        if (mode == null)
+            mode = "bus";
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        int detail = contrast(fill);
+
+        if ("ferry".equals(mode)) {
+            Path hull = new Path();
+            hull.moveTo(gx(0.02f), gy(0.56f));
+            hull.lineTo(gx(0.98f), gy(0.56f));
+            hull.lineTo(gx(0.80f), gy(0.92f));
+            hull.lineTo(gx(0.20f), gy(0.92f));
+            hull.close();
+            shadow(c, p, hull);
+            paint(c, p, hull, fill, outline);
+            RectF cabin = gr(0.28f, 0.16f, 0.72f, 0.56f);
+            Path cab = new Path();
+            cab.addRoundRect(cabin, 2f, 2f, Path.Direction.CW);
+            paint(c, p, cab, fill, outline);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(detail);
+            c.drawRect(gr(0.36f, 0.24f, 0.64f, 0.38f), p);
+            return;
+        }
+
+        if ("gondola".equals(mode) || "funicular".equals(mode)) {
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(2.5f);
+            p.setColor(outline);
+            c.drawLine(gx(0f), gy(0.08f), gx(1f), gy(0.08f), p);
+            c.drawLine(gx(0.5f), gy(0.08f), gx(0.5f), gy(0.30f), p);
+            p.setStyle(Paint.Style.FILL);
+            Path cabin = new Path();
+            cabin.addRoundRect(gr(0.20f, 0.30f, 0.80f, 0.90f), 3f, 3f, Path.Direction.CW);
+            shadow(c, p, cabin);
+            paint(c, p, cabin, fill, outline);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(detail);
+            c.drawRect(gr(0.30f, 0.40f, 0.70f, 0.60f), p);
+            return;
+        }
+
+        if ("bus".equals(mode)) {
+            Path body = new Path();
+            body.addRoundRect(gr(0.06f, 0.10f, 0.94f, 0.78f), 4f, 4f, Path.Direction.CW);
+            shadow(c, p, body);
+            paint(c, p, body, fill, outline);
+            p.setStyle(Paint.Style.FILL);
+            p.setColor(detail);
+            c.drawRect(gr(0.16f, 0.22f, 0.84f, 0.44f), p);
+            p.setColor(outline);
+            c.drawCircle(gx(0.28f), gy(0.82f), GLYPH.width() * 0.13f, p);
+            c.drawCircle(gx(0.72f), gy(0.82f), GLYPH.width() * 0.13f, p);
+            return;
+        }
+
+        // rail, metro, tram and anything unrecognised share a railcar body.
+        if ("tram".equals(mode)) {
+            // Overhead wire and pantograph: the one thing that reads as a streetcar.
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(2f);
+            p.setColor(outline);
+            c.drawLine(gx(0f), gy(0.04f), gx(1f), gy(0.04f), p);
+            c.drawLine(gx(0.50f), gy(0.22f), gx(0.34f), gy(0.04f), p);
+            p.setStyle(Paint.Style.FILL);
+        } else if ("metro".equals(mode)) {
+            // Tunnel arch over the car.
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(2.5f);
+            p.setColor(outline);
+            Path arch = new Path();
+            arch.addArc(gr(0.0f, 0.04f, 1.0f, 1.10f), 180f, 180f);
+            c.drawPath(arch, p);
+            p.setStyle(Paint.Style.FILL);
+        }
+
+        float top = "rail".equals(mode) ? 0.06f : 0.22f;
+        Path car = new Path();
+        car.addRoundRect(gr(0.18f, top, 0.82f, 0.78f), 5f, 5f, Path.Direction.CW);
+        shadow(c, p, car);
+        paint(c, p, car, fill, outline);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(detail);
+        c.drawRect(gr(0.27f, top + 0.12f, 0.73f, top + 0.30f), p);
+        p.setColor(outline);
+        c.drawRect(gr(0.26f, 0.78f, 0.40f, 0.88f), p);
+        c.drawRect(gr(0.60f, 0.78f, 0.74f, 0.88f), p);
+        if ("rail".equals(mode)) {
+            p.setStrokeWidth(2f);
+            p.setStyle(Paint.Style.STROKE);
+            c.drawLine(gx(0f), gy(0.95f), gx(1f), gy(0.95f), p);
+            p.setStyle(Paint.Style.FILL);
+        }
+    }
+
+    private static void shadow(Canvas c, Paint p, Path path) {
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0x55000000);
+        c.save();
+        c.translate(1.5f, 1.5f);
+        c.drawPath(path, p);
+        c.restore();
+    }
+
+    private static void paint(Canvas c, Paint p, Path path, int fill, int outline) {
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(fill);
+        c.drawPath(path, p);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(1.8f);
+        p.setColor(outline);
+        c.drawPath(path, p);
+        p.setStyle(Paint.Style.FILL);
+    }
+
+    private static float gx(float v) {
+        return GLYPH.left + v * GLYPH.width();
+    }
+
+    private static float gy(float v) {
+        return GLYPH.top + v * GLYPH.height();
+    }
+
+    private static RectF gr(float l, float t, float r, float b) {
+        return new RectF(gx(l), gy(t), gx(r), gy(b));
     }
 
     private static int dim(int color) {

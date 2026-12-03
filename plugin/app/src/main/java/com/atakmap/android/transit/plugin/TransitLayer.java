@@ -32,6 +32,8 @@ final class TransitLayer {
     private static final long ICON_STALE_SECONDS = 120L;
 
     private final MapView mapView;
+    /** route_id -> short name / mode / colour, baked from every agency's routes.txt. */
+    private final RouteTable routes;
     private MapGroup group;
 
     /** uid -> marker, so a repeated poll updates in place. */
@@ -39,8 +41,9 @@ final class TransitLayer {
     /** uid -> last time we saw the vehicle in a feed, device clock millis. */
     private final Map<String, Long> lastSeen = new HashMap<>();
 
-    TransitLayer(MapView mapView) {
+    TransitLayer(MapView mapView, RouteTable routes) {
         this.mapView = mapView;
+        this.routes = routes;
     }
 
     private synchronized MapGroup group() {
@@ -71,10 +74,17 @@ final class TransitLayer {
     }
 
     private void applyOnUi(Agency agency, List<Vehicle> vehicles) {
-        int color = IconFactory.colorFor(agency.id);
+        // Only the fallback. A real route_color beats it whenever routes.txt has one.
+        int agencyColor = IconFactory.colorFor(agency.id);
         long now = System.currentTimeMillis();
         MapGroup g = group();
         for (Vehicle v : vehicles) {
+            RouteTable.Route route = routes == null
+                    ? null
+                    : routes.lookup(agency.id, v.routeId);
+            String label = v.shortLabel(route);
+            String mode = route == null ? "bus" : route.mode;
+            int color = route != null && route.color != 0 ? route.color : agencyColor;
             String uid = v.uid();
             Marker m = markers.get(uid);
             GeoPoint gp = new GeoPoint(v.lat, v.lon);
@@ -97,13 +107,15 @@ final class TransitLayer {
             } else {
                 m.setPoint(GeoPointMetaData.wrap(gp));
             }
-            m.setTitle(v.callsign(agency));
-            m.setMetaString("callsign", v.callsign(agency));
+            String callsign = v.callsign(agency, route);
+            m.setTitle(callsign);
+            m.setMetaString("callsign", callsign);
             if (!Float.isNaN(v.bearing))
                 m.setTrack(v.bearing, Double.isNaN(v.speedMps) ? 0d : v.speedMps);
             m.setMetaString("transit_route", v.routeId == null ? "" : v.routeId);
             m.setMetaString("transit_trip", v.tripId == null ? "" : v.tripId);
-            m.setMetaString("remarks", remarks(agency, v));
+            m.setMetaString("transit_mode", mode);
+            m.setMetaString("remarks", remarks(agency, v, route));
 
             // The icon is applied AFTER g.addItem(), never before it. ATAK's icon
             // mapper re-resolves a marker's icon from its CoT type on item-add, and
@@ -113,9 +125,12 @@ final class TransitLayer {
             // dim when the feed position ages out.
             boolean stale = v.timestamp > 0
                     && (now / 1000L) - v.timestamp > ICON_STALE_SECONDS;
-            String iconKey = v.shortLabel() + "|" + stale;
+            // Mode and colour are part of the cache key: a route whose table entry
+            // resolves on a later poll must not keep the chip it was drawn with
+            // before the lookup landed.
+            String iconKey = label + "|" + mode + "|" + color + "|" + stale;
             if (!iconKey.equals(m.getMetaString("transit_icon_key", null))) {
-                IconFactory.apply(m, v.shortLabel(), color, stale);
+                IconFactory.apply(m, label, mode, color, stale);
                 m.setMetaString("transit_icon_key", iconKey);
             }
             lastSeen.put(uid, now);
@@ -187,11 +202,19 @@ final class TransitLayer {
         return markers.size();
     }
 
-    private String remarks(Agency agency, Vehicle v) {
+    private String remarks(Agency agency, Vehicle v, RouteTable.Route route) {
         StringBuilder sb = new StringBuilder();
         sb.append(agency.name);
-        if (v.routeId != null && v.routeId.length() > 0)
+        if (route != null && route.shortName != null) {
+            sb.append("\nRoute: ").append(route.shortName);
+            // Keep the raw id visible: it is what the feed said, and it is the
+            // only thing to go on when a lookup turns out to be wrong.
+            if (!route.shortName.equals(v.routeId))
+                sb.append(" (id ").append(v.routeId).append(')');
+            sb.append("\nMode: ").append(route.mode);
+        } else if (v.routeId != null && v.routeId.length() > 0) {
             sb.append("\nRoute: ").append(v.routeId);
+        }
         if (v.tripId != null && v.tripId.length() > 0)
             sb.append("\nTrip: ").append(v.tripId);
         if (v.vehicleId != null && v.vehicleId.length() > 0)

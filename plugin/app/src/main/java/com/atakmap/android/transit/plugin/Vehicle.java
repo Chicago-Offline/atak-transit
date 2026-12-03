@@ -39,7 +39,24 @@ public final class Vehicle {
         return "transit." + agencyId + "." + id;
     }
 
-    /** What gets drawn inside the marker chip. */
+    /**
+     * What gets drawn inside the marker chip, preferring the rider-facing name.
+     *
+     * A realtime feed names its route with an internal route_id: South Bend's
+     * 4 Lincolnway-Airport reports 7900, and a chip reading "7900" is useless
+     * to anyone standing at the stop. routes.txt maps that id to the short name
+     * the agency prints on the bus, so use it whenever the lookup resolves.
+     */
+    String shortLabel(RouteTable.Route route) {
+        if (route != null && route.shortName != null) {
+            String s = route.shortName.trim();
+            if (s.length() > 0)
+                return s.length() <= 5 ? s : s.substring(0, 5);
+        }
+        return shortLabel();
+    }
+
+    /** Fallback chip text when no route table covers this agency. */
     String shortLabel() {
         if (routeId != null && routeId.length() > 0 && routeId.length() <= 5)
             return routeId;
@@ -53,8 +70,15 @@ public final class Vehicle {
     }
 
     String callsign(Agency agency) {
+        return callsign(agency, null);
+    }
+
+    String callsign(Agency agency, RouteTable.Route route) {
         StringBuilder sb = new StringBuilder();
-        if (routeId != null && routeId.length() > 0)
+        String named = route == null ? null : route.shortName;
+        if (named != null && named.length() > 0)
+            sb.append(named);
+        else if (routeId != null && routeId.length() > 0)
             sb.append(routeId);
         if (label != null && label.length() > 0 && !label.equals(routeId)) {
             if (sb.length() > 0)
