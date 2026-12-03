@@ -205,6 +205,8 @@ def main():
             e["km_from_metro_center"] = None
         if "bbox" in ov:
             e["bbox"] = ov["bbox"]
+        if "static_gtfs" in ov:
+            e["static_gtfs"] = ov["static_gtfs"]
         e["override_reason"] = ov.get("why")
 
     for e in out:

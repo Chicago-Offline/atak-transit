@@ -301,10 +301,15 @@ public final class TransitController {
     }
 
     private void notifyStatus() {
-        final String summary = summary();
         mapView.post(new Runnable() {
             @Override
             public void run() {
+                // summary() reads layer.count(), and TransitLayer inserts its
+                // markers through mapView.post() too. Computing the summary out
+                // here on the poll thread read the marker map before those posts
+                // had run, which is why the header count trailed the per-agency
+                // row by a full cycle. Same handler, queued after them, correct.
+                final String summary = summary();
                 List<StatusListener> copy;
                 synchronized (listeners) {
                     copy = new ArrayList<>(listeners);

@@ -1,8 +1,8 @@
 {
  "schema": "chioff.transit.runtime.v1",
- "generated_at": "2026-12-03T04:36:14+00:00",
+ "generated_at": "2026-12-03T19:42:44+00:00",
  "generator": "tools/build_runtime_registry.py",
- "source_generated_at": "2026-12-03T04:31:15+00:00",
+ "source_generated_at": "2026-12-03T19:42:44+00:00",
  "metros": {
   "chicago": {
    "name": "Chicago",
@@ -290,6 +290,13 @@
     -113.49,
     53.55
    ]
+  },
+  "south-bend": {
+   "name": "South Bend",
+   "center": [
+    -86.25,
+    41.68
+   ]
   }
  },
  "agencies": [
@@ -369,7 +376,7 @@
    "supported": true,
    "vp": "https://mdotmta-gtfs-rt.s3.amazonaws.com/MARC+RT/marc.pb",
    "auth": "none",
-   "status": "empty",
+   "status": "open",
    "bbox": [
     -77.96165,
     38.89904,
@@ -749,24 +756,6 @@
     41.41833,
     -87.54778,
     42.58583
-   ]
-  },
-  {
-   "id": "chicago-south-bend-public-transportation-corporation",
-   "metro": "chicago",
-   "city": "Chicago",
-   "name": "South Bend Public Transportation Corporation",
-   "region": "Indiana, US",
-   "protocol": "gtfs-rt",
-   "supported": true,
-   "vp": "https://passio3.com/transpo/passioTransit/gtfs/realtime/vehiclePositions",
-   "auth": "none",
-   "status": "open",
-   "bbox": [
-    -87.62306,
-    41.59786,
-    -86.31095,
-    41.88417
    ]
   },
   {
@@ -1689,7 +1678,7 @@
    "supported": true,
    "vp": "https://nywaterway.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/vehicleposition",
    "auth": "none",
-   "status": "empty",
+   "status": "open",
    "bbox": [
     -74.07883,
     40.43326,
@@ -2177,6 +2166,24 @@
     47.30555,
     -122.30431,
     48.64364
+   ]
+  },
+  {
+   "id": "south-bend-south-bend-public-transportation-corporation",
+   "metro": "south-bend",
+   "city": "South Bend",
+   "name": "South Bend Public Transportation Corporation",
+   "region": "Indiana, US",
+   "protocol": "gtfs-rt",
+   "supported": true,
+   "vp": "https://passio3.com/transpo/passioTransit/gtfs/realtime/vehiclePositions",
+   "auth": "none",
+   "status": "open",
+   "bbox": [
+    -86.4,
+    41.58,
+    -86.1,
+    41.75
    ]
   },
   {

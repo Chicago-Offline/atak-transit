@@ -1,14 +1,14 @@
 {
   "schema": "chioff.transit.registry.v1",
-  "generated_at": "2026-12-03T04:31:15+00:00",
+  "generated_at": "2026-12-03T19:42:44+00:00",
   "generator": "tools/probe_feeds.py",
   "note": "Regenerate with tools/fetch_catalog.py && tools/build_candidates.py && tools/probe_feeds.py. Verdicts are observations with a timestamp, not guarantees.",
   "tally": {
-    "open": 48,
-    "empty": 5,
+    "open": 52,
+    "empty": 2,
     "needs_key": 57,
     "unreachable": 7,
-    "dead": 2
+    "dead": 1
   },
   "agencies": [
     {
@@ -38,39 +38,38 @@
       ],
       "override_reason": "Two upstream defects in one row. MDB's static sibling for CobbLinc carries a New York bounding box, which geo-assigned a Cobb County, Georgia operator to the NYC metro. And Debug=True makes the InfoPoint endpoint return a human-readable debug page instead of protobuf. Without Debug=True it answers 200 with 1,193 bytes of GTFS-RT (verified 2026-12-02). bbox nulled rather than guessed.",
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 15,
-            "ok": false,
-            "entities": 0,
+            "bytes": 376,
+            "ok": true,
+            "entities": 2,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 0,
-            "reason": "empty_feed"
+            "alerts": 2
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 24772,
+            "bytes": 137384,
             "ok": true,
-            "entities": 22,
+            "entities": 126,
             "vehicle_positions": 0,
-            "trip_updates": 22,
+            "trip_updates": 126,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 1193,
+            "bytes": 3657,
             "ok": true,
-            "entities": 13,
-            "vehicle_positions": 13,
+            "entities": 41,
+            "vehicle_positions": 41,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 33.91068,
-              "lon": -84.46529
+              "lat": 33.94611,
+              "lon": -84.5182
             }
           }
         }
@@ -105,29 +104,29 @@
         "1601"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "open",
         "feeds": {
           "trip_updates": {
             "status": 200,
-            "bytes": 567256,
+            "bytes": 766727,
             "ok": true,
-            "entities": 257,
+            "entities": 483,
             "vehicle_positions": 0,
-            "trip_updates": 257,
+            "trip_updates": 483,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 11574,
+            "bytes": 11698,
             "ok": true,
             "entities": 142,
             "vehicle_positions": 142,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 33.68975,
-              "lon": -84.3154
+              "lat": 33.77507,
+              "lon": -84.24715
             },
             "in_bbox": true
           }
@@ -165,36 +164,36 @@
         "1429"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 57401,
+            "bytes": 75018,
             "ok": false,
             "reason": "not_gtfs_rt",
             "content_type": "application/octet-stream"
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 330732,
+            "bytes": 506839,
             "ok": true,
-            "entities": 2056,
+            "entities": 2474,
             "vehicle_positions": 0,
-            "trip_updates": 2056,
+            "trip_updates": 2474,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 21643,
+            "bytes": 31751,
             "ok": true,
-            "entities": 268,
-            "vehicle_positions": 268,
+            "entities": 379,
+            "vehicle_positions": 379,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 30.30271,
-              "lon": -97.69979
+              "lat": 30.30117,
+              "lon": -97.76044
             },
             "in_bbox": true
           }
@@ -232,7 +231,7 @@
         "3080"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "empty",
         "feeds": {
           "alerts": {
@@ -296,28 +295,36 @@
         "1619"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
-        "verdict": "empty",
+        "checked_at": "2026-12-03T19:41:57+00:00",
+        "verdict": "open",
         "feeds": {
           "trip_updates": {
             "status": 200,
-            "bytes": 13,
-            "ok": false,
-            "entities": 0,
-            "vehicle_positions": 0,
-            "trip_updates": 0,
+            "bytes": 1128,
+            "ok": true,
+            "entities": 3,
+            "vehicle_positions": 3,
+            "trip_updates": 3,
             "alerts": 0,
-            "reason": "empty_feed"
+            "first_vehicle": {
+              "lat": 39.04303,
+              "lon": -76.74214
+            },
+            "in_bbox": true
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 13,
-            "ok": false,
-            "entities": 0,
-            "vehicle_positions": 0,
-            "trip_updates": 0,
+            "bytes": 1128,
+            "ok": true,
+            "entities": 3,
+            "vehicle_positions": 3,
+            "trip_updates": 3,
             "alerts": 0,
-            "reason": "empty_feed"
+            "first_vehicle": {
+              "lat": 39.04303,
+              "lon": -76.74214
+            },
+            "in_bbox": true
           }
         }
       }
@@ -353,7 +360,7 @@
         "3087"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -390,7 +397,7 @@
         "3089"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -427,7 +434,7 @@
         "3083"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -466,7 +473,7 @@
         "1659"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -505,7 +512,7 @@
         "1401"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -540,29 +547,29 @@
         "1386"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 333,
+            "bytes": 615,
             "url_used": "https://api.bart.gov/gtfsrt/alerts.aspx",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 1,
+            "entities": 2,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 1
+            "alerts": 2
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 23721,
+            "bytes": 41149,
             "url_used": "https://api.bart.gov/gtfsrt/tripupdate.aspx",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 59,
+            "entities": 84,
             "vehicle_positions": 0,
-            "trip_updates": 59,
+            "trip_updates": 84,
             "alerts": 0
           }
         }
@@ -601,7 +608,7 @@
         "3055"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -638,7 +645,7 @@
         "2227"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -653,24 +660,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 10774,
+            "bytes": 68824,
             "ok": true,
-            "entities": 15,
+            "entities": 90,
             "vehicle_positions": 0,
-            "trip_updates": 15,
+            "trip_updates": 90,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 906,
+            "bytes": 1768,
             "ok": true,
-            "entities": 6,
-            "vehicle_positions": 6,
+            "entities": 12,
+            "vehicle_positions": 12,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 37.83452,
-              "lon": -122.29305
+              "lat": 37.8313,
+              "lon": -122.28525
             },
             "in_bbox": true
           }
@@ -708,7 +715,7 @@
         "2111"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -723,24 +730,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 245,
+            "bytes": 16753,
             "ok": true,
-            "entities": 2,
+            "entities": 36,
             "vehicle_positions": 0,
-            "trip_updates": 2,
+            "trip_updates": 36,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 161,
+            "bytes": 893,
             "ok": true,
-            "entities": 1,
-            "vehicle_positions": 1,
+            "entities": 6,
+            "vehicle_positions": 6,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 37.3663,
-              "lon": -121.8987
+              "lat": 37.36691,
+              "lon": -121.89835
             },
             "in_bbox": true
           }
@@ -780,7 +787,7 @@
         "3618"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -814,7 +821,7 @@
         "1845"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -851,7 +858,7 @@
         "1743"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -888,7 +895,7 @@
         "3224"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -927,7 +934,7 @@
         "1977"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -964,7 +971,7 @@
         "1523"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -1001,38 +1008,38 @@
         "1604"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 211659,
+            "bytes": 232371,
             "ok": true,
-            "entities": 93,
+            "entities": 104,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 93
+            "alerts": 104
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 540241,
+            "bytes": 1000309,
             "ok": true,
-            "entities": 1256,
+            "entities": 1700,
             "vehicle_positions": 0,
-            "trip_updates": 1256,
+            "trip_updates": 1700,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 38338,
+            "bytes": 84841,
             "ok": true,
-            "entities": 319,
-            "vehicle_positions": 319,
+            "entities": 761,
+            "vehicle_positions": 761,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 42.30051,
-              "lon": -71.11359
+              "lat": 42.34996,
+              "lon": -71.07792
             },
             "in_bbox": true
           }
@@ -1070,7 +1077,7 @@
         "1517"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -1107,7 +1114,7 @@
         "1422"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "unreachable",
         "feeds": {
           "alerts": {
@@ -1151,7 +1158,7 @@
       "static_gtfs": null,
       "source": "curated",
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "key_env": "ATAK_TRANSIT_KEY_US_IL_CTA_BUS",
@@ -1178,7 +1185,7 @@
       "static_gtfs": null,
       "source": "curated",
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "key_env": "ATAK_TRANSIT_KEY_US_IL_CTA_RAIL",
@@ -1218,75 +1225,10 @@
         "3353"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
-      }
-    },
-    {
-      "id": "chicago-south-bend-public-transportation-corporation",
-      "metro": "chicago",
-      "city": "Chicago",
-      "name": "South Bend Public Transportation Corporation",
-      "region": "Indiana, US",
-      "protocol": "gtfs-rt",
-      "feeds": {
-        "alerts": "https://passio3.com/transpo/passioTransit/gtfs/realtime/serviceAlerts",
-        "trip_updates": "https://passio3.com/transpo/passioTransit/gtfs/realtime/tripUpdates",
-        "vehicle_positions": "https://passio3.com/transpo/passioTransit/gtfs/realtime/vehiclePositions"
-      },
-      "auth": {
-        "mode": "none"
-      },
-      "bbox": [
-        -87.6230556,
-        41.597858,
-        -86.310951,
-        41.8841667
-      ],
-      "assigned_by": "geo",
-      "km_from_metro_center": 57.1,
-      "static_gtfs": "http://www.mysouthshoreline.com/google/google_transit.zip",
-      "source": "mobilitydatabase",
-      "mdb_ids": [
-        "3075",
-        "3076",
-        "3077"
-      ],
-      "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
-        "verdict": "open",
-        "feeds": {
-          "alerts": {
-            "status": 200,
-            "bytes": 421,
-            "ok": true,
-            "entities": 1,
-            "vehicle_positions": 0,
-            "trip_updates": 0,
-            "alerts": 1
-          },
-          "trip_updates": {
-            "status": 200,
-            "bytes": 557,
-            "ok": true,
-            "entities": 2,
-            "vehicle_positions": 0,
-            "trip_updates": 2,
-            "alerts": 0
-          },
-          "vehicle_positions": {
-            "status": 200,
-            "bytes": 15,
-            "ok": false,
-            "entities": 0,
-            "vehicle_positions": 0,
-            "trip_updates": 0,
-            "alerts": 0,
-            "reason": "empty_feed"
-          }
-        }
       }
     },
     {
@@ -1320,12 +1262,12 @@
         "3413"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:28+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 48839,
+            "bytes": 49197,
             "ok": true,
             "entities": 68,
             "vehicle_positions": 0,
@@ -1334,24 +1276,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 372265,
+            "bytes": 1768201,
             "ok": true,
-            "entities": 143,
+            "entities": 597,
             "vehicle_positions": 0,
-            "trip_updates": 143,
+            "trip_updates": 597,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 14152,
+            "bytes": 23591,
             "ok": true,
-            "entities": 225,
-            "vehicle_positions": 225,
+            "entities": 316,
+            "vehicle_positions": 316,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 41.53176,
-              "lon": -81.58593
+              "lat": 41.35384,
+              "lon": -81.45344
             },
             "in_bbox": true
           }
@@ -1389,7 +1331,7 @@
         "1432"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:57+00:00",
         "verdict": "unreachable",
         "feeds": {
           "alerts": {
@@ -1442,7 +1384,7 @@
         "1457"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "unreachable",
         "feeds": {
           "trip_updates": {
@@ -1491,12 +1433,12 @@
         "1678"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 52542,
+            "bytes": 52624,
             "ok": true,
             "entities": 88,
             "vehicle_positions": 0,
@@ -1505,24 +1447,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 264432,
+            "bytes": 546390,
             "ok": true,
-            "entities": 322,
+            "entities": 661,
             "vehicle_positions": 0,
-            "trip_updates": 322,
+            "trip_updates": 661,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 25443,
+            "bytes": 46640,
             "ok": true,
-            "entities": 300,
-            "vehicle_positions": 300,
+            "entities": 538,
+            "vehicle_positions": 538,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 40.01661,
-              "lon": -105.24905
+              "lat": 40.02717,
+              "lon": -105.25828
             },
             "in_bbox": true
           }
@@ -1560,7 +1502,7 @@
         "2398"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -1575,24 +1517,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 2129,
+            "bytes": 7494,
             "ok": true,
-            "entities": 6,
+            "entities": 20,
             "vehicle_positions": 0,
-            "trip_updates": 6,
+            "trip_updates": 20,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 390,
+            "bytes": 621,
             "ok": true,
-            "entities": 5,
-            "vehicle_positions": 5,
+            "entities": 8,
+            "vehicle_positions": 8,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 40.02715,
-              "lon": -105.21263
+              "lat": 40.01736,
+              "lon": -105.25877
             },
             "in_bbox": true
           }
@@ -1632,7 +1574,7 @@
         "1573"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -1671,7 +1613,7 @@
         "1444"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -1708,44 +1650,44 @@
         "1498"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 8987,
+            "bytes": 8604,
             "url_used": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Alert/Alerts.pb",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 20,
+            "entities": 19,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 20
+            "alerts": 19
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 532803,
+            "bytes": 2021739,
             "url_used": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 425,
+            "entities": 1677,
             "vehicle_positions": 0,
-            "trip_updates": 425,
+            "trip_updates": 1677,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 14288,
+            "bytes": 39693,
             "url_used": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 148,
-            "vehicle_positions": 148,
+            "entities": 410,
+            "vehicle_positions": 410,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 53.49391,
-              "lon": -113.51645
+              "lat": 53.54411,
+              "lon": -113.49343
             },
             "in_bbox": true
           }
@@ -1783,7 +1725,7 @@
         "1519"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -1820,7 +1762,7 @@
         "1685"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -1859,7 +1801,7 @@
         "1668"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -1896,7 +1838,7 @@
         "1566"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -1911,24 +1853,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 3194,
+            "bytes": 17491,
             "ok": true,
-            "entities": 4,
+            "entities": 12,
             "vehicle_positions": 0,
-            "trip_updates": 4,
+            "trip_updates": 12,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 625,
+            "bytes": 969,
             "ok": true,
-            "entities": 5,
-            "vehicle_positions": 5,
+            "entities": 8,
+            "vehicle_positions": 8,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 33.86802,
-              "lon": -118.35686
+              "lat": 33.83212,
+              "lon": -118.38855
             },
             "in_bbox": true
           }
@@ -1966,29 +1908,29 @@
         "1438"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 1997,
+            "bytes": 1654,
             "url_used": "https://gtfs.bigbluebus.com/alerts.bin",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 5,
+            "entities": 4,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 5
+            "alerts": 4
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 28485,
+            "bytes": 93194,
             "url_used": "https://gtfs.bigbluebus.com/tripupdates.bin",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 50,
+            "entities": 196,
             "vehicle_positions": 0,
-            "trip_updates": 50,
+            "trip_updates": 196,
             "alerts": 0
           },
           "vehicle_positions": {
@@ -2037,7 +1979,7 @@
         "1796"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -2052,24 +1994,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 837,
+            "bytes": 21998,
             "ok": true,
-            "entities": 3,
+            "entities": 21,
             "vehicle_positions": 0,
-            "trip_updates": 3,
+            "trip_updates": 21,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 580,
+            "bytes": 1029,
             "ok": true,
-            "entities": 6,
-            "vehicle_positions": 6,
+            "entities": 11,
+            "vehicle_positions": 11,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 34.01745,
-              "lon": -118.14967
+              "lat": 34.05338,
+              "lon": -118.24512
             },
             "in_bbox": true
           }
@@ -2107,7 +2049,7 @@
         "2230"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "unreachable",
         "feeds": {
           "alerts": {
@@ -2162,7 +2104,7 @@
         "1575"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -2201,7 +2143,7 @@
         "2893"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -2238,38 +2180,38 @@
         "2219"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:58+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 783,
+            "bytes": 425,
             "ok": true,
-            "entities": 5,
+            "entities": 3,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 5
+            "alerts": 3
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 54179,
+            "bytes": 156561,
             "ok": true,
-            "entities": 45,
+            "entities": 108,
             "vehicle_positions": 0,
-            "trip_updates": 45,
+            "trip_updates": 108,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 1891,
+            "bytes": 3464,
             "ok": true,
-            "entities": 21,
-            "vehicle_positions": 21,
+            "entities": 38,
+            "vehicle_positions": 38,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 34.01215,
-              "lon": -118.11768
+              "lat": 34.06318,
+              "lon": -118.16895
             },
             "in_bbox": true
           }
@@ -2307,7 +2249,7 @@
         "1643"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -2323,26 +2265,26 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 18710,
+            "bytes": 27897,
             "ok": true,
-            "entities": 191,
+            "entities": 283,
             "vehicle_positions": 0,
-            "trip_updates": 191,
+            "trip_updates": 283,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 18603,
+            "bytes": 26694,
             "url_used": "https://api.octa.net/GTFSRealTime/protoBuf/VehiclePositions.aspx",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 167,
-            "vehicle_positions": 167,
+            "entities": 239,
+            "vehicle_positions": 239,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 33.90241,
-              "lon": -117.98334
+              "lat": 33.80358,
+              "lon": -117.88626
             },
             "in_bbox": true
           }
@@ -2378,7 +2320,7 @@
         "1655"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -2395,13 +2337,13 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 476,
+            "bytes": 2356,
             "url_used": "https://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 8,
+            "entities": 41,
             "vehicle_positions": 0,
-            "trip_updates": 8,
+            "trip_updates": 41,
             "alerts": 0
           }
         }
@@ -2438,7 +2380,7 @@
         "2222"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -2453,22 +2395,26 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 1709,
+            "bytes": 1693,
             "ok": true,
-            "entities": 4,
+            "entities": 3,
             "vehicle_positions": 0,
-            "trip_updates": 4,
+            "trip_updates": 3,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 15,
-            "ok": false,
-            "entities": 0,
-            "vehicle_positions": 0,
+            "bytes": 161,
+            "ok": true,
+            "entities": 2,
+            "vehicle_positions": 2,
             "trip_updates": 0,
             "alerts": 0,
-            "reason": "empty_feed"
+            "first_vehicle": {
+              "lat": 34.05988,
+              "lon": -118.12589
+            },
+            "in_bbox": true
           }
         }
       }
@@ -2500,7 +2446,7 @@
         "1689"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:29+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "empty",
         "feeds": {
           "alerts": {
@@ -2549,38 +2495,38 @@
         "3524"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 1587,
+            "bytes": 4344,
             "ok": true,
-            "entities": 1,
+            "entities": 2,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 1
+            "alerts": 2
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 62047,
+            "bytes": 142153,
             "ok": true,
-            "entities": 71,
+            "entities": 167,
             "vehicle_positions": 0,
-            "trip_updates": 71,
+            "trip_updates": 167,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 8599,
+            "bytes": 20164,
             "ok": true,
-            "entities": 65,
-            "vehicle_positions": 65,
+            "entities": 151,
+            "vehicle_positions": 151,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 26.11299,
-              "lon": -80.14016
+              "lat": 26.01097,
+              "lon": -80.14191
             },
             "in_bbox": true
           }
@@ -2618,7 +2564,7 @@
         "1739"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -2655,39 +2601,38 @@
         "3674"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 15,
-            "ok": false,
-            "entities": 0,
-            "vehicle_positions": 0,
-            "trip_updates": 0,
-            "alerts": 0,
-            "reason": "empty_feed"
-          },
-          "trip_updates": {
-            "status": 200,
-            "bytes": 62,
+            "bytes": 404,
             "ok": true,
             "entities": 1,
             "vehicle_positions": 0,
-            "trip_updates": 1,
+            "trip_updates": 0,
+            "alerts": 1
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 1196,
+            "ok": true,
+            "entities": 10,
+            "vehicle_positions": 0,
+            "trip_updates": 10,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 94,
+            "bytes": 757,
             "ok": true,
-            "entities": 1,
-            "vehicle_positions": 1,
+            "entities": 10,
+            "vehicle_positions": 10,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 26.62088,
-              "lon": -80.06893
+              "lat": 25.77883,
+              "lon": -80.19621
             },
             "in_bbox": true
           }
@@ -2725,7 +2670,7 @@
         "2130"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -2739,24 +2684,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 228327,
+            "bytes": 270658,
             "ok": true,
-            "entities": 224,
+            "entities": 336,
             "vehicle_positions": 0,
-            "trip_updates": 149,
+            "trip_updates": 261,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 6547,
+            "bytes": 11800,
             "ok": true,
-            "entities": 105,
-            "vehicle_positions": 105,
+            "entities": 188,
+            "vehicle_positions": 188,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 43.18545,
-              "lon": -88.00742
+              "lat": 43.06794,
+              "lon": -87.92142
             },
             "in_bbox": true
           }
@@ -2794,38 +2739,38 @@
         "1683"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 61353,
+            "bytes": 61565,
             "ok": true,
-            "entities": 85,
+            "entities": 84,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 85
+            "alerts": 84
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 345296,
+            "bytes": 901995,
             "ok": true,
-            "entities": 347,
+            "entities": 884,
             "vehicle_positions": 0,
-            "trip_updates": 347,
+            "trip_updates": 884,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 27751,
+            "bytes": 67593,
             "ok": true,
-            "entities": 318,
-            "vehicle_positions": 318,
+            "entities": 761,
+            "vehicle_positions": 761,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 45.01251,
-              "lon": -93.24739
+              "lat": 44.98695,
+              "lon": -93.25475
             },
             "in_bbox": true
           }
@@ -2859,7 +2804,7 @@
         "1969"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "dead",
         "feeds": {
           "vehicle_positions": {
@@ -2902,7 +2847,7 @@
         "3528"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -2917,24 +2862,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 787,
+            "bytes": 2625,
             "ok": true,
-            "entities": 4,
+            "entities": 21,
             "vehicle_positions": 0,
-            "trip_updates": 4,
+            "trip_updates": 21,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 345,
+            "bytes": 1790,
             "ok": true,
-            "entities": 4,
-            "vehicle_positions": 4,
+            "entities": 21,
+            "vehicle_positions": 21,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 44.97068,
-              "lon": -93.24565
+              "lat": 44.97866,
+              "lon": -93.22626
             },
             "in_bbox": true
           }
@@ -2974,7 +2919,7 @@
         "3017"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3013,7 +2958,7 @@
         "3026"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3052,7 +2997,7 @@
         "1368"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3091,7 +3036,7 @@
         "3011"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3130,7 +3075,7 @@
         "3030"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3169,7 +3114,7 @@
         "3029"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3208,7 +3153,7 @@
         "3023"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3247,7 +3192,7 @@
         "3002"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3286,7 +3231,7 @@
         "3005"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3325,7 +3270,7 @@
         "3014"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3364,7 +3309,7 @@
         "3008"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3403,7 +3348,7 @@
         "3020"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3442,7 +3387,7 @@
         "3347"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -3479,7 +3424,7 @@
         "1622"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "unreachable",
         "feeds": {
           "alerts": {
@@ -3523,7 +3468,7 @@
       "static_gtfs": null,
       "source": "curated",
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "key_env": "ATAK_TRANSIT_KEY_US_NY_MTA_BUSTIME",
@@ -3567,34 +3512,34 @@
         "1636"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:41:59+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 210253,
+            "bytes": 187381,
             "ok": true,
-            "entities": 149,
+            "entities": 134,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 149
+            "alerts": 134
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 47824,
+            "bytes": 108495,
             "ok": true,
-            "entities": 120,
-            "vehicle_positions": 60,
-            "trip_updates": 60,
+            "entities": 248,
+            "vehicle_positions": 124,
+            "trip_updates": 124,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 47824,
+            "bytes": 108495,
             "ok": true,
-            "entities": 120,
-            "vehicle_positions": 60,
-            "trip_updates": 60,
+            "entities": 248,
+            "vehicle_positions": 124,
+            "trip_updates": 124,
             "alerts": 0
           }
         }
@@ -3632,8 +3577,8 @@
         "3200"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
-        "verdict": "empty",
+        "checked_at": "2026-12-03T19:41:59+00:00",
+        "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
@@ -3647,23 +3592,26 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 15,
-            "ok": false,
-            "entities": 0,
+            "bytes": 3104,
+            "ok": true,
+            "entities": 57,
             "vehicle_positions": 0,
-            "trip_updates": 0,
-            "alerts": 0,
-            "reason": "empty_feed"
+            "trip_updates": 57,
+            "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 15,
-            "ok": false,
-            "entities": 0,
-            "vehicle_positions": 0,
+            "bytes": 696,
+            "ok": true,
+            "entities": 13,
+            "vehicle_positions": 13,
             "trip_updates": 0,
             "alerts": 0,
-            "reason": "empty_feed"
+            "first_vehicle": {
+              "lat": 40.77137,
+              "lon": -74.01259
+            },
+            "in_bbox": true
           }
         }
       }
@@ -3697,8 +3645,8 @@
         "1639"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
-        "verdict": "empty",
+        "checked_at": "2026-12-03T19:42:00+00:00",
+        "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
@@ -3714,15 +3662,14 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 15,
+            "bytes": 1700,
             "url_used": "https://nycferry.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
             "scheme_upgraded": true,
-            "ok": false,
-            "entities": 0,
+            "ok": true,
+            "entities": 30,
             "vehicle_positions": 0,
-            "trip_updates": 0,
-            "alerts": 0,
-            "reason": "empty_feed"
+            "trip_updates": 30,
+            "alerts": 0
           }
         }
       }
@@ -3754,7 +3701,7 @@
         "1623"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -3799,25 +3746,25 @@
         "1637"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "open",
         "feeds": {
           "trip_updates": {
             "status": 200,
-            "bytes": 4810,
+            "bytes": 8103,
             "ok": true,
-            "entities": 12,
-            "vehicle_positions": 6,
-            "trip_updates": 6,
+            "entities": 20,
+            "vehicle_positions": 10,
+            "trip_updates": 10,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 4810,
+            "bytes": 8103,
             "ok": true,
-            "entities": 12,
-            "vehicle_positions": 6,
-            "trip_updates": 6,
+            "entities": 20,
+            "vehicle_positions": 10,
+            "trip_updates": 10,
             "alerts": 0
           }
         }
@@ -3852,7 +3799,7 @@
         "1472"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:30+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "unreachable",
         "feeds": {
           "trip_updates": {
@@ -3904,38 +3851,38 @@
         "3063"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 8588,
+            "bytes": 7461,
             "ok": true,
-            "entities": 26,
+            "entities": 21,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 26
+            "alerts": 21
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 5746,
+            "bytes": 4900,
             "ok": true,
-            "entities": 60,
+            "entities": 50,
             "vehicle_positions": 0,
-            "trip_updates": 60,
+            "trip_updates": 50,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 5594,
+            "bytes": 5439,
             "ok": true,
-            "entities": 44,
-            "vehicle_positions": 44,
+            "entities": 43,
+            "vehicle_positions": 43,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 40.08294,
-              "lon": -74.93389
+              "lat": 40.10163,
+              "lon": -75.15459
             },
             "in_bbox": true
           }
@@ -3973,38 +3920,38 @@
         "1722"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 20607,
+            "bytes": 22852,
             "ok": true,
-            "entities": 24,
+            "entities": 27,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 24
+            "alerts": 27
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 279141,
+            "bytes": 441751,
             "ok": true,
-            "entities": 380,
+            "entities": 653,
             "vehicle_positions": 0,
-            "trip_updates": 380,
+            "trip_updates": 653,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 46821,
+            "bytes": 62789,
             "ok": true,
-            "entities": 499,
-            "vehicle_positions": 499,
+            "entities": 590,
+            "vehicle_positions": 590,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 33.48058,
-              "lon": -111.89471
+              "lat": 33.45124,
+              "lon": -112.01195
             },
             "in_bbox": true
           }
@@ -4031,7 +3978,7 @@
       "static_gtfs": null,
       "source": "curated",
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "key_env": "ATAK_TRANSIT_KEY_US_PA_PRT_BUSTIME",
@@ -4072,7 +4019,7 @@
         "1716"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -4088,28 +4035,28 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 1694,
+            "bytes": 3662,
             "url_used": "https://truetime.portauthority.org/gtfsrt-train/trips",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 7,
+            "entities": 16,
             "vehicle_positions": 0,
-            "trip_updates": 7,
+            "trip_updates": 16,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 1785,
+            "bytes": 2136,
             "url_used": "https://truetime.portauthority.org/gtfsrt-train/vehicles",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 37,
-            "vehicle_positions": 37,
+            "entities": 42,
+            "vehicle_positions": 42,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 40.34016,
-              "lon": -80.05872
+              "lat": 40.3396,
+              "lon": -80.05859
             },
             "in_bbox": true
           }
@@ -4146,7 +4093,7 @@
       ],
       "override_reason": "Catalog typo: 'VehiclePostions' is missing an i. Fixed here, but the origin still returns Cloudflare 521 on the corrected https URL as of 2026-12-02, so this stays unreachable for a reason that is not ours.",
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "unreachable",
         "feeds": {
           "trip_updates": {
@@ -4195,7 +4142,7 @@
         "2747"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -4209,24 +4156,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 3099,
+            "bytes": 5186,
             "ok": true,
-            "entities": 5,
+            "entities": 12,
             "vehicle_positions": 0,
-            "trip_updates": 5,
+            "trip_updates": 12,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 239,
+            "bytes": 556,
             "ok": true,
-            "entities": 3,
-            "vehicle_positions": 3,
+            "entities": 7,
+            "vehicle_positions": 7,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 45.39698,
-              "lon": -122.25863
+              "lat": 45.38344,
+              "lon": -122.23215
             },
             "in_bbox": true
           }
@@ -4264,7 +4211,7 @@
         "3414"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -4279,24 +4226,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 308,
+            "bytes": 23206,
             "ok": true,
-            "entities": 1,
+            "entities": 40,
             "vehicle_positions": 0,
-            "trip_updates": 1,
+            "trip_updates": 40,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 214,
+            "bytes": 1073,
             "ok": true,
-            "entities": 2,
-            "vehicle_positions": 2,
+            "entities": 11,
+            "vehicle_positions": 11,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 45.30567,
-              "lon": -122.76273
+              "lat": 45.25954,
+              "lon": -122.75724
             },
             "in_bbox": true
           }
@@ -4334,7 +4281,7 @@
         "1505"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -4373,7 +4320,7 @@
         "1478"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -4412,7 +4359,7 @@
         "1710"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -4451,7 +4398,7 @@
         "1746"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -4490,7 +4437,7 @@
         "1671"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -4527,7 +4474,7 @@
         "1688"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -4566,7 +4513,7 @@
         "1441"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -4600,7 +4547,7 @@
         "1548"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -4637,38 +4584,38 @@
         "1450"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 3534,
+            "bytes": 6431,
             "ok": true,
-            "entities": 12,
+            "entities": 15,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 12
+            "alerts": 15
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 105289,
+            "bytes": 151765,
             "ok": true,
-            "entities": 150,
+            "entities": 212,
             "vehicle_positions": 0,
-            "trip_updates": 150,
+            "trip_updates": 212,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 10875,
+            "bytes": 14367,
             "ok": true,
-            "entities": 88,
-            "vehicle_positions": 88,
+            "entities": 116,
+            "vehicle_positions": 116,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 47.8801,
-              "lon": -122.23842
+              "lat": 47.81193,
+              "lon": -122.32301
             },
             "in_bbox": true
           }
@@ -4706,7 +4653,7 @@
         "3074"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:00+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -4721,24 +4668,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 1242,
+            "bytes": 32736,
             "ok": true,
-            "entities": 28,
+            "entities": 66,
             "vehicle_positions": 0,
-            "trip_updates": 28,
+            "trip_updates": 66,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 1334,
+            "bytes": 1941,
             "ok": true,
-            "entities": 20,
-            "vehicle_positions": 20,
+            "entities": 25,
+            "vehicle_positions": 25,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 48.00572,
-              "lon": -122.20055
+              "lat": 47.92147,
+              "lon": -122.22291
             },
             "in_bbox": true
           }
@@ -4776,7 +4723,7 @@
         "1539"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -4790,24 +4737,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 195673,
+            "bytes": 327328,
             "ok": true,
-            "entities": 209,
+            "entities": 383,
             "vehicle_positions": 0,
-            "trip_updates": 209,
+            "trip_updates": 383,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 4041,
+            "bytes": 5469,
             "ok": true,
-            "entities": 45,
-            "vehicle_positions": 45,
+            "entities": 61,
+            "vehicle_positions": 61,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 47.06839,
-              "lon": -122.76381
+              "lat": 46.98298,
+              "lon": -122.92065
             },
             "in_bbox": true
           }
@@ -4845,38 +4792,38 @@
         "1542"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 46978,
+            "bytes": 56671,
             "ok": true,
-            "entities": 75,
+            "entities": 93,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 75
+            "alerts": 93
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 762885,
+            "bytes": 1148869,
             "ok": true,
-            "entities": 767,
+            "entities": 1118,
             "vehicle_positions": 0,
-            "trip_updates": 767,
+            "trip_updates": 1118,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 34234,
+            "bytes": 49850,
             "ok": true,
-            "entities": 352,
-            "vehicle_positions": 352,
+            "entities": 513,
+            "vehicle_positions": 513,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 47.63659,
-              "lon": -122.37033
+              "lat": 47.6453,
+              "lon": -122.37016
             },
             "in_bbox": true
           }
@@ -4914,28 +4861,28 @@
         "2694"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 29009,
+            "bytes": 30800,
             "ok": true,
-            "entities": 17,
+            "entities": 19,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 17
+            "alerts": 19
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 140250,
+            "bytes": 288768,
             "ok": false,
             "reason": "not_gtfs_rt",
             "content_type": ""
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 18150,
+            "bytes": 26443,
             "ok": false,
             "reason": "not_gtfs_rt",
             "content_type": ""
@@ -4976,7 +4923,7 @@
         "1545"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -5003,13 +4950,15 @@
       "static_gtfs": null,
       "source": "curated",
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
-        "verdict": "dead",
+        "checked_at": "2026-12-03T19:42:01+00:00",
+        "verdict": "open",
         "feeds": {
           "vehicle_positions": {
-            "status": 429,
-            "bytes": 81,
-            "reason": "http_error",
+            "status": 200,
+            "bytes": 4688,
+            "ok": true,
+            "covered_agencies": 12,
+            "note": "agency coverage listing; vehicle counts need per-route calls",
             "key_source": "public_test_key"
           }
         },
@@ -5047,7 +4996,7 @@
         "1675"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -5086,7 +5035,7 @@
         "1554"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -5125,10 +5074,80 @@
         "1557"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
+      }
+    },
+    {
+      "id": "south-bend-south-bend-public-transportation-corporation",
+      "metro": "south-bend",
+      "city": "South Bend",
+      "name": "South Bend Public Transportation Corporation",
+      "region": "Indiana, US",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "alerts": "https://passio3.com/transpo/passioTransit/gtfs/realtime/serviceAlerts",
+        "trip_updates": "https://passio3.com/transpo/passioTransit/gtfs/realtime/tripUpdates",
+        "vehicle_positions": "https://passio3.com/transpo/passioTransit/gtfs/realtime/vehiclePositions"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "bbox": [
+        -86.4,
+        41.58,
+        -86.1,
+        41.75
+      ],
+      "assigned_by": "override",
+      "km_from_metro_center": null,
+      "static_gtfs": "https://passio3.com/transpo/passioTransit/gtfs/google_transit.zip",
+      "source": "mobilitydatabase",
+      "mdb_ids": [
+        "3075",
+        "3076",
+        "3077"
+      ],
+      "override_reason": "MDB paired Transpo's realtime feed (passio3.com/transpo) with the South Shore Line's static GTFS (mysouthshoreline.com/google/google_transit.zip). NICTD South Shore is the Chicago-South Bend commuter rail, so this St. Joseph County, Indiana city bus operator inherited a bounding box spanning Millennium Station to South Bend. Its centroid landed 57.1 km from the Loop, inside RADIUS_KM=75, and geo-assigned Transpo to the Chicago metro. bbox replaced with the observed live vehicle extent (lon -86.3164..-86.1793, lat 41.6296..41.7126 across 18 vehicles, 2026-12-03) padded to the Transpo service area. south-bend added as its own metro because a corrected centroid sits ~118 km from Chicago, past RADIUS_KM, which would otherwise drop the agency from the registry entirely - and it is the only keyless open feed in the region. static_gtfs was the SAME mispairing and is also corrected here: the inherited mysouthshoreline.com zip describes NICTD rail (routes 'Lakeshore'/'Monon', agency NICTD) and contains nothing about Transpo bus. The real Transpo static feed is passio3.com/transpo/passioTransit/gtfs/google_transit.zip (verified 2026-12-03: HTTP 200, 376128 B, valid zip, agency_id 3490, 8 files). It carries route_short_name for every route_id the realtime feed emits - e.g. 7900='4' Lincolnway-Airport, 7902='1' McKinley-Mishawaka, 7249='16' Blackthorn Express - which is what marker chips should show instead of the raw route_id.",
+      "probe": {
+        "checked_at": "2026-12-03T19:42:01+00:00",
+        "verdict": "open",
+        "feeds": {
+          "alerts": {
+            "status": 200,
+            "bytes": 344,
+            "ok": true,
+            "entities": 1,
+            "vehicle_positions": 0,
+            "trip_updates": 0,
+            "alerts": 1
+          },
+          "trip_updates": {
+            "status": 200,
+            "bytes": 19431,
+            "ok": true,
+            "entities": 32,
+            "vehicle_positions": 0,
+            "trip_updates": 32,
+            "alerts": 0
+          },
+          "vehicle_positions": {
+            "status": 200,
+            "bytes": 1801,
+            "ok": true,
+            "entities": 23,
+            "vehicle_positions": 23,
+            "trip_updates": 0,
+            "alerts": 0,
+            "first_vehicle": {
+              "lat": 41.68941,
+              "lon": -86.18166
+            },
+            "in_bbox": true
+          }
+        }
       }
     },
     {
@@ -5162,40 +5181,40 @@
         "1416"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 17498,
+            "bytes": 20088,
             "ok": true,
-            "entities": 24,
+            "entities": 29,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 24
+            "alerts": 29
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 102995,
+            "bytes": 176850,
             "url_used": "https://www.metrostlouis.org/RealTimeData/StlRealTimeTrips.pb",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 79,
+            "entities": 133,
             "vehicle_positions": 0,
-            "trip_updates": 79,
+            "trip_updates": 133,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 7623,
+            "bytes": 12266,
             "ok": true,
-            "entities": 79,
-            "vehicle_positions": 79,
+            "entities": 127,
+            "vehicle_positions": 127,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 38.68474,
-              "lon": -90.30235
+              "lat": 38.55445,
+              "lon": -90.25494
             },
             "in_bbox": true
           }
@@ -5233,44 +5252,44 @@
         "1419"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 8262,
+            "bytes": 10857,
             "url_used": "https://opendata.burlington.ca/gtfs-rt/GTFS_ServiceAlerts.pb",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 9,
+            "entities": 10,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 9
+            "alerts": 10
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 37682,
+            "bytes": 302639,
             "url_used": "https://opendata.burlington.ca/gtfs-rt/GTFS_TripUpdates.pb",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 31,
+            "entities": 241,
             "vehicle_positions": 0,
-            "trip_updates": 31,
+            "trip_updates": 241,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 1442,
+            "bytes": 6634,
             "url_used": "https://opendata.burlington.ca/gtfs-rt/GTFS_VehiclePositions.pb",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 10,
-            "vehicle_positions": 10,
+            "entities": 49,
+            "vehicle_positions": 49,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 43.36853,
-              "lon": -79.76897
+              "lat": 43.30876,
+              "lon": -79.85545
             },
             "in_bbox": true
           }
@@ -5308,7 +5327,7 @@
         "1468"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -5322,24 +5341,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 93542,
+            "bytes": 257875,
             "ok": true,
-            "entities": 80,
+            "entities": 247,
             "vehicle_positions": 0,
-            "trip_updates": 80,
+            "trip_updates": 247,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 4151,
+            "bytes": 11851,
             "ok": true,
-            "entities": 42,
-            "vehicle_positions": 42,
+            "entities": 120,
+            "vehicle_positions": 120,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 43.80107,
-              "lon": -79.15073
+              "lat": 43.84503,
+              "lon": -79.00558
             },
             "in_bbox": true
           }
@@ -5377,38 +5396,38 @@
         "1460"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:31+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 18303,
+            "bytes": 24656,
             "ok": true,
-            "entities": 25,
+            "entities": 34,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 25
+            "alerts": 34
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 219628,
+            "bytes": 571145,
             "ok": true,
-            "entities": 111,
+            "entities": 293,
             "vehicle_positions": 0,
-            "trip_updates": 111,
+            "trip_updates": 293,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 8775,
+            "bytes": 20901,
             "ok": true,
-            "entities": 91,
-            "vehicle_positions": 91,
+            "entities": 214,
+            "vehicle_positions": 214,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 43.24578,
-              "lon": -79.83911
+              "lat": 43.2244,
+              "lon": -79.78565
             },
             "in_bbox": true
           }
@@ -5444,29 +5463,29 @@
         "1612"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "open",
         "feeds": {
           "trip_updates": {
             "status": 200,
-            "bytes": 306692,
+            "bytes": 981138,
             "ok": true,
-            "entities": 181,
+            "entities": 591,
             "vehicle_positions": 0,
-            "trip_updates": 181,
+            "trip_updates": 591,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 10019,
+            "bytes": 26344,
             "ok": true,
-            "entities": 126,
-            "vehicle_positions": 126,
+            "entities": 331,
+            "vehicle_positions": 331,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 43.58436,
-              "lon": -79.65362
+              "lat": 43.50457,
+              "lon": -79.64662
             },
             "in_bbox": true
           }
@@ -5500,20 +5519,20 @@
         "2140"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:01+00:00",
         "verdict": "open",
         "feeds": {
           "vehicle_positions": {
             "status": 200,
-            "bytes": 79457,
+            "bytes": 125410,
             "ok": true,
-            "entities": 1260,
-            "vehicle_positions": 1260,
+            "entities": 1795,
+            "vehicle_positions": 1795,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 43.74685,
-              "lon": -79.62202
+              "lat": 43.72851,
+              "lon": -79.47588
             },
             "in_bbox": true
           }
@@ -5549,33 +5568,33 @@
         "1750"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "open",
         "feeds": {
           "trip_updates": {
             "status": 200,
-            "bytes": 149970,
+            "bytes": 627087,
             "url_used": "https://rtu.york.ca/gtfsrealtime/TripUpdates",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 124,
+            "entities": 507,
             "vehicle_positions": 0,
-            "trip_updates": 124,
+            "trip_updates": 507,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 6181,
+            "bytes": 22330,
             "url_used": "https://rtu.york.ca/gtfsrealtime/VehiclePositions",
             "scheme_upgraded": true,
             "ok": true,
-            "entities": 74,
-            "vehicle_positions": 74,
+            "entities": 268,
+            "vehicle_positions": 268,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 43.80907,
-              "lon": -79.47523
+              "lat": 43.79707,
+              "lon": -79.42496
             },
             "in_bbox": true
           }
@@ -5613,38 +5632,38 @@
         "2517"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
             "status": 200,
-            "bytes": 5053,
+            "bytes": 4784,
             "ok": true,
-            "entities": 27,
+            "entities": 26,
             "vehicle_positions": 0,
             "trip_updates": 0,
-            "alerts": 27
+            "alerts": 26
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 67394,
+            "bytes": 160810,
             "ok": true,
-            "entities": 58,
+            "entities": 144,
             "vehicle_positions": 0,
-            "trip_updates": 58,
+            "trip_updates": 144,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 3037,
+            "bytes": 5398,
             "ok": true,
-            "entities": 21,
-            "vehicle_positions": 21,
+            "entities": 37,
+            "vehicle_positions": 37,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 49.04631,
-              "lon": -122.27356
+              "lat": 49.09022,
+              "lon": -122.46348
             },
             "in_bbox": true
           }
@@ -5682,7 +5701,7 @@
         "2566"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -5696,24 +5715,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 11184,
+            "bytes": 21139,
             "ok": true,
-            "entities": 9,
+            "entities": 19,
             "vehicle_positions": 0,
-            "trip_updates": 9,
+            "trip_updates": 19,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 385,
+            "bytes": 452,
             "ok": true,
             "entities": 3,
             "vehicle_positions": 3,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 49.77277,
-              "lon": -123.15523
+              "lat": 49.69881,
+              "lon": -123.15314
             },
             "in_bbox": true
           }
@@ -5751,7 +5770,7 @@
         "2570"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "open",
         "feeds": {
           "alerts": {
@@ -5766,24 +5785,24 @@
           },
           "trip_updates": {
             "status": 200,
-            "bytes": 24767,
+            "bytes": 48371,
             "ok": true,
-            "entities": 9,
+            "entities": 27,
             "vehicle_positions": 0,
-            "trip_updates": 9,
+            "trip_updates": 27,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 594,
+            "bytes": 1197,
             "ok": true,
-            "entities": 4,
-            "vehicle_positions": 4,
+            "entities": 8,
+            "vehicle_positions": 8,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 49.47242,
-              "lon": -123.7623
+              "lat": 49.40659,
+              "lon": -123.52887
             },
             "in_bbox": true
           }
@@ -5823,7 +5842,7 @@
         "3350"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -5862,7 +5881,7 @@
         "2845"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -5897,29 +5916,29 @@
         "1790"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "open",
         "feeds": {
           "trip_updates": {
             "status": 200,
-            "bytes": 3367,
+            "bytes": 15427,
             "ok": true,
-            "entities": 10,
+            "entities": 46,
             "vehicle_positions": 0,
-            "trip_updates": 10,
+            "trip_updates": 46,
             "alerts": 0
           },
           "vehicle_positions": {
             "status": 200,
-            "bytes": 851,
+            "bytes": 2622,
             "ok": true,
-            "entities": 17,
-            "vehicle_positions": 17,
+            "entities": 49,
+            "vehicle_positions": 49,
             "trip_updates": 0,
             "alerts": 0,
             "first_vehicle": {
-              "lat": 38.88232,
-              "lon": -77.11603
+              "lat": 38.87991,
+              "lon": -77.10809
             },
             "in_bbox": true
           }
@@ -5959,7 +5978,7 @@
         "1727"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -5996,7 +6015,7 @@
         "3085"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"
@@ -6031,7 +6050,7 @@
         "1734"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "needs_key",
         "feeds": {
           "trip_updates": {
@@ -6089,7 +6108,7 @@
         "1853"
       ],
       "probe": {
-        "checked_at": "2026-12-03T04:30:32+00:00",
+        "checked_at": "2026-12-03T19:42:02+00:00",
         "verdict": "needs_key",
         "feeds": {},
         "detail": "credentialed feed; not probed without a key"

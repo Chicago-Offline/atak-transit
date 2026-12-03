@@ -495,6 +495,17 @@
         -113.49,
         53.55
       ]
+    },
+    {
+      "metro": "south-bend",
+      "city": "South Bend",
+      "aliases": [
+        "South Bend Public Transportation Corporation"
+      ],
+      "center": [
+        -86.25,
+        41.68
+      ]
     }
   ],
   "extra": [
@@ -595,6 +606,17 @@
         ]
       ],
       "why": "Catalog typo: 'VehiclePostions' is missing an i. Fixed here, but the origin still returns Cloudflare 521 on the corrected https URL as of 2026-12-02, so this stays unreachable for a reason that is not ours."
+    },
+    "South Bend Public Transportation Corporation": {
+      "metro": "south-bend",
+      "bbox": [
+        -86.4,
+        41.58,
+        -86.1,
+        41.75
+      ],
+      "static_gtfs": "https://passio3.com/transpo/passioTransit/gtfs/google_transit.zip",
+      "why": "MDB paired Transpo's realtime feed (passio3.com/transpo) with the South Shore Line's static GTFS (mysouthshoreline.com/google/google_transit.zip). NICTD South Shore is the Chicago-South Bend commuter rail, so this St. Joseph County, Indiana city bus operator inherited a bounding box spanning Millennium Station to South Bend. Its centroid landed 57.1 km from the Loop, inside RADIUS_KM=75, and geo-assigned Transpo to the Chicago metro. bbox replaced with the observed live vehicle extent (lon -86.3164..-86.1793, lat 41.6296..41.7126 across 18 vehicles, 2026-12-03) padded to the Transpo service area. south-bend added as its own metro because a corrected centroid sits ~118 km from Chicago, past RADIUS_KM, which would otherwise drop the agency from the registry entirely - and it is the only keyless open feed in the region. static_gtfs was the SAME mispairing and is also corrected here: the inherited mysouthshoreline.com zip describes NICTD rail (routes 'Lakeshore'/'Monon', agency NICTD) and contains nothing about Transpo bus. The real Transpo static feed is passio3.com/transpo/passioTransit/gtfs/google_transit.zip (verified 2026-12-03: HTTP 200, 376128 B, valid zip, agency_id 3490, 8 files). It carries route_short_name for every route_id the realtime feed emits - e.g. 7900='4' Lincolnway-Airport, 7902='1' McKinley-Mishawaka, 7249='16' Blackthorn Express - which is what marker chips should show instead of the raw route_id."
     }
   },
   "known_unfixed": {

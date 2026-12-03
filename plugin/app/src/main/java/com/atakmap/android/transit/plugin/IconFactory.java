@@ -52,21 +52,44 @@ final class IconFactory {
         return PALETTE[Math.abs(h) % PALETTE.length];
     }
 
-    static Icon iconFor(String label, int color, boolean stale) {
+    static String uriFor(String label, int color, boolean stale) {
         String key = label + "|" + Integer.toHexString(color) + "|" + stale;
-        String uri;
         synchronized (CACHE) {
-            uri = CACHE.get(key);
+            String uri = CACHE.get(key);
             if (uri == null) {
                 uri = "base64:/" + render(label, color, stale);
                 CACHE.put(key, uri);
             }
+            return uri;
         }
+    }
+
+    static Icon iconFor(String label, int color, boolean stale) {
+        return fromUri(uriFor(label, color, stale));
+    }
+
+    private static Icon fromUri(String uri) {
         Icon.Builder b = new Icon.Builder();
         b.setImageUri(Icon.STATE_DEFAULT, uri);
         b.setAnchor(SIZE / 2, SIZE / 2);
         b.setSize(SIZE, SIZE);
         return b.build();
+    }
+
+    /**
+     * Puts the chip on a marker.
+     *
+     * Call this only after the marker is in its MapGroup. ATAK re-resolves a
+     * marker's icon from its CoT type when the item is added, so an icon set
+     * before the add is discarded. The iconUri metadata is written as well as
+     * the Icon itself, because the type-driven mapper consults that key and
+     * leaves the marker alone when it is already populated.
+     */
+    static void apply(Marker m, String label, int color, boolean stale) {
+        String uri = uriFor(label, color, stale);
+        m.setMetaString("iconUri", uri);
+        m.setIcon(fromUri(uri));
+        m.setColor(color);
     }
 
     private static String render(String label, int color, boolean stale) {

@@ -28,6 +28,8 @@ final class TransitLayer {
     private static final String TAG = "TransitLayer";
     static final String GROUP_NAME = "Transit";
     static final String COT_TYPE = "a-n-G-E-V-C";
+    /** Feed-position age at which a chip is drawn dimmed rather than removed. */
+    private static final long ICON_STALE_SECONDS = 120L;
 
     private final MapView mapView;
     private MapGroup group;
@@ -89,7 +91,6 @@ final class TransitLayer {
                 m.setMovable(false);
                 m.setMetaString("transit_agency", agency.id);
                 m.setMetaString("menu", "");
-                m.setIcon(IconFactory.iconFor(v.shortLabel(), color, false));
                 IconFactory.style(m, color);
                 g.addItem(m);
                 markers.put(uid, m);
@@ -103,6 +104,20 @@ final class TransitLayer {
             m.setMetaString("transit_route", v.routeId == null ? "" : v.routeId);
             m.setMetaString("transit_trip", v.tripId == null ? "" : v.tripId);
             m.setMetaString("remarks", remarks(agency, v));
+
+            // The icon is applied AFTER g.addItem(), never before it. ATAK's icon
+            // mapper re-resolves a marker's icon from its CoT type on item-add, and
+            // a-n-G-E-V-C resolves to the stock neutral civilian-vehicle symbol —
+            // the green "civ" rectangle that was replacing every route chip.
+            // Re-applied on each poll so the chip follows route changes and goes
+            // dim when the feed position ages out.
+            boolean stale = v.timestamp > 0
+                    && (now / 1000L) - v.timestamp > ICON_STALE_SECONDS;
+            String iconKey = v.shortLabel() + "|" + stale;
+            if (!iconKey.equals(m.getMetaString("transit_icon_key", null))) {
+                IconFactory.apply(m, v.shortLabel(), color, stale);
+                m.setMetaString("transit_icon_key", iconKey);
+            }
             lastSeen.put(uid, now);
         }
     }
