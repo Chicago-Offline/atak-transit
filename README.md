@@ -132,14 +132,74 @@ Built against **ATAK CIV SDK 5.8.0.10**, extracted to `~/src/atak-civ-sdk/`. Out
   statement in the file.
 - JDK 17. The SDK's own Java is irrelevant; AGP here rejects newer JDKs.
 
+## What the plugin does on device
+
+The APK is ~132 KB with the registry baked in. Flow:
+
+1. `Registry` loads `assets/transit-registry.json` (119 agencies, 35 metros), then
+   prefers a cached remote copy, then a configured remote URL. A download that parses
+   to zero agencies is discarded — the shipped copy is never replaced by garbage.
+2. The pane lists agencies within 120 km of the map centre, nearest first, with the
+   desktop probe verdict so you know before you switch one on whether it is open,
+   needs a key, or was unreachable. Anything already enabled stays listed even after
+   you pan away, so you can always find it to turn it off.
+3. `TransitController` polls each enabled agency on a low-priority daemon pool,
+   default every 30 s. Per-agency API keys are entered in the pane and stored in
+   ATAK's shared preferences — nothing is baked into the APK.
+4. `GtfsRt` decodes VehiclePositions and `TransitLayer` draws them.
+
+### Vehicles are local map furniture, never CoT
+
+Every marker is created with `nevercot` and `addToObjList=false`, in a dedicated
+`Transit` map group, with staleness expiry. TTC alone publishes ~1,300 vehicles; at a
+30 s poll that is ~2,600 CoT events a minute onto a TAK server, which is how you get
+removed from someone's network. Viewport clipping and a per-agency ceiling (default
+600, nearest-to-centre kept) are the second line of defence.
+
+### No protobuf runtime
+
+`Pb.java` walks the GTFS-Realtime wire format directly, the same way
+`tools/gtfsrt_scan.py` does on the desktop side. protobuf-javalite plus generated
+bindings would add roughly a megabyte to a plugin that reads six fields out of a
+`VehiclePosition`.
+
+🔴 **This decision is only safe because the walker is tested against real feeds.**
+`tools/decode_check.sh` compiles `Pb`/`GtfsRt`/`Vehicle` with plain `javac` — none of
+them touch Android — fetches live feeds and asserts on the output:
+
+```bash
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home \
+  ./tools/decode_check.sh
+```
+
+Verified 2026-12-02 against MBTA (309 vehicles), RTD Denver (295), Community Transit
+(81) and TTC Toronto (1,237) — all unique UIDs, zero bad fixes, TTC parsed in 21 ms.
+
+### The bug this caught
+
+First run decoded 309 MBTA entities and **zero** vehicles. Cause, in `Pb.skip()`:
+
+```java
+pos = Math.min(end, pos + clampLen((int) varint()));   // WRONG
+```
+
+Java evaluates `pos` before the call that advances it, so the length prefix is never
+consumed and every nested message decodes as empty — while the top-level entity count
+still looks perfectly correct. It must be two statements. A device-only test would
+have shown "no vehicles" and sent me hunting the network layer.
+
+Icons are drawn at runtime: a rounded chip carrying the route short name, coloured per
+agency from the Chicago Offline palette, cached as base64 PNG. Shipping a drawable per
+transit mode would be dead weight and still would not tell you which route you are
+looking at.
+
 ## Not decided yet
 
-- CoT type for a transit vehicle, and whether vehicles are ever allowed off-device.
-  Current assumption: **local map items only**, dedicated group, staleness expiry. A
-  1,300-vehicle feed at 30s must never reach Data Sync.
-- Protobuf on Android: the registry build avoids a protobuf dep, the plugin cannot.
-  Needs a size/proguard check against the plugin pipeline's release rules.
-- Key storage per agency in Tool Preferences; nothing baked into the APK.
+- CoT type. Markers currently use `a-n-G-E-V-C` for metadata only; with `nevercot` set
+  the type never leaves the device, so this is cosmetic until someone argues otherwise.
+- The 5 curated non-GTFS-RT feeds (CTA BusTime, PRT BusTime, OneBusAway, SIRI) are in
+  the registry with `supported: false`. The pane says "adapter not implemented" rather
+  than hiding them. Desktop adapters exist in `tools/`; they need porting to Java.
 - **ATAK version gate.** This builds against SDK 5.8.0.10 and the APK declares
   `com.atakmap.app@5.8.0.CIV`. Eric's device loadout is ATAK 5.9.0, which will not load
   a 5.8-gated plugin. Building for 5.9 needs the 5.9 SDK from tak.gov, which needs his

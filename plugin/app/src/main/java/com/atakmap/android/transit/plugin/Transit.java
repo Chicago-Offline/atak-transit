@@ -4,7 +4,8 @@ package com.atakmap.android.transit.plugin;
 import android.content.Context;
 
 import com.atak.plugins.impl.PluginContextProvider;
-import com.atak.plugins.impl.PluginLayoutInflater;
+import com.atakmap.android.maps.MapView;
+import com.atakmap.coremap.log.Log;
 
 import gov.tak.api.plugin.IPlugin;
 import gov.tak.api.plugin.IServiceController;
@@ -17,11 +18,16 @@ import gov.tak.platform.marshal.MarshalManager;
 
 public class Transit implements IPlugin {
 
+    private static final String TAG = "TransitPlugin";
+
     IServiceController serviceController;
     Context pluginContext;
     IHostUIService uiService;
     ToolbarItem toolbarItem;
-    Pane templatePane;
+    Pane transitPane;
+
+    private TransitController controller;
+    private TransitPane paneView;
 
     public Transit(IServiceController serviceController) {
         this.serviceController = serviceController;
@@ -57,44 +63,64 @@ public class Transit implements IPlugin {
 
     @Override
     public void onStart() {
-        // the plugin is starting, add the button to the toolbar
         if (uiService == null)
             return;
 
         uiService.addToolbarItem(toolbarItem);
+
+        MapView mapView = MapView.getMapView();
+        if (mapView == null) {
+            Log.w(TAG, "no MapView at start; transit polling will begin when the pane opens");
+            return;
+        }
+        startController(mapView);
     }
 
     @Override
     public void onStop() {
-        // the plugin is stopping, remove the button from the toolbar
-        if (uiService == null)
-            return;
+        if (uiService != null)
+            uiService.removeToolbarItem(toolbarItem);
+        if (paneView != null) {
+            paneView.dispose();
+            paneView = null;
+        }
+        if (controller != null) {
+            controller.stop();
+            controller = null;
+        }
+        transitPane = null;
+    }
 
-        uiService.removeToolbarItem(toolbarItem);
+    private synchronized TransitController startController(MapView mapView) {
+        if (controller == null) {
+            controller = new TransitController(mapView, pluginContext);
+            controller.start();
+        }
+        return controller;
     }
 
     private void showPane() {
-        // instantiate the plugin view if necessary
-        if(templatePane == null) {
-            // Remember to use the PluginLayoutInflator if you are actually inflating a custom view
-            // In this case, using it is not necessary - but I am putting it here to remind
-            // developers to look at this Inflator
+        MapView mapView = MapView.getMapView();
+        if (mapView == null) {
+            Log.e(TAG, "cannot show pane without a MapView");
+            return;
+        }
+        TransitController c = startController(mapView);
 
-            templatePane = new PaneBuilder(PluginLayoutInflater.inflate(pluginContext,
-                    R.layout.main_layout, null))
-                    // relative location is set to default; pane will switch location dependent on
-                    // current orientation of device screen
+        if (transitPane == null) {
+            paneView = new TransitPane(pluginContext, mapView, c);
+            transitPane = new PaneBuilder(paneView.view())
                     .setMetaValue(Pane.RELATIVE_LOCATION, Pane.Location.Default)
-                    // pane will take up 50% of screen width in landscape mode
                     .setMetaValue(Pane.PREFERRED_WIDTH_RATIO, 0.5D)
-                    // pane will take up 50% of screen height in portrait mode
                     .setMetaValue(Pane.PREFERRED_HEIGHT_RATIO, 0.5D)
                     .build();
+        } else if (paneView != null) {
+            // Nearby agencies depend on where the map is looking, so recompute
+            // every time the pane is raised rather than only on first inflate.
+            paneView.reload();
         }
 
-        // if the plugin pane is not visible, show it!
-        if(!uiService.isPaneVisible(templatePane)) {
-            uiService.showPane(templatePane, null);
-        }
+        if (!uiService.isPaneVisible(transitPane))
+            uiService.showPane(transitPane, null);
     }
 }

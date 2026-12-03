@@ -5,7 +5,11 @@
     <!-- description -->
     <string name="app_desc">Live public transit vehicles from GTFS-Realtime, BusTime and OneBusAway feeds</string>
 
-
-
+    <string name="transit_loading">Loading agency registry\u2026</string>
+    <string name="transit_refresh">Refresh</string>
+    <string name="transit_clear">All off</string>
+    <string name="transit_viewport_only">Viewport only</string>
+    <string name="transit_key">Key</string>
+    <string name="transit_no_agencies">No transit agencies within 120 km of the map centre. Pan to a covered metro and press Refresh.</string>
 
 </resources>
