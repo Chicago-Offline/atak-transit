@@ -523,7 +523,10 @@
         "signup": "https://www.transitchicago.com/developers/bustracker/"
       },
       "note": "BusTime v2. 10,000 requests/day/key. rt= or vid= required per call, so viewport fan-out costs quota. Shares CTA's keyless static_gtfs with the rail row, which gives all 124 bus routes their short names and colours for whenever a bustime adapter lands.",
-      "static_gtfs": "https://www.transitchicago.com/downloads/sch_data/google_transit.zip"
+      "static_gtfs": "https://www.transitchicago.com/downloads/sch_data/google_transit.zip",
+      "shape_modes": [
+        "bus"
+      ]
     },
     {
       "id": "us-il-cta-rail",
@@ -539,7 +542,11 @@
         "signup": "https://www.transitchicago.com/developers/traintrackerapply/"
       },
       "note": "Separate key from the bus API. XML by default; the adapter asks for outputType=JSON. rt= takes a comma list of the eight lines and is mandatory -- there is no query that returns the whole system. static_gtfs is CTA's free, keyless schedule feed (verified 2026-12-03: HTTP 200, 51360701 B, 132 routes), the only source of line names, official colours and route_type for the 'L'. Its eight rail route_ids are Red/P/Y/Blue/Pink/G/Brn/Org; the realtime feed spells the same lines lowercase, so TtPositions maps rt= names onto these ids.",
-      "static_gtfs": "https://www.transitchicago.com/downloads/sch_data/google_transit.zip"
+      "static_gtfs": "https://www.transitchicago.com/downloads/sch_data/google_transit.zip",
+      "shape_modes": [
+        "metro",
+        "rail"
+      ]
     },
     {
       "id": "us-pa-prt-bustime",

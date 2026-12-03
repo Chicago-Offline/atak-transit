@@ -1,0 +1,1 @@
+{"agency":"dc-dc-streetcar","encoding":"polyline5","generated_at":"2026-12-03T20:34:49+00:00","generator":"tools/fetch_shapes.py","lines":[{"c":"FF0000","d":0,"m":"tram","p":"gfllFtdxtMgNfvA?daC","r":"12420"},{"c":"FF0000","d":1,"m":"tram","p":"iullFb~~tMFs`CdNuvA","r":"12420"}],"schema":"chioff.transit.shapes.v1","simplify_deg":8e-05}

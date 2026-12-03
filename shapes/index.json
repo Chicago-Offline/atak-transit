@@ -1,0 +1,443 @@
+{
+ "agencies": {
+  "atlanta-cobblinc": {
+   "bytes": 8558,
+   "lines": 19,
+   "points": 1945
+  },
+  "atlanta-metropolitan-atlanta-rapid-transit-authority-marta": {
+   "bytes": 57110,
+   "lines": 169,
+   "points": 12752
+  },
+  "austin-capital-metro": {
+   "bytes": 49712,
+   "lines": 138,
+   "points": 11938
+  },
+  "baltimore-cecil-transit": {
+   "bytes": 2463,
+   "lines": 4,
+   "points": 533
+  },
+  "baltimore-maryland-transit-administration": {
+   "bytes": 5981,
+   "lines": 6,
+   "points": 1283
+  },
+  "baltimore-maryland-transit-administration-mta-light-rail": {
+   "bytes": 1666,
+   "lines": 2,
+   "points": 332
+  },
+  "baltimore-maryland-transit-administration-mta-local-bus": {
+   "bytes": 45642,
+   "lines": 131,
+   "points": 9990
+  },
+  "baltimore-maryland-transit-administration-mta-metro": {
+   "bytes": 910,
+   "lines": 2,
+   "points": 137
+  },
+  "baltimore-regional-transportation-agency-of-central-maryland-rta": {
+   "bytes": 13701,
+   "lines": 30,
+   "points": 3181
+  },
+  "bay-caltrain": {
+   "bytes": 4651,
+   "lines": 10,
+   "points": 873
+  },
+  "bay-emery-go-round": {
+   "bytes": 1504,
+   "lines": 5,
+   "points": 237
+  },
+  "bay-mountain-view-transportation-management-association-mvgo": {
+   "bytes": 2338,
+   "lines": 8,
+   "points": 461
+  },
+  "bay-san-francisco-bay-ferry": {
+   "bytes": 2502,
+   "lines": 14,
+   "points": 349
+  },
+  "bay-san-francisco-municipal-transportation-agency-sfmta-muni": {
+   "bytes": 25171,
+   "lines": 135,
+   "points": 4839
+  },
+  "bay-santa-clara-valley-transportation-authority-vta": {
+   "bytes": 39098,
+   "lines": 134,
+   "points": 8310
+  },
+  "bay-vine-transit": {
+   "bytes": 7986,
+   "lines": 22,
+   "points": 1768
+  },
+  "boston-massachusetts-bay-transportation-authority-mbta": {
+   "bytes": 221054,
+   "lines": 733,
+   "points": 45710
+  },
+  "boston-merrimack-valley-regional-transit-authority-mvrta": {
+   "bytes": 15187,
+   "lines": 53,
+   "points": 3291
+  },
+  "calgary-calgary-transit": {
+   "bytes": 280079,
+   "lines": 968,
+   "points": 65031
+  },
+  "chicago-metra": {
+   "bytes": 7827,
+   "lines": 22,
+   "points": 1444
+  },
+  "cleveland-greater-cleveland-regional-transit-authority-gcrta": {
+   "bytes": 23531,
+   "lines": 90,
+   "points": 4880
+  },
+  "columbus-central-ohio-transit-authority": {
+   "bytes": 24894,
+   "lines": 80,
+   "points": 5333
+  },
+  "dc-alexandria-transit-company-dash": {
+   "bytes": 7479,
+   "lines": 24,
+   "points": 1660
+  },
+  "dc-arlington-transit": {
+   "bytes": 6680,
+   "lines": 28,
+   "points": 1381
+  },
+  "dc-dc-streetcar": {
+   "bytes": 338,
+   "lines": 2,
+   "points": 6
+  },
+  "dc-maryland-transit-administration-mta-commuter-bus": {
+   "bytes": 64455,
+   "lines": 73,
+   "points": 15205
+  },
+  "dc-virginia-railway-express": {
+   "bytes": 3456,
+   "lines": 4,
+   "points": 726
+  },
+  "denver-regional-transportation-district-rtd": {
+   "bytes": 80981,
+   "lines": 260,
+   "points": 18218
+  },
+  "denver-via-mobility": {
+   "bytes": 8795,
+   "lines": 13,
+   "points": 2152
+  },
+  "detroit-qline-detroit": {
+   "bytes": 422,
+   "lines": 2,
+   "points": 25
+  },
+  "detroit-suburban-mobility-authority-for-regional-transit-smart": {
+   "bytes": 49998,
+   "lines": 90,
+   "points": 14274
+  },
+  "edmonton-edmonton-transit-system": {
+   "bytes": 108474,
+   "lines": 441,
+   "points": 23870
+  },
+  "kansascity-kansas-city-area-transportation-authority-kcata": {
+   "bytes": 13886,
+   "lines": 58,
+   "points": 2872
+  },
+  "la-big-blue-bus": {
+   "bytes": 13670,
+   "lines": 66,
+   "points": 2560
+  },
+  "la-commerce-municipal-bus-lines": {
+   "bytes": 2465,
+   "lines": 7,
+   "points": 491
+  },
+  "la-foothill-transit": {
+   "bytes": 23195,
+   "lines": 71,
+   "points": 5058
+  },
+  "la-la-metro": {
+   "bytes": 4345,
+   "lines": 12,
+   "points": 844
+  },
+  "la-montebello-bus-lines": {
+   "bytes": 2473,
+   "lines": 8,
+   "points": 479
+  },
+  "la-orange-county-transportation-authority-octa": {
+   "bytes": 31086,
+   "lines": 103,
+   "points": 6755
+  },
+  "la-spirit-bus": {
+   "bytes": 1091,
+   "lines": 4,
+   "points": 196
+  },
+  "lasvegas-regional-transportation-commission-of-southern-nevada-r": {
+   "bytes": 17662,
+   "lines": 77,
+   "points": 3510
+  },
+  "miami-broward-county-transit": {
+   "bytes": 27468,
+   "lines": 88,
+   "points": 6027
+  },
+  "miami-miami-dade-transit": {
+   "bytes": 49555,
+   "lines": 215,
+   "points": 10331
+  },
+  "miami-south-florida-regional-transportation-authority-tri-rail": {
+   "bytes": 1836,
+   "lines": 5,
+   "points": 316
+  },
+  "milwaukee-milwaukee-county-transit-system-mcts": {
+   "bytes": 18427,
+   "lines": 98,
+   "points": 3621
+  },
+  "montreal-stm": {
+   "bytes": 83405,
+   "lines": 413,
+   "points": 15976
+  },
+  "msp-metro-transit": {
+   "bytes": 78925,
+   "lines": 246,
+   "points": 17835
+  },
+  "msp-university-of-minnesota": {
+   "bytes": 78935,
+   "lines": 246,
+   "points": 17835
+  },
+  "nashville-nashville-mta-wego-public-transit": {
+   "bytes": 24718,
+   "lines": 72,
+   "points": 5326
+  },
+  "nyc-metropolitan-transit-authority-mta": {
+   "bytes": 50037,
+   "lines": 183,
+   "points": 10300
+  },
+  "nyc-ny-waterway": {
+   "bytes": 3057,
+   "lines": 28,
+   "points": 275
+  },
+  "ottawa-r\u00e9gie-intermunicipale-de-transport-des-collines-transcoll": {
+   "bytes": 12175,
+   "lines": 16,
+   "points": 2809
+  },
+  "philly-southeastern-pennsylvania-transportation-authority-septa": {
+   "bytes": 10945,
+   "lines": 26,
+   "points": 2212
+  },
+  "phoenix-valley-metro": {
+   "bytes": 45009,
+   "lines": 213,
+   "points": 9289
+  },
+  "pittsburgh-port-authority-of-allegheny-county": {
+   "bytes": 86197,
+   "lines": 194,
+   "points": 20378
+  },
+  "portland-c-tran": {
+   "bytes": 15577,
+   "lines": 62,
+   "points": 3281
+  },
+  "portland-sandy-area-metro": {
+   "bytes": 5225,
+   "lines": 7,
+   "points": 1190
+  },
+  "portland-south-metro-area-regional-transit-smart": {
+   "bytes": 5200,
+   "lines": 18,
+   "points": 1148
+  },
+  "portland-sunset-empire-transportation-district": {
+   "bytes": 18555,
+   "lines": 21,
+   "points": 4489
+  },
+  "portland-tillamook-county-transportation-district": {
+   "bytes": 18558,
+   "lines": 21,
+   "points": 4489
+  },
+  "portland-trimet": {
+   "bytes": 50653,
+   "lines": 159,
+   "points": 11377
+  },
+  "portland-washington-park-shuttle": {
+   "bytes": 615,
+   "lines": 1,
+   "points": 99
+  },
+  "sacramento-nevada-county-connects-gold-country-stage": {
+   "bytes": 8143,
+   "lines": 14,
+   "points": 1908
+  },
+  "sacramento-san-joaquin-regional-transit-district-rtd": {
+   "bytes": 21016,
+   "lines": 80,
+   "points": 4362
+  },
+  "sandiego-north-county-transit-district-nctd": {
+   "bytes": 27322,
+   "lines": 69,
+   "points": 6124
+  },
+  "seattle-city-of-seattle-streetcar": {
+   "bytes": 235388,
+   "lines": 719,
+   "points": 53923
+  },
+  "seattle-community-transit": {
+   "bytes": 32147,
+   "lines": 78,
+   "points": 7333
+  },
+  "seattle-intercity-transit": {
+   "bytes": 14215,
+   "lines": 60,
+   "points": 3012
+  },
+  "seattle-king-county-metro": {
+   "bytes": 78938,
+   "lines": 280,
+   "points": 17321
+  },
+  "seattle-kitsap-transit": {
+   "bytes": 53710,
+   "lines": 145,
+   "points": 13240
+  },
+  "seattle-pierce-transit": {
+   "bytes": 30562,
+   "lines": 82,
+   "points": 7022
+  },
+  "seattle-seattle-children-s-hospital-shuttle": {
+   "bytes": 1349,
+   "lines": 10,
+   "points": 211
+  },
+  "seattle-sound-transit": {
+   "bytes": 6610,
+   "lines": 12,
+   "points": 1408
+  },
+  "seattle-washington-state-ferries": {
+   "bytes": 4491,
+   "lines": 38,
+   "points": 574
+  },
+  "south-bend-south-bend-public-transportation-corporation": {
+   "bytes": 6899,
+   "lines": 35,
+   "points": 1420
+  },
+  "stlouis-metro-st-louis": {
+   "bytes": 38526,
+   "lines": 122,
+   "points": 8237
+  },
+  "toronto-burlington-transit": {
+   "bytes": 7627,
+   "lines": 32,
+   "points": 1463
+  },
+  "toronto-durham-region-transit": {
+   "bytes": 30851,
+   "lines": 74,
+   "points": 7825
+  },
+  "toronto-hamilton-street-railway": {
+   "bytes": 16402,
+   "lines": 82,
+   "points": 3064
+  },
+  "toronto-miway": {
+   "bytes": 33972,
+   "lines": 130,
+   "points": 6972
+  },
+  "toronto-toronto-transit-commission-ttc": {
+   "bytes": 140788,
+   "lines": 440,
+   "points": 31650
+  },
+  "us-il-cta-bus": {
+   "bytes": 56463,
+   "lines": 248,
+   "points": 14629
+  },
+  "us-il-cta-rail": {
+   "bytes": 3741,
+   "lines": 11,
+   "points": 716
+  },
+  "vancouver-bc-transit-central-fraser-valley-chilliwack-agassiz-ha": {
+   "bytes": 19047,
+   "lines": 55,
+   "points": 4477
+  },
+  "vancouver-bc-transit-squamish": {
+   "bytes": 3260,
+   "lines": 9,
+   "points": 729
+  },
+  "vancouver-bc-transit-sunshine-coast-transit-system": {
+   "bytes": 4367,
+   "lines": 8,
+   "points": 1018
+  },
+  "vancouver-translink-vancouver": {
+   "bytes": 98283,
+   "lines": 470,
+   "points": 21530
+  }
+ },
+ "encoding": "polyline5",
+ "generated_at": "2026-12-03T20:34:01+00:00",
+ "generator": "tools/fetch_shapes.py",
+ "schema": "chioff.transit.shapes.index.v1"
+}
