@@ -44,13 +44,36 @@ final class IconFactory {
             0xFFFFD740
     };
 
-    private static final int SIZE = 64;
+    private static final int SIZE = 72;
     /** The label chip. Its centre is the marker's anchor, so the chip sits on the fix. */
-    private static final RectF CHIP = new RectF(4, 26, SIZE - 4, SIZE - 6);
+    private static final RectF CHIP = new RectF(10, 34, 62, 62);
     /** Mode silhouette, in the band above the chip. */
-    private static final RectF GLYPH = new RectF(22, 3, 42, 23);
+    private static final RectF GLYPH = new RectF(26, 2, 46, 22);
     private static final int ANCHOR_X = (int) CHIP.centerX();
     private static final int ANCHOR_Y = (int) CHIP.centerY();
+
+    /** How far the direction pointer sticks out past the chip edge. */
+    private static final float TAIL = 8f;
+    private static final float HALF_BASE = 6.5f;
+
+    /**
+     * Course is quantised to sixteen compass points before it reaches the icon
+     * cache. A marker redrawn on every one-degree change would blow the cache
+     * out to 360 entries per chip and re-encode a PNG on most polls, to show a
+     * difference nobody can see on a 52-pixel chip.
+     */
+    static final int COURSE_UNKNOWN = -1;
+    private static final int COURSE_POINTS = 16;
+
+    /** Quantises a heading in degrees to a compass point, or COURSE_UNKNOWN. */
+    static int bucket(float courseDeg) {
+        if (Float.isNaN(courseDeg))
+            return COURSE_UNKNOWN;
+        float d = courseDeg % 360f;
+        if (d < 0)
+            d += 360f;
+        return Math.round(d / (360f / COURSE_POINTS)) % COURSE_POINTS;
+    }
 
     private static final Map<String, String> CACHE = new HashMap<>();
 
@@ -67,20 +90,21 @@ final class IconFactory {
         return PALETTE[Math.abs(h) % PALETTE.length];
     }
 
-    static String uriFor(String label, String mode, int color, boolean stale) {
-        String key = label + "|" + mode + "|" + Integer.toHexString(color) + "|" + stale;
+    static String uriFor(String label, String mode, int color, boolean stale, int course) {
+        String key = label + "|" + mode + "|" + Integer.toHexString(color) + "|" + stale
+                + "|" + course;
         synchronized (CACHE) {
             String uri = CACHE.get(key);
             if (uri == null) {
-                uri = "base64:/" + render(label, mode, color, stale);
+                uri = "base64:/" + render(label, mode, color, stale, course);
                 CACHE.put(key, uri);
             }
             return uri;
         }
     }
 
-    static Icon iconFor(String label, String mode, int color, boolean stale) {
-        return fromUri(uriFor(label, mode, color, stale));
+    static Icon iconFor(String label, String mode, int color, boolean stale, int course) {
+        return fromUri(uriFor(label, mode, color, stale, course));
     }
 
     private static Icon fromUri(String uri) {
@@ -100,14 +124,16 @@ final class IconFactory {
      * the Icon itself, because the type-driven mapper consults that key and
      * leaves the marker alone when it is already populated.
      */
-    static void apply(Marker m, String label, String mode, int color, boolean stale) {
-        String uri = uriFor(label, mode, color, stale);
+    static void apply(Marker m, String label, String mode, int color, boolean stale,
+            int course) {
+        String uri = uriFor(label, mode, color, stale, course);
         m.setMetaString("iconUri", uri);
         m.setIcon(fromUri(uri));
         m.setColor(color);
     }
 
-    private static String render(String label, String mode, int color, boolean stale) {
+    private static String render(String label, String mode, int color, boolean stale,
+            int course) {
         Bitmap bmp = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -116,6 +142,9 @@ final class IconFactory {
         int outline = stale ? 0xFF555555 : 0xFF101010;
 
         drawGlyph(c, mode, fill, outline);
+        // Before the chip, so the pointer's base is covered by it and reads as
+        // one shape rather than a triangle stuck on the side.
+        drawCourse(c, course, fill, outline);
 
         // Drop shadow keeps the chip readable over satellite imagery.
         p.setColor(0x66000000);
@@ -150,14 +179,54 @@ final class IconFactory {
         switch (text.length()) {
             case 1:
             case 2:
-                return 24f;
+                return 22f;
             case 3:
-                return 20f;
+                return 19f;
             case 4:
-                return 17f;
+                return 16f;
             default:
-                return 14f;
+                return 13f;
         }
+    }
+
+    /**
+     * Pointer on the chip's edge showing which way the vehicle is travelling.
+     *
+     * Answers "which side of the route is this one on" at a glance, which the
+     * route colour alone cannot: both directions of a line share one colour, so
+     * without this an inbound and an outbound train are indistinguishable.
+     *
+     * The pointer sits on the chip boundary rather than orbiting at a fixed
+     * radius, so it stays inside the bitmap at every angle and always touches
+     * the shape it belongs to.
+     */
+    private static void drawCourse(Canvas c, int course, int fill, int outline) {
+        if (course == COURSE_UNKNOWN)
+            return;
+        double th = Math.toRadians(course * (360.0 / COURSE_POINTS));
+        // Screen y grows downward, so north is -y.
+        float dx = (float) Math.sin(th);
+        float dy = (float) -Math.cos(th);
+        float cx = CHIP.centerX();
+        float cy = CHIP.centerY();
+        // Walk the ray out to whichever chip edge it meets first.
+        float tx = Math.abs(dx) < 1e-6f ? Float.MAX_VALUE : (CHIP.width() / 2f) / Math.abs(dx);
+        float ty = Math.abs(dy) < 1e-6f ? Float.MAX_VALUE : (CHIP.height() / 2f) / Math.abs(dy);
+        float t = Math.min(tx, ty);
+        float bx = cx + dx * t;
+        float by = cy + dy * t;
+        float px = -dy;
+        float py = dx;
+
+        Path a = new Path();
+        a.moveTo(bx + dx * TAIL, by + dy * TAIL);
+        a.lineTo(bx + px * HALF_BASE, by + py * HALF_BASE);
+        a.lineTo(bx - px * HALF_BASE, by - py * HALF_BASE);
+        a.close();
+
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        shadow(c, p, a);
+        paint(c, p, a, fill, outline);
     }
 
     // ---- mode silhouettes -------------------------------------------------
