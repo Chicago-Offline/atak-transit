@@ -90,11 +90,13 @@ def scan(body):
                 elif ef == 4:
                     out["vehicle_positions"] += 1
                     if out["first_vehicle"] is None:
+                        # may return None for a Null Island vehicle; keep looking
                         out["first_vehicle"] = _position(ev)
     return out
 
 
 def _position(vehicle_body):
+    """First usable position in a VehiclePosition, skipping Null Island."""
     for vf, vw, vv in fields(vehicle_body):
         if vf == 2 and vw == WIRE_LEN:               # VehiclePosition.position
             lat = lon = None
@@ -105,8 +107,15 @@ def _position(vehicle_body):
                     lat = _f32(pv)
                 elif pf == 2:
                     lon = _f32(pv)
-            if lat is not None and lon is not None:
-                return {"lat": round(lat, 5), "lon": round(lon, 5)}
+            if lat is None or lon is None:
+                continue
+            # Null Island is a sentinel, not a location. Metro Transit MSP
+            # publishes vehicles at exactly 0,0; treating one as the feed's
+            # first position made a healthy 326-vehicle feed look like it was
+            # reporting from the Gulf of Guinea.
+            if lat == 0.0 and lon == 0.0:
+                continue
+            return {"lat": round(lat, 5), "lon": round(lon, 5)}
     return None
 
 

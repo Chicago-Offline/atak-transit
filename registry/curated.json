@@ -574,5 +574,30 @@
       },
       "note": "OBA REST covers Sound Transit plus regional operators in one API. key=TEST answers today."
     }
-  ]
+  ],
+  "overrides": {
+    "CobbLinc": {
+      "metro": "atlanta",
+      "bbox": null,
+      "url_replace": [
+        [
+          "&Debug=True",
+          ""
+        ]
+      ],
+      "why": "Two upstream defects in one row. MDB's static sibling for CobbLinc carries a New York bounding box, which geo-assigned a Cobb County, Georgia operator to the NYC metro. And Debug=True makes the InfoPoint endpoint return a human-readable debug page instead of protobuf. Without Debug=True it answers 200 with 1,193 bytes of GTFS-RT (verified 2026-12-02). bbox nulled rather than guessed."
+    },
+    "C-TRAN": {
+      "url_replace": [
+        [
+          "VehiclePostions",
+          "VehiclePositions"
+        ]
+      ],
+      "why": "Catalog typo: 'VehiclePostions' is missing an i. Fixed here, but the origin still returns Cloudflare 521 on the corrected https URL as of 2026-12-02, so this stays unreachable for a reason that is not ours."
+    }
+  },
+  "known_unfixed": {
+    "Minnesota Valley Transit Authority": "srv.mvta.com InfoPoint 404s on both /InfoPoint/ and /infopoint/ path casings over https (checked 2026-12-02). Real URL not yet found; left as dead rather than guessed."
+  }
 }

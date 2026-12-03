@@ -188,6 +188,25 @@ def main():
         counts["kept"] += 1
 
     out = list(agencies.values())
+
+    # Hand overrides for upstream catalog defects. Applied before ids are
+    # computed, because the id embeds the metro.
+    overrides = curated.get("overrides", {})
+    for e in out:
+        ov = overrides.get(e["name"])
+        if not ov:
+            continue
+        for frm, to in ov.get("url_replace", []):
+            e["feeds"] = {k: v.replace(frm, to) for k, v in e["feeds"].items()}
+        if "metro" in ov:
+            m = by_metro[ov["metro"]]
+            e["metro"], e["city"] = m["metro"], m["city"]
+            e["assigned_by"] = "override"
+            e["km_from_metro_center"] = None
+        if "bbox" in ov:
+            e["bbox"] = ov["bbox"]
+        e["override_reason"] = ov.get("why")
+
     for e in out:
         slug = "".join(c if c.isalnum() else "-" for c in e["name"].lower()).strip("-")
         while "--" in slug:

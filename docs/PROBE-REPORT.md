@@ -1,6 +1,6 @@
 # Feed probe report
 
-Generated 2026-12-03T04:18:44+00:00 by \`tools/probe_feeds.py\`.
+Generated 2026-12-03T04:31:15+00:00 by \`tools/probe_feeds.py\`.
 This file is **output**, not documentation — do not hand-edit it.
 
 A verdict is an observation at a moment in time from one host on one network.
@@ -8,61 +8,62 @@ A verdict is an observation at a moment in time from one host on one network.
 contained at least one entity. \`dead\` means our URL failed, which is not proof the
 agency lacks a feed.
 
-Tally: {"open": 47, "empty": 5, "needs_key": 58, "unreachable": 6, "dead": 3}
+Tally: {"open": 48, "empty": 5, "needs_key": 57, "unreachable": 7, "dead": 2}
 
-## Open — no credential (47)
+## Open — no credential (48)
 
 | City | Agency | Vehicles | First vehicle | Feeds |
 |---|---|---|---|---|
-| Atlanta | Metropolitan Atlanta Rapid Transit Authority (MARTA) | 140 | 33.67556, -84.29514 | trip_updates, vehicle_positions |
-| Austin | Capital Metro | 275 | 30.30271, -97.6998 | alerts, trip_updates, vehicle_positions |
+| Atlanta | CobbLinc | 13 | 33.91068, -84.46529 | alerts, trip_updates, vehicle_positions |
+| Atlanta | Metropolitan Atlanta Rapid Transit Authority (MARTA) | 142 | 33.68975, -84.3154 | trip_updates, vehicle_positions |
+| Austin | Capital Metro | 268 | 30.30271, -97.69979 | alerts, trip_updates, vehicle_positions |
 | Bay Area | Bay Area Rapid Transit (BART) |  | — | alerts, trip_updates |
-| Bay Area | Emery Go-Round | 6 | 37.82932, -122.26631 | alerts, trip_updates, vehicle_positions |
+| Bay Area | Emery Go-Round | 6 | 37.83452, -122.29305 | alerts, trip_updates, vehicle_positions |
 | Bay Area | Mountain View Transportation Management Association (MVgo) | 1 | 37.3663, -121.8987 | alerts, trip_updates, vehicle_positions |
-| Boston | Massachusetts Bay Transportation Authority (MBTA) | 328 | 42.4203, -71.1001 | alerts, trip_updates, vehicle_positions |
+| Boston | Massachusetts Bay Transportation Authority (MBTA) | 319 | 42.30051, -71.11359 | alerts, trip_updates, vehicle_positions |
 | Chicago | South Bend Public Transportation Corporation |  | — | alerts, trip_updates, vehicle_positions |
-| Cleveland | Greater Cleveland Regional Transit Authority (GCRTA) | 232 | 41.53214, -81.58667 | alerts, trip_updates, vehicle_positions |
-| Denver | Regional Transportation District (RTD) | 316 | 40.01659, -105.24903 | alerts, trip_updates, vehicle_positions |
-| Denver | Via Mobility | 5 | 40.02713, -105.21259 | alerts, trip_updates, vehicle_positions |
-| Edmonton | Edmonton Transit System | 181 | 53.445, -113.55551 | alerts, trip_updates, vehicle_positions |
+| Cleveland | Greater Cleveland Regional Transit Authority (GCRTA) | 225 | 41.53176, -81.58593 | alerts, trip_updates, vehicle_positions |
+| Denver | Regional Transportation District (RTD) | 300 | 40.01661, -105.24905 | alerts, trip_updates, vehicle_positions |
+| Denver | Via Mobility | 5 | 40.02715, -105.21263 | alerts, trip_updates, vehicle_positions |
+| Edmonton | Edmonton Transit System | 148 | 53.49391, -113.51645 | alerts, trip_updates, vehicle_positions |
 | Los Angeles | Beach Cities Transit | 5 | 33.86802, -118.35686 | alerts, trip_updates, vehicle_positions |
 | Los Angeles | Big Blue Bus |  | — | alerts, trip_updates, vehicle_positions |
-| Los Angeles | Commerce Municipal Bus Lines | 6 | 34.01744, -118.14966 | alerts, trip_updates, vehicle_positions |
-| Los Angeles | Montebello Bus Lines | 28 | 33.99787, -118.07563 | alerts, trip_updates, vehicle_positions |
-| Los Angeles | Orange County Transportation Authority (OCTA) | 168 | 33.75067, -117.86896 | alerts, trip_updates, vehicle_positions |
+| Los Angeles | Commerce Municipal Bus Lines | 6 | 34.01745, -118.14967 | alerts, trip_updates, vehicle_positions |
+| Los Angeles | Montebello Bus Lines | 21 | 34.01215, -118.11768 | alerts, trip_updates, vehicle_positions |
+| Los Angeles | Orange County Transportation Authority (OCTA) | 167 | 33.90241, -117.98334 | alerts, trip_updates, vehicle_positions |
 | Los Angeles | Pasadena Transit |  | — | alerts, trip_updates |
-| Los Angeles | Spirit Bus | 2 | 34.08727, -118.05322 | alerts, trip_updates, vehicle_positions |
-| Miami | Broward County Transit | 73 | 26.11767, -80.1403 | alerts, trip_updates, vehicle_positions |
-| Miami | South Florida Regional Transportation Authority (Tri-Rail) | 1 | 26.49789, -80.08006 | alerts, trip_updates, vehicle_positions |
-| Milwaukee | Milwaukee County Transit System (MCTS) | 108 | 43.18624, -88.0066 | alerts, trip_updates, vehicle_positions |
-| Minneapolis | Metro Transit | 326 | 44.97441, -93.27428 | alerts, trip_updates, vehicle_positions |
-| Minneapolis | University of Minnesota | 4 | 44.98453, -93.1861 | alerts, trip_updates, vehicle_positions |
-| New York | Metropolitan Transit Authority (MTA) | 57 | — | alerts, trip_updates, vehicle_positions |
+| Los Angeles | Spirit Bus |  | — | alerts, trip_updates, vehicle_positions |
+| Miami | Broward County Transit | 65 | 26.11299, -80.14016 | alerts, trip_updates, vehicle_positions |
+| Miami | South Florida Regional Transportation Authority (Tri-Rail) | 1 | 26.62088, -80.06893 | alerts, trip_updates, vehicle_positions |
+| Milwaukee | Milwaukee County Transit System (MCTS) | 105 | 43.18545, -88.00742 | alerts, trip_updates, vehicle_positions |
+| Minneapolis | Metro Transit | 318 | 45.01251, -93.24739 | alerts, trip_updates, vehicle_positions |
+| Minneapolis | University of Minnesota | 4 | 44.97068, -93.24565 | alerts, trip_updates, vehicle_positions |
+| New York | Metropolitan Transit Authority (MTA) | 60 | — | alerts, trip_updates, vehicle_positions |
 | New York | Nassau Inter-County Express (NICE Bus) |  | — | alerts |
-| New York | Staten Island Railway | 7 | — | trip_updates, vehicle_positions |
-| Philadelphia | Southeastern Pennsylvania Transportation Authority (SEPTA) | 43 | 40.14184, -74.81533 | alerts, trip_updates, vehicle_positions |
-| Phoenix | Valley Metro | 530 | 33.48033, -111.91367 | alerts, trip_updates, vehicle_positions |
-| Pittsburgh | Port Authority of Allegheny County | 38 | 40.33747, -80.05589 | alerts, trip_updates, vehicle_positions |
-| Portland | Sandy Area Metro | 4 | 45.40209, -122.29652 | alerts, trip_updates, vehicle_positions |
-| Portland | South Metro Area Regional Transit (SMART) | 5 | 45.33546, -122.76264 | alerts, trip_updates, vehicle_positions |
-| Seattle | Community Transit | 85 | 47.78425, -122.34296 | alerts, trip_updates, vehicle_positions |
-| Seattle | Everett Transit | 22 | 48.00573, -122.20055 | alerts, trip_updates, vehicle_positions |
-| Seattle | Intercity Transit | 47 | 47.07957, -122.78043 | alerts, trip_updates, vehicle_positions |
-| Seattle | King County Metro | 366 | 47.64475, -122.37016 | alerts, trip_updates, vehicle_positions |
+| New York | Staten Island Railway | 6 | — | trip_updates, vehicle_positions |
+| Philadelphia | Southeastern Pennsylvania Transportation Authority (SEPTA) | 44 | 40.08294, -74.93389 | alerts, trip_updates, vehicle_positions |
+| Phoenix | Valley Metro | 499 | 33.48058, -111.89471 | alerts, trip_updates, vehicle_positions |
+| Pittsburgh | Port Authority of Allegheny County | 37 | 40.34016, -80.05872 | alerts, trip_updates, vehicle_positions |
+| Portland | Sandy Area Metro | 3 | 45.39698, -122.25863 | alerts, trip_updates, vehicle_positions |
+| Portland | South Metro Area Regional Transit (SMART) | 2 | 45.30567, -122.76273 | alerts, trip_updates, vehicle_positions |
+| Seattle | Community Transit | 88 | 47.8801, -122.23842 | alerts, trip_updates, vehicle_positions |
+| Seattle | Everett Transit | 20 | 48.00572, -122.20055 | alerts, trip_updates, vehicle_positions |
+| Seattle | Intercity Transit | 45 | 47.06839, -122.76381 | alerts, trip_updates, vehicle_positions |
+| Seattle | King County Metro | 352 | 47.63659, -122.37033 | alerts, trip_updates, vehicle_positions |
 | Seattle | Kitsap Transit |  | — | alerts, trip_updates, vehicle_positions |
-| St. Louis | Metro St. Louis | 73 | 38.63169, -90.31232 | alerts, trip_updates, vehicle_positions |
-| Toronto | Burlington Transit | 11 | 43.37902, -79.75987 | alerts, trip_updates, vehicle_positions |
-| Toronto | Durham Region Transit | 47 | 43.84322, -79.0391 | alerts, trip_updates, vehicle_positions |
-| Toronto | Hamilton Street Railway | 93 | 43.22239, -79.78062 | alerts, trip_updates, vehicle_positions |
-| Toronto | MiWay | 134 | 43.5658, -79.69893 | trip_updates, vehicle_positions |
-| Toronto | Toronto Transit Commission (TTC) | 1296 | 43.73227, -79.6139 | vehicle_positions |
-| Toronto | York Region Transit | 79 | 43.75748, -79.4648 | trip_updates, vehicle_positions |
-| Vancouver | BC Transit (Central Fraser Valley\| Chilliwack\| Agassiz-Harrison \| Hope) | 23 | 49.04633, -122.35619 | alerts, trip_updates, vehicle_positions |
-| Vancouver | BC Transit (Squamish) | 3 | 49.73505, -123.13154 | alerts, trip_updates, vehicle_positions |
-| Vancouver | BC Transit (Sunshine Coast Transit System) | 5 | 49.47535, -123.79952 | alerts, trip_updates, vehicle_positions |
-| Washington | Arlington Transit | 21 | 38.85397, -77.08064 | trip_updates, vehicle_positions |
+| St. Louis | Metro St. Louis | 79 | 38.68474, -90.30235 | alerts, trip_updates, vehicle_positions |
+| Toronto | Burlington Transit | 10 | 43.36853, -79.76897 | alerts, trip_updates, vehicle_positions |
+| Toronto | Durham Region Transit | 42 | 43.80107, -79.15073 | alerts, trip_updates, vehicle_positions |
+| Toronto | Hamilton Street Railway | 91 | 43.24578, -79.83911 | alerts, trip_updates, vehicle_positions |
+| Toronto | MiWay | 126 | 43.58436, -79.65362 | trip_updates, vehicle_positions |
+| Toronto | Toronto Transit Commission (TTC) | 1260 | 43.74685, -79.62202 | vehicle_positions |
+| Toronto | York Region Transit | 74 | 43.80907, -79.47523 | trip_updates, vehicle_positions |
+| Vancouver | BC Transit (Central Fraser Valley\| Chilliwack\| Agassiz-Harrison \| Hope) | 21 | 49.04631, -122.27356 | alerts, trip_updates, vehicle_positions |
+| Vancouver | BC Transit (Squamish) | 3 | 49.77277, -123.15523 | alerts, trip_updates, vehicle_positions |
+| Vancouver | BC Transit (Sunshine Coast Transit System) | 4 | 49.47242, -123.7623 | alerts, trip_updates, vehicle_positions |
+| Washington | Arlington Transit | 17 | 38.88232, -77.11603 | trip_updates, vehicle_positions |
 
-## Credentialed (58)
+## Credentialed (57)
 
 | City | Agency | Protocol | Auth | Signup |
 |---|---|---|---|---|
@@ -114,7 +115,6 @@ Tally: {"open": 47, "empty": 5, "needs_key": 58, "unreachable": 6, "dead": 3}
 | San Diego | North County Transit District (NCTD) | gtfs-rt | header_key | https://goswift.ly/realtime-api-key |
 | Seattle | City of Seattle - Streetcar | gtfs-rt | query_key | https://www.soundtransit.org/help-contacts/business-information/open-t |
 | Seattle | Pierce Transit | gtfs-rt | query_key | https://www.soundtransit.org/help-contacts/business-information/open-t |
-| Seattle | Puget Sound (OneBusAway) | onebusaway | query_key | https://developer.onebusaway.org/ |
 | Seattle | Seattle Children's Hospital Shuttle | gtfs-rt | header_key | https://goswift.ly/realtime-api-key |
 | Seattle | Sound Transit | gtfs-rt | query_key | https://www.soundtransit.org/help-contacts/business-information/open-t |
 | Seattle | Washington State Ferries | gtfs-rt | query_key | https://www.soundtransit.org/help-contacts/business-information/open-t |
@@ -138,8 +138,8 @@ Tally: {"open": 47, "empty": 5, "needs_key": 58, "unreachable": 6, "dead": 3}
 | Los Angeles | Thousand Oaks Transit | empty | alerts:empty_feed |
 | Minneapolis | Minnesota Valley Transit Authority | dead | vehicle_positions:http_error |
 | Nashville | Nashville MTA WeGo Public Transit | unreachable | alerts:unreachable_from_this_host; trip_updates:unreachable_from_this_host; vehicle_positi |
-| New York | CobbLinc | dead | alerts:not_gtfs_rt; trip_updates:not_gtfs_rt; vehicle_positions:not_gtfs_rt |
 | New York | NY Waterway | empty | alerts:empty_feed; trip_updates:empty_feed; vehicle_positions:empty_feed |
 | New York | NYC Ferry | empty | alerts:empty_feed; trip_updates:empty_feed |
 | Ottawa | Régie intermunicipale de transport des Collines (Transcollines) | unreachable | trip_updates:unreachable_from_this_host; vehicle_positions:unreachable_from_this_host |
-| Portland | C-TRAN | dead | trip_updates:http_error; vehicle_positions:http_error |
+| Portland | C-TRAN | unreachable | trip_updates:unreachable_from_this_host; vehicle_positions:unreachable_from_this_host |
+| Seattle | Puget Sound (OneBusAway) | dead | vehicle_positions:http_error |

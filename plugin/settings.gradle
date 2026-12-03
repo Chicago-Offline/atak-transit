@@ -15,3 +15,10 @@ dependencyResolutionManagement {
 }
 
 include ':app'
+
+// Must come after pluginManagement {}, which Gradle requires to be the first
+// statement in the file. rootProject.name is not cosmetic here: app/build.gradle
+// feeds it into archivesBaseName and into the proguard -repackageclasses
+// namespace (atakplugin.<name>), so leaving it as the directory name "plugin"
+// would ship an APK called ATAK-Plugin-plugin-* in package atakplugin.plugin.
+rootProject.name = 'transit'

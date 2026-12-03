@@ -3,7 +3,7 @@
     <!-- App -->
     <string name="app_name">Transit</string>
     <!-- description -->
-    <string name="app_desc">This plugin demonstrate bare bones plugin UI, and may be used to start a new plugin project</string>
+    <string name="app_desc">Live public transit vehicles from GTFS-Realtime, BusTime and OneBusAway feeds</string>
 
 
 

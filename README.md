@@ -2,8 +2,10 @@
 
 Live public-transit vehicles as ATAK map items, fed by an evidence-backed agency registry.
 
-**Status: pre-alpha. Registry pipeline works; no plugin code yet.** Nothing has been
-offered upstream to takwerx and nothing should be until the registry stops moving.
+**Status: pre-alpha. Registry pipeline works. Plugin builds and produces a signed debug
+APK, but it is still the SDK template — it does not read the registry or draw anything
+yet.** Nothing has been offered upstream to takwerx and nothing should be until the
+registry stops moving.
 
 ## Why a registry instead of a Chicago tracker
 
@@ -62,12 +64,17 @@ with buses in the wrong state is flagged `suspect` rather than counted as covera
 ## Current coverage
 
 See `docs/PROBE-REPORT.md` (generated). At last run: **119 agencies across 35 metros —
-47 open with no credential, 58 credentialed, 5 empty, 6 unreachable from this host,
-3 genuinely dead.**
+48 open with no credential, 57 credentialed, 5 empty, 7 unreachable, 2 dead.**
 
-Largest open feeds: TTC Toronto (1,296 vehicles), Valley Metro Phoenix (530),
-King County Metro (366), MBTA (328), Metro Transit MSP (326), RTD Denver (316),
-Capital Metro Austin (275), Greater Cleveland RTA (232).
+Largest open feeds: TTC Toronto (~1,300 vehicles), Valley Metro Phoenix (~530),
+King County Metro (~366), MBTA (~328), Metro Transit MSP (~326), RTD Denver (~316),
+Capital Metro Austin (~275), Greater Cleveland RTA (~232).
+
+Protocols beyond GTFS-RT have adapters in the prober — BusTime/TrueTime (CTA bus,
+Pittsburgh PRT), CTA Train Tracker, SIRI (MTA Bus Time) and OneBusAway. They only run
+when a key is in the environment as `ATAK_TRANSIT_KEY_<ID>`; the registry row names the
+exact variable that would unlock each one. Puget Sound OneBusAway verifies today on the
+public `TEST` key and reports 9 covered agencies.
 
 Chicago is *not* in the open set. CTA bus and rail are separate keyed APIs in the BusTime
 and TrainTracker families — which is the reason this repo exists in Chicago-Offline and
@@ -93,6 +100,38 @@ matched Des Moines Area Regional Transit into Dallas. Assignment is geographic �
 metro center within 75 km of the bbox centroid — with name aliases only as a fallback for
 feeds that have no bounding box.
 
+## Building the plugin
+
+```bash
+cd plugin
+JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home \
+ANDROID_HOME=$HOME/Library/Android/sdk \
+  ./gradlew assembleCivDebug
+```
+
+Requires `plugin/local.properties` (untracked) with `sdk.dir` and `sdk.path`. Copy
+`plugin/template.local.properties` or see the comments in the generated file.
+
+Built against **ATAK CIV SDK 5.8.0.10**, extracted to `~/src/atak-civ-sdk/`. Output:
+`ATAK-Plugin-transit-0.1-<sha>-5.8.0-civ-debug.apk`, package
+`com.atakmap.android.transit.plugin`, gated to `com.atakmap.app@5.8.0.CIV`.
+
+### Build traps, recorded
+
+- **The offline SDK property is `sdk.path`, not `offlinePath`.** `offlinePath` appears in
+  takdev's bytecode and looks right. Setting it leaves takdev silently in Maven mode,
+  where it reaches for artifacts.tak.gov, fails, prints `Skipping civDebug` for every
+  variant, and keeps going as if nothing happened. Correct wiring logs
+  `Configuring Offline TakDev plugin build`. Verified with `javap` on
+  `atak-gradle-takdev.jar`.
+- **Do not set `takrepo.url`** unless you have tak.gov artifactory credentials — it
+  switches takdev into DevKit mode and the build then requires them.
+- `rootProject.name` in `settings.gradle` is load-bearing: it feeds `archivesBaseName`
+  and the proguard `-repackageclasses atakplugin.<name>` namespace. It must be set
+  *after* the `pluginManagement {}` block, which Gradle requires to be the first
+  statement in the file.
+- JDK 17. The SDK's own Java is irrelevant; AGP here rejects newer JDKs.
+
 ## Not decided yet
 
 - CoT type for a transit vehicle, and whether vehicles are ever allowed off-device.
@@ -101,6 +140,10 @@ feeds that have no bounding box.
 - Protobuf on Android: the registry build avoids a protobuf dep, the plugin cannot.
   Needs a size/proguard check against the plugin pipeline's release rules.
 - Key storage per agency in Tool Preferences; nothing baked into the APK.
+- **ATAK version gate.** This builds against SDK 5.8.0.10 and the APK declares
+  `com.atakmap.app@5.8.0.CIV`. Eric's device loadout is ATAK 5.9.0, which will not load
+  a 5.8-gated plugin. Building for 5.9 needs the 5.9 SDK from tak.gov, which needs his
+  login. Targeting 5.8.0.10 is a deliberate current choice, not an oversight.
 - Whether this is a takwerx market fit at all. It is an urban/domestic-support plugin,
   sibling to `traffic` and `cam-depot`, not to the wildland set.
 

@@ -15,6 +15,7 @@ import argparse
 import concurrent.futures
 import datetime
 import json
+import os
 import pathlib
 import sys
 import urllib.error
@@ -66,6 +67,10 @@ def unreachable_here(status, body):
     """
     if status is None:
         return True
+    # 52x is Cloudflare telling us the agency's own origin is unreachable --
+    # still not a statement about whether the feed URL is correct.
+    if 520 <= status <= 527:
+        return True
     return status in (502, 503, 504) and len(body) < PROXY_BODY_LIMIT
 
 
@@ -91,6 +96,144 @@ def fetch(url):
     return (*last, attempts[-1])
 
 
+# --- non-GTFS-RT protocol adapters -------------------------------------------
+#
+# Three families predate or ignore GTFS-Realtime and together cover Chicago,
+# Pittsburgh, NYC buses and the OneBusAway deployments. Each needs a key, so
+# these only actually probe when one is present in the environment as
+# ATAK_TRANSIT_KEY_<ID> with the id upper-cased and non-alphanumerics as "_"
+# (e.g. ATAK_TRANSIT_KEY_US_IL_CTA_BUS). Without a key the verdict stays
+# needs_key, but the row records exactly which variable would unlock it.
+
+
+def key_env_name(agency_id):
+    return "ATAK_TRANSIT_KEY_" + "".join(
+        c.upper() if c.isalnum() else "_" for c in agency_id
+    )
+
+
+def _json_get(url):
+    status, body, ctype, used = fetch(url)
+    if status != 200 or not body:
+        return None, {"status": status, "bytes": len(body),
+                      "reason": "unreachable_from_this_host"
+                      if unreachable_here(status, body) else "http_error"}
+    try:
+        return json.loads(body.decode("utf-8", "replace")), {"status": status,
+                                                             "bytes": len(body)}
+    except ValueError:
+        return None, {"status": status, "bytes": len(body), "reason": "not_json"}
+
+
+def probe_bustime(agency, key):
+    """Clever Devices BusTime / TrueTime. CTA bus and Pittsburgh PRT.
+
+    Needs an rt= or vid= argument on every call — there is no "give me
+    everything" query, which is the quota problem noted in the registry.
+    """
+    url = agency["feeds"]["vehicle_positions"]
+    sep = "&" if "?" in url else "?"
+    probe_route = agency.get("probe_route", "22")
+    doc, meta = _json_get(f"{url}{sep}key={key}&format=json&rt={probe_route}")
+    if doc is None:
+        return meta
+    resp = doc.get("bustime-response", {})
+    if "error" in resp and not resp.get("vehicle"):
+        meta.update({"ok": False, "reason": "api_error",
+                     "detail": str(resp["error"])[:120]})
+        return meta
+    vehicles = resp.get("vehicle", [])
+    meta.update({"ok": bool(vehicles), "vehicle_positions": len(vehicles)})
+    if vehicles:
+        v = vehicles[0]
+        try:
+            meta["first_vehicle"] = {"lat": round(float(v["lat"]), 5),
+                                     "lon": round(float(v["lon"]), 5)}
+        except (KeyError, TypeError, ValueError):
+            pass
+    return meta
+
+
+def probe_ttpositions(agency, key):
+    """CTA Train Tracker. XML, and a different key from the bus API."""
+    url = agency["feeds"]["vehicle_positions"]
+    sep = "&" if "?" in url else "?"
+    routes = "red,blue,brn,g,org,p,pink,y"
+    status, body, ctype, used = fetch(f"{url}{sep}key={key}&rt={routes}&outputType=JSON")
+    meta = {"status": status, "bytes": len(body)}
+    if status != 200 or not body:
+        meta["reason"] = ("unreachable_from_this_host"
+                          if unreachable_here(status, body) else "http_error")
+        return meta
+    text = body.decode("utf-8", "replace")
+    try:
+        doc = json.loads(text)
+    except ValueError:
+        meta.update({"ok": False, "reason": "xml_fallback_not_parsed"})
+        return meta
+    routes_out = doc.get("ctatt", {}).get("route", [])
+    trains = []
+    for r in routes_out if isinstance(routes_out, list) else [routes_out]:
+        t = r.get("train", [])
+        trains.extend(t if isinstance(t, list) else [t])
+    meta.update({"ok": bool(trains), "vehicle_positions": len(trains)})
+    if trains:
+        try:
+            meta["first_vehicle"] = {"lat": round(float(trains[0]["lat"]), 5),
+                                     "lon": round(float(trains[0]["lon"]), 5)}
+        except (KeyError, TypeError, ValueError):
+            pass
+    return meta
+
+
+def probe_siri(agency, key):
+    """SIRI VehicleMonitoring. MTA Bus Time."""
+    url = agency["feeds"]["vehicle_positions"]
+    sep = "&" if "?" in url else "?"
+    doc, meta = _json_get(f"{url}{sep}key={key}&VehicleMonitoringDetailLevel=basic")
+    if doc is None:
+        return meta
+    try:
+        deliveries = doc["Siri"]["ServiceDelivery"]["VehicleMonitoringDelivery"]
+        activity = deliveries[0].get("VehicleActivity", [])
+    except (KeyError, IndexError, TypeError):
+        meta.update({"ok": False, "reason": "unexpected_siri_shape"})
+        return meta
+    meta.update({"ok": bool(activity), "vehicle_positions": len(activity)})
+    if activity:
+        try:
+            loc = activity[0]["MonitoredVehicleJourney"]["VehicleLocation"]
+            meta["first_vehicle"] = {"lat": round(float(loc["Latitude"]), 5),
+                                     "lon": round(float(loc["Longitude"]), 5)}
+        except (KeyError, TypeError, ValueError):
+            pass
+    return meta
+
+
+def probe_onebusaway(agency, key):
+    """OneBusAway REST. One API fronts many operators; 'TEST' is public."""
+    root = agency["feeds"]["api_root"].rstrip("/")
+    doc, meta = _json_get(f"{root}/agencies-with-coverage.json?key={key}")
+    if doc is None:
+        return meta
+    try:
+        entries = doc["data"]["list"]
+    except (KeyError, TypeError):
+        meta.update({"ok": False, "reason": "unexpected_oba_shape"})
+        return meta
+    meta.update({"ok": bool(entries), "covered_agencies": len(entries),
+                 "note": "agency coverage listing; vehicle counts need per-route calls"})
+    return meta
+
+
+ADAPTERS = {
+    "bustime": probe_bustime,
+    "ttpositions": probe_ttpositions,
+    "siri": probe_siri,
+    "onebusaway": probe_onebusaway,
+}
+
+
 def in_bbox(pt, box):
     if not pt or not box:
         return None
@@ -108,8 +251,34 @@ def probe_agency(agency):
     }
 
     if agency["protocol"] != "gtfs-rt":
-        result["verdict"] = "needs_key" if agency["auth"]["mode"] != "none" else "unprobed"
-        result["detail"] = f"{agency['protocol']} adapter not implemented in the prober"
+        adapter = ADAPTERS.get(agency["protocol"])
+        env_name = key_env_name(agency["id"])
+        result["key_env"] = env_name
+        key = os.environ.get(env_name) or agency["auth"].get("public_test_key")
+        if adapter is None:
+            result["verdict"] = "unprobed"
+            result["detail"] = f"no adapter for protocol {agency['protocol']}"
+            return result
+        if not key:
+            result["verdict"] = "needs_key"
+            result["detail"] = f"set {env_name} to probe this feed"
+            return result
+        meta = adapter(agency, key)
+        meta["key_source"] = ("env" if os.environ.get(env_name)
+                              else "public_test_key")
+        result["feeds"]["vehicle_positions"] = meta
+        if meta.get("ok"):
+            pt = meta.get("first_vehicle")
+            if pt and in_bbox(pt, agency.get("bbox")) is False:
+                result["verdict"] = "suspect"
+            else:
+                result["verdict"] = "open"
+        elif meta.get("reason") == "unreachable_from_this_host":
+            result["verdict"] = "unreachable"
+        elif meta.get("reason") == "api_error":
+            result["verdict"] = "needs_key"
+        else:
+            result["verdict"] = "dead"
         return result
 
     if agency["auth"]["mode"] != "none":
