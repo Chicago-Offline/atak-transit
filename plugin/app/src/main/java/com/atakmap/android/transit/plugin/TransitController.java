@@ -63,14 +63,41 @@ public final class TransitController {
         this.mapView = mapView;
         this.pluginContext = pluginContext;
         this.prefs = new TransitPrefs(mapView.getContext());
-        File cacheDir = pluginContext.getCacheDir();
-        if (cacheDir == null)
-            cacheDir = mapView.getContext().getCacheDir();
+        File cacheDir = cacheDir(pluginContext, mapView);
         this.registry = new Registry(pluginContext, cacheDir);
         this.routes = new RouteTable(pluginContext);
         this.layer = new TransitLayer(mapView, routes);
         this.shapes = new ShapeStore(cacheDir);
         this.shapeLayer = new ShapeLayer(mapView, routes);
+    }
+
+    /**
+     * A cache directory that can actually be written to.
+     *
+     * An ATAK plugin runs inside the host process but keeps its own package
+     * identity, and nothing ever launches that package as a process of its
+     * own, so /data/user/0/&lt;plugin package&gt; is never created and the host
+     * UID is not allowed to create it. getCacheDir() still cheerfully returns
+     * that path instead of null, so a null check does not catch it -- the
+     * failure surfaces only as ENOENT at the first write, which is how the
+     * registry cache spent its whole life quietly never being written.
+     *
+     * So probe it instead of trusting it, and fall back to a subdirectory of
+     * the host's cache, which always exists.
+     */
+    private static File cacheDir(Context pluginContext, MapView mapView) {
+        File c = pluginContext == null ? null : pluginContext.getCacheDir();
+        if (c != null && (c.isDirectory() || c.mkdirs())) {
+            return c;
+        }
+        File host = mapView.getContext().getCacheDir();
+        File mine = new File(host, "transit");
+        if (mine.isDirectory() || mine.mkdirs()) {
+            Log.d(TAG, "plugin cache dir unavailable, using " + mine);
+            return mine;
+        }
+        Log.w(TAG, "no writable cache dir; downloads will not be cached");
+        return host;
     }
 
     public ShapeLayer shapeLayer() {
