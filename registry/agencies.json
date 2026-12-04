@@ -1204,8 +1204,7 @@
         "vehicle_positions": "https://gtfspublic.metrarr.com/gtfs/public/positions"
       },
       "auth": {
-        "mode": "query_key",
-        "param": "api_token",
+        "mode": "bearer",
         "signup": "https://metra.com/developers"
       },
       "bbox": [

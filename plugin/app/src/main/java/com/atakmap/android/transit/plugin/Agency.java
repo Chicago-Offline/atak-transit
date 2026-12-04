@@ -9,6 +9,12 @@ public final class Agency {
     public static final String AUTH_NONE = "none";
     public static final String AUTH_HEADER = "header_key";
     public static final String AUTH_QUERY = "query_key";
+    /**
+     * RFC 6750 bearer token. Distinct from AUTH_HEADER, which sends the key
+     * verbatim: a bearer endpoint needs the "Bearer " prefix, and sending the
+     * bare key to one is indistinguishable from sending no key at all.
+     */
+    public static final String AUTH_BEARER = "bearer";
 
     public String id;
     public String metro;
@@ -60,7 +66,8 @@ public final class Agency {
     }
 
     public boolean needsKey() {
-        return AUTH_HEADER.equals(auth) || AUTH_QUERY.equals(auth);
+        return AUTH_HEADER.equals(auth) || AUTH_QUERY.equals(auth)
+                || AUTH_BEARER.equals(auth);
     }
 
     /** Short tag for marker callsigns: "CTA", "TTC", else the first word of the name. */

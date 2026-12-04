@@ -51,6 +51,9 @@ final class FeedClient {
             } else if (Agency.AUTH_HEADER.equals(agency.auth)) {
                 headerName = agency.authParam == null ? "Authorization" : agency.authParam;
                 headerValue = apiKey;
+            } else if (Agency.AUTH_BEARER.equals(agency.auth)) {
+                headerName = "Authorization";
+                headerValue = "Bearer " + apiKey;
             }
         }
         return get(url, headerName, headerValue);

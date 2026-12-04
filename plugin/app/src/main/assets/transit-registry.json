@@ -1,6 +1,6 @@
 {
  "schema": "chioff.transit.runtime.v1",
- "generated_at": "2026-12-03T20:03:23+00:00",
+ "generated_at": "2026-12-04T00:24:58+00:00",
  "generator": "tools/build_runtime_registry.py",
  "source_generated_at": "2026-12-03T20:03:23+00:00",
  "metros": {
@@ -747,9 +747,8 @@
    "protocol": "gtfs-rt",
    "supported": true,
    "vp": "https://gtfspublic.metrarr.com/gtfs/public/positions",
-   "auth": "query_key",
+   "auth": "bearer",
    "status": "needs_key",
-   "param": "api_token",
    "signup": "https://metra.com/developers",
    "bbox": [
     -88.6175,
