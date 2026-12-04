@@ -63,7 +63,7 @@ with buses in the wrong state is flagged `suspect` rather than counted as covera
 
 ## Current coverage
 
-See `docs/PROBE-REPORT.md` (generated). At last run: **119 agencies across 35 metros —
+See `docs/PROBE-REPORT.md` (generated). At last run: **115 agencies across 38 metros —
 48 open with no credential, 57 credentialed, 5 empty, 7 unreachable, 2 dead.**
 
 Largest open feeds: TTC Toronto (~1,300 vehicles), Valley Metro Phoenix (~530),
@@ -136,7 +136,7 @@ Built against **ATAK CIV SDK 5.8.0.10**, extracted to `~/src/atak-civ-sdk/`. Out
 
 The APK is ~132 KB with the registry baked in. Flow:
 
-1. `Registry` loads `assets/transit-registry.json` (119 agencies, 35 metros), then
+1. `Registry` loads `assets/transit-registry.json` (115 agencies, 38 metros), then
    prefers a cached remote copy, then a configured remote URL. A download that parses
    to zero agencies is discarded — the shipped copy is never replaced by garbage.
 2. The pane lists agencies within 120 km of the map centre, nearest first, with the
