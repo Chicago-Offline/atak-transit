@@ -1127,6 +1127,44 @@
    }
   },
   {
+   "id": "ca-via-rail",
+   "metro": "canada-national",
+   "name": "Via Rail Canada",
+   "protocol": "amtraker",
+   "feeds": {
+    "vehicle_positions": "https://api-v3.amtraker.com/v3/trains"
+   },
+   "auth": {
+    "mode": "none"
+   },
+   "note": "Same Amtraker v3 document as us-amtrak; Amtraker.java slices it by the provider field keyed on agency id. See that row for why Amtrak's own feed is not used. Timestamps arrive as bare UTC and fractional UTC, both handled. Verified 2026-12-04: 50 active trains.",
+   "static_gtfs": "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
+   "city": "Canada",
+   "region": "CA",
+   "bbox": [
+    -123.5,
+    42.0,
+    -52.6,
+    59.5
+   ],
+   "shape_modes": [
+    "rail"
+   ],
+   "source": "curated",
+   "probe": {
+    "checked_at": "2026-12-04T21:21:00.847121+00:00",
+    "verdict": "open",
+    "feeds": {
+     "vehicle_positions": {
+      "status": 200,
+      "bytes": 1215066,
+      "ok": true,
+      "vehicle_positions": 50
+     }
+    }
+   }
+  },
+  {
    "id": "us-il-cta-bus",
    "metro": "chicago",
    "name": "CTA Bus",
@@ -2633,6 +2671,43 @@
        "lon": -80.19621
       },
       "in_bbox": true
+     }
+    }
+   }
+  },
+  {
+   "id": "us-brightline",
+   "metro": "miami",
+   "name": "Brightline",
+   "protocol": "amtraker",
+   "feeds": {
+    "vehicle_positions": "https://api-v3.amtraker.com/v3/trains"
+   },
+   "auth": {
+    "mode": "none"
+   },
+   "note": "Same Amtraker v3 document as us-amtrak; Amtraker.java slices it by the provider field keyed on agency id. See that row for why Amtrak's own feed is not used. Every Brightline timestamp is fractional UTC, which silently parsed to zero until Amtraker.iso() stripped the fraction. No public static GTFS found 2026-12-04 (content.gobrightline.com 502, brightline.com/gtfs 404), so the field is omitted rather than guessed. Verified 2026-12-04: 10 active trains.",
+   "city": "Miami-Orlando",
+   "region": "US",
+   "bbox": [
+    -81.5,
+    25.7,
+    -80.03,
+    28.65
+   ],
+   "shape_modes": [
+    "rail"
+   ],
+   "source": "curated",
+   "probe": {
+    "checked_at": "2026-12-04T21:21:00.847121+00:00",
+    "verdict": "open",
+    "feeds": {
+     "vehicle_positions": {
+      "status": 200,
+      "bytes": 1215066,
+      "ok": true,
+      "vehicle_positions": 10
      }
     }
    }

@@ -73,6 +73,13 @@ def match_metro_geo(box, metros):
     clat = (box[1] + box[3]) / 2.0
     best, best_km = None, None
     for m in metros:
+        # National carriers (Amtrak, Via) are metros only so the pane has
+        # somewhere to file them. Their centers are arbitrary interior points
+        # -- Amtrak's sits in rural Kansas -- and RADIUS_KM is 75, so leaving
+        # them in the search would let a stray plains agency match the country
+        # instead of being dropped. They are opted out, never auto-assigned.
+        if m.get("geo_match") is False:
+            continue
         center = m.get("center")
         if not center:
             continue
@@ -88,6 +95,8 @@ def match_metro_alias(text, metros):
     """Fallback only: feeds whose static sibling has no bounding box."""
     hay = text.lower()
     for m in metros:
+        if m.get("geo_match") is False:
+            continue
         for alias in m["aliases"]:
             if alias.lower() in hay:
                 return m

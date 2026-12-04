@@ -1,6 +1,6 @@
 {
  "schema": "chioff.transit.runtime.v1",
- "generated_at": "2026-12-04T21:14:17+00:00",
+ "generated_at": "2026-12-04T21:21:00+00:00",
  "generator": "tools/build_runtime_registry.py",
  "source_generated_at": "2026-12-03T20:03:23+00:00",
  "metros": {
@@ -303,6 +303,13 @@
    "center": [
     -98.5,
     39.83
+   ]
+  },
+  "canada-national": {
+   "name": "Canada",
+   "center": [
+    -96.0,
+    52.0
    ]
   }
  },
@@ -715,6 +722,24 @@
     50.85466,
     -113.82151,
     51.18408
+   ]
+  },
+  {
+   "id": "ca-via-rail",
+   "metro": "canada-national",
+   "city": "Canada",
+   "name": "Via Rail Canada",
+   "region": "CA",
+   "protocol": "amtraker",
+   "supported": true,
+   "vp": "https://api-v3.amtraker.com/v3/trains",
+   "auth": "none",
+   "status": "open",
+   "bbox": [
+    -123.5,
+    42.0,
+    -52.6,
+    59.5
    ]
   },
   {
@@ -1252,6 +1277,24 @@
     35.96043,
     -114.8259,
     36.31425
+   ]
+  },
+  {
+   "id": "us-brightline",
+   "metro": "miami",
+   "city": "Miami-Orlando",
+   "name": "Brightline",
+   "region": "US",
+   "protocol": "amtraker",
+   "supported": true,
+   "vp": "https://api-v3.amtraker.com/v3/trains",
+   "auth": "none",
+   "status": "open",
+   "bbox": [
+    -81.5,
+    25.7,
+    -80.03,
+    28.65
    ]
   },
   {
