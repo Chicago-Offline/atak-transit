@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-curated layer over the MobilityData catalog. Three jobs: (1) name the metros we care about and give each a center point, (2) carry feeds and protocols MDB does not model well (BusTime/TrueTime and OneBusAway are not GTFS-RT and will never appear in a gtfs-rt filter), (3) keep aliases unambiguous. Metro assignment is primarily GEOGRAPHIC — an agency is assigned to the nearest metro center within RADIUS_KM of its bounding-box centroid. Alias matching is only a fallback for feeds with no bbox, because substring matching on agency names is a trap: 'Metro' matches Cincinnati Metro, Valley Metro and Metro St. Louis; 'DART' matches Des Moines Area Regional Transit as readily as Dallas.",
+  "_comment": "Hand-curated layer over the MobilityData catalog. Three jobs: (1) name the metros we care about and give each a center point, (2) carry feeds and protocols MDB does not model well (BusTime/TrueTime and OneBusAway are not GTFS-RT and will never appear in a gtfs-rt filter), (3) keep aliases unambiguous. Metro assignment is primarily GEOGRAPHIC \u2014 an agency is assigned to the nearest metro center within RADIUS_KM of its bounding-box centroid. Alias matching is only a fallback for feeds with no bbox, because substring matching on agency names is a trap: 'Metro' matches Cincinnati Metro, Valley Metro and Metro St. Louis; 'DART' matches Des Moines Area Regional Transit as readily as Dallas.",
   "metros": [
     {
       "metro": "chicago",
@@ -440,10 +440,10 @@
     },
     {
       "metro": "montreal",
-      "city": "Montréal",
+      "city": "Montr\u00e9al",
       "aliases": [
-        "Société de transport de Montréal",
-        "Réseau de transport métropolitain",
+        "Soci\u00e9t\u00e9 de transport de Montr\u00e9al",
+        "R\u00e9seau de transport m\u00e9tropolitain",
         "exo"
       ],
       "center": [
@@ -506,6 +506,17 @@
         -86.25,
         41.68
       ]
+    },
+    {
+      "metro": "national",
+      "city": "Nationwide",
+      "aliases": [
+        "Amtrak"
+      ],
+      "center": [
+        -98.5,
+        39.83
+      ]
     }
   ],
   "extra": [
@@ -561,7 +572,7 @@
         "param": "key",
         "signup": "https://truetime.portauthority.org/bustime/home.jsp"
       },
-      "note": "Same BusTime family as CTA — one adapter serves both."
+      "note": "Same BusTime family as CTA \u2014 one adapter serves both."
     },
     {
       "id": "us-ny-mta-bustime",
@@ -593,6 +604,31 @@
         "public_test_key": "TEST"
       },
       "note": "OBA REST covers Sound Transit plus regional operators in one API. key=TEST answers today."
+    },
+    {
+      "id": "us-amtrak",
+      "metro": "national",
+      "name": "Amtrak",
+      "protocol": "amtraker",
+      "feeds": {
+        "vehicle_positions": "https://api-v3.amtraker.com/v3/trains"
+      },
+      "auth": {
+        "mode": "none"
+      },
+      "note": "Amtraker v3 re-publishes Amtrak Track-A-Train as keyless JSON; Amtrak itself ships no GTFS-Realtime and its own endpoint is an AES blob keyed from page JS. The document is an object of arrays keyed by train number, and it carries Via Rail and Brightline in the same payload, so Amtraker.java slices by the provider field keyed on agency id -- ca-via-rail and us-brightline are registry rows away. National bbox, not metro-scoped. Verified 2026-12-04: HTTP 200, 1215066 B, 203 trains (177 Active), 144 Amtrak / 49 Via / 10 Brightline.",
+      "static_gtfs": "https://content.amtrak.com/content/gtfs/GTFS.zip",
+      "city": "Nationwide",
+      "region": "US",
+      "bbox": [
+        -125.5,
+        23.5,
+        -66.5,
+        50.0
+      ],
+      "shape_modes": [
+        "rail"
+      ]
     }
   ],
   "overrides": {

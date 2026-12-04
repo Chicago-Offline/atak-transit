@@ -1,6 +1,6 @@
 {
  "schema": "chioff.transit.runtime.v1",
- "generated_at": "2026-12-04T00:24:58+00:00",
+ "generated_at": "2026-12-04T21:14:17+00:00",
  "generator": "tools/build_runtime_registry.py",
  "source_generated_at": "2026-12-03T20:03:23+00:00",
  "metros": {
@@ -296,6 +296,13 @@
    "center": [
     -86.25,
     41.68
+   ]
+  },
+  "national": {
+   "name": "Nationwide",
+   "center": [
+    -98.5,
+    39.83
    ]
   }
  },
@@ -1633,6 +1640,24 @@
     35.7416,
     -86.29724,
     36.52501
+   ]
+  },
+  {
+   "id": "us-amtrak",
+   "metro": "national",
+   "city": "Nationwide",
+   "name": "Amtrak",
+   "region": "US",
+   "protocol": "amtraker",
+   "supported": true,
+   "vp": "https://api-v3.amtraker.com/v3/trains",
+   "auth": "none",
+   "status": "open",
+   "bbox": [
+    -125.5,
+    23.5,
+    -66.5,
+    50.0
    ]
   },
   {

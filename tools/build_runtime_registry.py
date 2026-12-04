@@ -24,7 +24,8 @@ OUT_REG = os.path.join(ROOT, "registry", "runtime.json")
 # Protocols the plugin can actually decode. Anything else ships in the registry
 # so the UI can explain itself, but is marked unsupported and never polled.
 # ttpositions is CTA Train Tracker's own ctatt document; see TtPositions.java.
-SUPPORTED = {"gtfs-rt", "ttpositions"}
+# amtraker is the keyless Amtraker v3 intercity-rail JSON; see Amtraker.java.
+SUPPORTED = {"gtfs-rt", "ttpositions", "amtraker"}
 
 
 def main():

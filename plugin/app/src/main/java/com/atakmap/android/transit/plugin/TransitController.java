@@ -304,9 +304,13 @@ public final class TransitController {
                 record(id, why, 0, true);
                 continue;
             }
-            GtfsRt.Result parsed = TtPositions.PROTOCOL.equals(a.protocol)
-                    ? TtPositions.parse(resp.body, id)
-                    : GtfsRt.parse(resp.body, id);
+            GtfsRt.Result parsed;
+            if (TtPositions.PROTOCOL.equals(a.protocol))
+                parsed = TtPositions.parse(resp.body, id);
+            else if (Amtraker.PROTOCOL.equals(a.protocol))
+                parsed = Amtraker.parse(resp.body, id);
+            else
+                parsed = GtfsRt.parse(resp.body, id);
             List<Vehicle> keep = filter(a, parsed.vehicles, view, viewportOnly, max);
             layer.apply(a, keep);
             String note = keep.size() + " shown";
