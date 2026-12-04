@@ -1,0 +1,27 @@
+{
+    "version": "1.0",
+    "name": "ATAK Transit",
+    "description": "Publishes realtime transit vehicle positions (GTFS-Realtime, CTA Train Tracker, Amtraker) for agencies listed in the atak-transit runtime registry.",
+    "compute": {
+        "memory": 512,
+        "timeout": 120
+    },
+    "permissions": [
+        {
+            "resource": "feature:*",
+            "required": true,
+            "description": "Posts transit vehicle markers to the map"
+        }
+    ],
+    "invocations": {
+        "incoming": {
+            "schedule": {
+                "description": "Polls each selected agency's realtime feed on a schedule.",
+                "default": {
+                    "enabled": true,
+                    "schedule": "rate(1 minute)"
+                }
+            }
+        }
+    }
+}

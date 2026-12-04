@@ -1,0 +1,24 @@
+{
+    "name": "atak-transit-etl",
+    "type": "module",
+    "private": true,
+    "version": "1.0.0",
+    "description": "CloudTAK ETL publishing North American transit vehicle positions from the atak-transit registry",
+    "main": "task.ts",
+    "scripts": {
+        "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives",
+        "build": "tsc --build",
+        "test": "exit 0"
+    },
+    "author": "Chicago Offline",
+    "license": "ISC",
+    "devDependencies": {
+        "oxlint": "^1.94.0",
+        "oxlint-tsgolint": "^7.0.2007",
+        "typescript": "^7.0.0"
+    },
+    "dependencies": {
+        "@sinclair/typebox": "^0.34.0",
+        "@tak-ps/etl": "^11.2.0"
+    }
+}
