@@ -98,6 +98,9 @@ final class TransitLayer {
         int agencyColor = IconFactory.colorFor(agency.id);
         long now = System.currentTimeMillis();
         MapGroup g = group();
+        java.util.Set<String> fresh = new java.util.HashSet<>();
+        for (Vehicle v : vehicles)
+            fresh.add(v.uid());
         for (Vehicle v : vehicles) {
             RouteTable.Route route = routes == null
                     ? null
@@ -161,6 +164,22 @@ final class TransitLayer {
             }
             lastSeen.put(uid, now);
         }
+        // Prune, don't wait: a vehicle this poll no longer delivers (mode just
+        // muted, cap re-ranked it out, or it left the viewport clip) must leave
+        // the map now, not linger until the stale timer catches it. Without
+        // this, unchecking Bus on MBTA leaves ~500 dead bus markers up for
+        // three minutes - which reads as "the filter does nothing".
+        List<String> gone = new ArrayList<>();
+        for (Map.Entry<String, Marker> e : markers.entrySet()) {
+            if (agency.id.equals(e.getValue().getMetaString("transit_agency", null))
+                    && !fresh.contains(e.getKey()))
+                gone.add(e.getKey());
+        }
+        for (String uid : gone)
+            removeOnUi(uid);
+        if (!gone.isEmpty())
+            Log.d(TAG, "pruned " + gone.size() + " vehicles no longer delivered by "
+                    + agency.id);
     }
 
     /**
