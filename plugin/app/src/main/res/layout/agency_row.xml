@@ -26,6 +26,13 @@
             android:layout_height="wrap_content"
             android:textSize="11sp"
             android:textColor="#FFAAAAAA" />
+
+        <LinearLayout
+            android:id="@+id/agency_modes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone" />
     </LinearLayout>
 
     <Button

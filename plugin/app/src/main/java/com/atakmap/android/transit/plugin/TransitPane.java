@@ -12,6 +12,7 @@ import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -22,6 +23,7 @@ import com.atakmap.coremap.log.Log;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * The plugin pane: what is near the map centre, what is switched on, and why a
@@ -30,6 +32,10 @@ import java.util.List;
 final class TransitPane implements TransitController.StatusListener {
 
     private static final String TAG = "TransitPane";
+
+    /** Rail first: on multi-modal feeds the minority modes are the interesting ones. */
+    private static final String[] MODE_ORDER = {
+            "metro", "rail", "tram", "bus", "ferry", "gondola", "funicular" };
 
     private final Context pluginContext;
     private final MapView mapView;
@@ -228,7 +234,40 @@ final class TransitPane implements TransitController.StatusListener {
             key.setText(controller.prefs().apiKey(a.id).length() > 0 ? "Key \u2713" : "Key");
             key.setOnClickListener(v -> promptForKey(a));
 
+            bindModeChips(row, a);
+
             return row;
+        }
+
+        /**
+         * One checkbox per mode the agency's static GTFS declares, shown only
+         * while the agency is on and actually multi-modal. Unchecking a mode
+         * mutes it before the per-agency cap, so muting Boston's buses frees
+         * the whole cap for trains.
+         */
+        private void bindModeChips(View row, final Agency a) {
+            LinearLayout modes = row.findViewById(R.id.agency_modes);
+            modes.removeAllViews();
+            Set<String> avail = controller.routes().modesFor(a.id);
+            if (!controller.prefs().isEnabled(a.id) || avail.size() < 2) {
+                modes.setVisibility(View.GONE);
+                return;
+            }
+            Set<String> off = controller.prefs().disabledModes(a.id);
+            for (String mode : MODE_ORDER) {
+                if (!avail.contains(mode))
+                    continue;
+                CheckBox chip = new CheckBox(pluginContext);
+                chip.setText(mode.substring(0, 1).toUpperCase() + mode.substring(1));
+                chip.setTextSize(11);
+                chip.setChecked(!off.contains(mode));
+                chip.setOnCheckedChangeListener((b, isChecked) -> {
+                    controller.prefs().setModeDisabled(a.id, mode, !isChecked);
+                    controller.pollNow();
+                });
+                modes.addView(chip);
+            }
+            modes.setVisibility(View.VISIBLE);
         }
 
         private String subtitle(Agency a) {

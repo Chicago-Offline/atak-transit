@@ -307,7 +307,7 @@ public final class TransitController {
             GtfsRt.Result parsed = TtPositions.PROTOCOL.equals(a.protocol)
                     ? TtPositions.parse(resp.body, id)
                     : GtfsRt.parse(resp.body, id);
-            List<Vehicle> keep = filter(parsed.vehicles, view, viewportOnly, max);
+            List<Vehicle> keep = filter(a, parsed.vehicles, view, viewportOnly, max);
             layer.apply(a, keep);
             String note = keep.size() + " shown";
             if (keep.size() != parsed.vehicles.size())
@@ -328,9 +328,20 @@ public final class TransitController {
      * problem, so when we have to truncate we keep the ones nearest the map
      * centre rather than whichever happened to be first in the feed.
      */
-    private List<Vehicle> filter(List<Vehicle> in, GeoBounds view, boolean viewportOnly, int max) {
+    private List<Vehicle> filter(Agency agency, List<Vehicle> in, GeoBounds view, boolean viewportOnly, int max) {
+        // Mode filter runs first so a muted mode never eats into the cap:
+        // Boston is ~500 buses on top of ~100 trains, and a user who muted
+        // buses wants 600 slots of trains, not the nearest 600 of everything.
+        java.util.Set<String> modesOff = prefs.disabledModes(agency.id);
         List<Vehicle> out = new ArrayList<>(in.size());
         for (Vehicle v : in) {
+            if (!modesOff.isEmpty()) {
+                RouteTable.Route r = routes.lookup(agency.id, v.routeId);
+                // No table or unknown route id: keep the vehicle. The filter
+                // only mutes what the static GTFS positively identifies.
+                if (r != null && modesOff.contains(r.mode))
+                    continue;
+            }
             if (viewportOnly && view != null
                     && !view.contains(new com.atakmap.coremap.maps.coords.GeoPoint(v.lat, v.lon)))
                 continue;

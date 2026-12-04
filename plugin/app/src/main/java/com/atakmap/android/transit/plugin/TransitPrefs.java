@@ -22,6 +22,7 @@ final class TransitPrefs {
     static final String KEY_ROUTE_LINES = "transit.route_lines";
     static final String KEY_REGISTRY_URL = "transit.registry_url";
     static final String KEY_PREFIX_APIKEY = "transit.key.";
+    static final String KEY_PREFIX_MODES = "transit.modes_off.";
 
     static final int DEFAULT_REFRESH = 30;
     static final int DEFAULT_STALE = 180;
@@ -61,6 +62,24 @@ final class TransitPrefs {
 
     void disableAll() {
         prefs.edit().putStringSet(KEY_ENABLED, new HashSet<String>()).apply();
+    }
+
+    /** Modes the user has switched OFF for this agency; empty means show all. */
+    Set<String> disabledModes(String agencyId) {
+        Set<String> s = prefs.getStringSet(KEY_PREFIX_MODES + agencyId, null);
+        if (s == null || s.isEmpty())
+            return Collections.emptySet();
+        return new HashSet<>(s);
+    }
+
+    void setModeDisabled(String agencyId, String mode, boolean disabled) {
+        // Always store a fresh Set instance: SharedPreferences does not copy.
+        Set<String> s = new HashSet<>(disabledModes(agencyId));
+        if (disabled)
+            s.add(mode);
+        else
+            s.remove(mode);
+        prefs.edit().putStringSet(KEY_PREFIX_MODES + agencyId, s).apply();
     }
 
     String apiKey(String agencyId) {

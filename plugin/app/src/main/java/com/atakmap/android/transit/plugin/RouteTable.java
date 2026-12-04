@@ -85,6 +85,24 @@ final class RouteTable {
         return table.get(routeId);
     }
 
+    /**
+     * The distinct modes this agency's static GTFS declares, for the pane's
+     * mode filter. Empty when we have no table for the agency, in which case
+     * the pane shows no filter and every vehicle is kept.
+     */
+    java.util.Set<String> modesFor(String agencyId) {
+        if (agencyId == null)
+            return Collections.emptySet();
+        ensureLoaded();
+        Map<String, Route> table = byAgency.get(agencyId);
+        if (table == null)
+            return Collections.emptySet();
+        java.util.Set<String> modes = new java.util.HashSet<>();
+        for (Route r : table.values())
+            modes.add(r.mode);
+        return modes;
+    }
+
     private synchronized void ensureLoaded() {
         if (loaded)
             return;
