@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <title>atak-transit wordmark</title>
+  <circle cx="320" cy="180" r="118" fill="none" stroke="#F8F8F8" stroke-width="42"/>
+  <rect x="40" y="124" width="560" height="112" fill="#F8F8F8"/>
+  <text x="320" y="205" text-anchor="middle" font-family="Gill Sans" font-weight="bold" font-size="70" letter-spacing="3" fill="#121212">TRANSIT</text>
+</svg>
