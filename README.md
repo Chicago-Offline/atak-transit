@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="branding/logo-wordmark-1600-dark.png" alt="atak-transit" width="420">
+</p>
+
 # atak-transit
 
 Live public-transit vehicles as ATAK map items, fed by an evidence-backed agency registry.
