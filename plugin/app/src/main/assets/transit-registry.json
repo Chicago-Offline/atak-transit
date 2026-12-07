@@ -1,8 +1,17 @@
 {
  "schema": "chioff.transit.runtime.v1",
- "generated_at": "2026-12-04T21:21:00+00:00",
+ "generated_at": "2026-12-07T18:59:35+00:00",
  "generator": "tools/build_runtime_registry.py",
  "source_generated_at": "2026-12-03T20:03:23+00:00",
+ "source_tally": {
+  "open": 55,
+  "unreachable": 8,
+  "empty": 2,
+  "needs_key": 56,
+  "dead": 1
+ },
+ "source_agencies": 122,
+ "source_metros": 38,
  "metros": {
   "chicago": {
    "name": "Chicago",

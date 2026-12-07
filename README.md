@@ -67,8 +67,13 @@ with buses in the wrong state is flagged `suspect` rather than counted as covera
 
 ## Current coverage
 
-See `docs/PROBE-REPORT.md` (generated). At last run: **115 agencies across 38 metros —
-48 open with no credential, 57 credentialed, 5 empty, 7 unreachable, 2 dead.**
+See `docs/PROBE-REPORT.md` (generated). At last run: **122 agencies across 38 metros —
+55 open with no credential, 56 credentialed, 2 empty, 8 unreachable, 1 dead.**
+
+That is the full registry. The on-device asset is smaller — 115 agencies — because
+`build_runtime_registry.py` drops the `dead` row and the six agencies with no
+`vehicle_positions` feed. Counts are derived from the entries at build time, so a
+merge that adds agencies without a re-probe can no longer leave the tally behind.
 
 Largest open feeds: TTC Toronto (~1,300 vehicles), Valley Metro Phoenix (~530),
 King County Metro (~366), MBTA (~328), Metro Transit MSP (~326), RTD Denver (~316),

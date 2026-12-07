@@ -4,7 +4,7 @@
  "generator": "tools/probe_feeds.py",
  "note": "Regenerate with tools/fetch_catalog.py && tools/build_candidates.py && tools/probe_feeds.py. Verdicts are observations with a timestamp, not guarantees.",
  "tally": {
-  "open": 52,
+  "open": 55,
   "unreachable": 8,
   "empty": 2,
   "needs_key": 56,

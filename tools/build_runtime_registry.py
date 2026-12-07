@@ -28,11 +28,47 @@ OUT_REG = os.path.join(ROOT, "registry", "runtime.json")
 SUPPORTED = {"gtfs-rt", "ttpositions", "amtraker"}
 
 
+def tally_of(agencies):
+    """Verdict histogram derived from the entries themselves.
+
+    The tally stored in registry/agencies.json is written by probe_feeds.py at
+    probe time. Agencies merged in afterwards (the amtraker family was) carry
+    their own probe verdict but are not reflected in that stored tally, so it
+    silently under-counts. Always derive; never trust the stored copy.
+    """
+    counts = {}
+    for a in agencies:
+        verdict = (a.get("probe") or {}).get("verdict")
+        if verdict:
+            counts[verdict] = counts.get(verdict, 0) + 1
+    return counts
+
+
 def main():
     with open(SRC) as fh:
         full = json.load(fh)
     with open(CURATED) as fh:
         curated = json.load(fh)
+
+    # Recompute from entries and self-heal a drifted tally in the source.
+    source_tally = tally_of(full["agencies"])
+    if full.get("tally") != source_tally:
+        stored = full.get("tally") or {}
+        drift = {k: source_tally.get(k, 0) - stored.get(k, 0)
+                 for k in set(source_tally) | set(stored)
+                 if source_tally.get(k, 0) != stored.get(k, 0)}
+        print("WARNING: stored tally in registry/agencies.json was stale")
+        print("  stored:     %s (sum %d)" % (stored, sum(stored.values())))
+        print("  recomputed: %s (sum %d)" % (source_tally, sum(source_tally.values())))
+        print("  drift:      %s" % drift)
+        full["tally"] = source_tally
+        # indent=1 + ascii escapes match the committed formatting of
+        # registry/agencies.json. Anything else reformats all ~6k lines and
+        # buries the one value that actually changed.
+        with open(SRC, "w") as fh:
+            json.dump(full, fh, indent=1)
+            fh.write("\n")
+        print("  rewrote %s with the derived tally" % SRC)
 
     metros = {}
     for meta in curated.get("metros", []):
@@ -83,6 +119,9 @@ def main():
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
         "generator": "tools/build_runtime_registry.py",
         "source_generated_at": full.get("generated_at"),
+        "source_tally": source_tally,
+        "source_agencies": len(full["agencies"]),
+        "source_metros": len({a.get("metro") for a in full["agencies"]}),
         "metros": metros,
         "agencies": out,
     }
