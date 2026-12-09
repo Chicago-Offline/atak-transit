@@ -10,3 +10,12 @@ plugin/build/
 plugin/app/build/
 plugin/captures/
 *.apk
+
+# Superseded branding rasters: glow/color variants violate the monochrome
+# house style in branding/README.md, and logo-{128,256,512}.png are superseded
+# by icon-mono-*.png. Kept on disk as working files, not shipped.
+branding/logo-glow-*.png
+branding/logo-128.png
+branding/logo-256.png
+branding/logo-512.png
+branding/banner-2x1.png

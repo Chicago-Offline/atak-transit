@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>atak-transit</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- route lines -->
+    <g stroke="#00E5FF" stroke-width="18">
+      <path d="M96 150 H150 L196 196"/>
+      <path d="M416 150 H362 L316 196"/>
+    </g>
+    <!-- route nodes -->
+    <g fill="#FFB300">
+      <circle cx="78" cy="150" r="26"/>
+      <circle cx="434" cy="150" r="26"/>
+    </g>
+
+    <!-- map pin / reticle body -->
+    <path d="M256 486 C256 486 118 356 118 254 A138 138 0 1 1 394 254 C394 356 256 486 256 486 Z"
+          stroke="#00E5FF" stroke-width="22"/>
+    <!-- reticle ticks -->
+    <g stroke="#00E5FF" stroke-width="22">
+      <path d="M256 92 V130"/>
+      <path d="M110 254 H148"/>
+      <path d="M364 254 H402"/>
+    </g>
+
+    <!-- vehicle head-on -->
+    <g stroke="#00E5FF">
+      <path d="M196 322 V218 a44 44 0 0 1 44 -44 h32 a44 44 0 0 1 44 44 V322 Z" stroke-width="20"/>
+      <!-- windshield band -->
+      <path d="M216 300 V228 a26 26 0 0 1 26 -26 h28 a26 26 0 0 1 26 26 V300 Z" stroke-width="18"/>
+      <!-- headlights -->
+      <g stroke-width="16">
+        <path d="M218 342 h18"/>
+        <path d="M276 342 h18"/>
+      </g>
+      <!-- rails -->
+      <g stroke-width="16">
+        <path d="M212 372 L196 408"/>
+        <path d="M300 372 L316 408"/>
+      </g>
+    </g>
+  </g>
+</svg>
