@@ -10,6 +10,16 @@
    "lines": 169,
    "points": 12752
   },
+  "au-adelaide-metro": {
+   "bytes": 510264,
+   "lines": 1111,
+   "points": 116047
+  },
+  "au-brisbane-translink-seq": {
+   "bytes": 459366,
+   "lines": 1001,
+   "points": 107437
+  },
   "austin-capital-metro": {
    "bytes": 49712,
    "lines": 138,
@@ -159,6 +169,21 @@
    "bytes": 108474,
    "lines": 441,
    "points": 23870
+  },
+  "fi-helsinki-hsl": {
+   "bytes": 392101,
+   "lines": 878,
+   "points": 93732
+  },
+  "fr-bordeaux-tbm": {
+   "bytes": 87306,
+   "lines": 245,
+   "points": 20363
+  },
+  "it-venice-actv-water": {
+   "bytes": 12404,
+   "lines": 37,
+   "points": 2715
   },
   "kansascity-kansas-city-area-transportation-authority-kcata": {
    "bytes": 13886,
@@ -310,6 +335,11 @@
    "lines": 1,
    "points": 99
   },
+  "pt-lisbon-carris-metropolitana": {
+   "bytes": 872222,
+   "lines": 1629,
+   "points": 214494
+  },
   "sacramento-nevada-county-connects-gold-country-stage": {
    "bytes": 8143,
    "lines": 14,
@@ -437,7 +467,7 @@
   }
  },
  "encoding": "polyline5",
- "generated_at": "2026-12-03T20:34:01+00:00",
+ "generated_at": "2026-12-09T23:47:16+00:00",
  "generator": "tools/fetch_shapes.py",
  "schema": "chioff.transit.shapes.index.v1"
 }

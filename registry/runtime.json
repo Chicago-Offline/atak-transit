@@ -1,17 +1,17 @@
 {
  "schema": "chioff.transit.runtime.v1",
- "generated_at": "2026-12-07T18:59:35+00:00",
+ "generated_at": "2026-12-09T23:46:40+00:00",
  "generator": "tools/build_runtime_registry.py",
- "source_generated_at": "2026-12-03T20:03:23+00:00",
+ "source_generated_at": "2026-12-09T23:46:40+00:00",
  "source_tally": {
-  "open": 55,
+  "open": 62,
   "unreachable": 8,
   "empty": 2,
   "needs_key": 56,
   "dead": 1
  },
- "source_agencies": 122,
- "source_metros": 38,
+ "source_agencies": 129,
+ "source_metros": 45,
  "metros": {
   "chicago": {
    "name": "Chicago",
@@ -307,6 +307,55 @@
     41.68
    ]
   },
+  "brisbane": {
+   "name": "Brisbane",
+   "center": [
+    153.03,
+    -27.47
+   ]
+  },
+  "adelaide": {
+   "name": "Adelaide",
+   "center": [
+    138.6,
+    -34.93
+   ]
+  },
+  "helsinki": {
+   "name": "Helsinki",
+   "center": [
+    24.94,
+    60.17
+   ]
+  },
+  "lisbon": {
+   "name": "Lisbon",
+   "center": [
+    -9.14,
+    38.72
+   ]
+  },
+  "rome": {
+   "name": "Rome",
+   "center": [
+    12.5,
+    41.9
+   ]
+  },
+  "bordeaux": {
+   "name": "Bordeaux",
+   "center": [
+    -0.58,
+    44.84
+   ]
+  },
+  "venice": {
+   "name": "Venice",
+   "center": [
+    12.34,
+    45.44
+   ]
+  },
   "national": {
    "name": "Nationwide",
    "center": [
@@ -323,6 +372,24 @@
   }
  },
  "agencies": [
+  {
+   "id": "au-adelaide-metro",
+   "metro": "adelaide",
+   "city": "Adelaide",
+   "name": "Adelaide Metro",
+   "region": "South Australia, AU",
+   "protocol": "gtfs-rt",
+   "supported": true,
+   "vp": "https://gtfs.adelaidemetro.com.au/v1/realtime/vehicle_positions",
+   "auth": "none",
+   "status": "open",
+   "bbox": [
+    138.44532,
+    -35.33922,
+    139.03609,
+    -34.57104
+   ]
+  },
   {
    "id": "atlanta-cobblinc",
    "metro": "atlanta",
@@ -678,6 +745,18 @@
    ]
   },
   {
+   "id": "fr-bordeaux-tbm",
+   "metro": "bordeaux",
+   "city": "Bordeaux",
+   "name": "Transports Bordeaux Metropole (TBM)",
+   "region": "FR",
+   "protocol": "gtfs-rt",
+   "supported": true,
+   "vp": "https://bdx.mecatran.com/utw/ws/gtfsfeed/vehicles/bordeaux?apiKey=opendata-bordeaux-metropole-flux-gtfs-rt",
+   "auth": "none",
+   "status": "open"
+  },
+  {
    "id": "boston-massachusetts-bay-transportation-authority-mbta",
    "metro": "boston",
    "city": "Boston",
@@ -713,6 +792,24 @@
     42.34956,
     -70.81036,
     42.91025
+   ]
+  },
+  {
+   "id": "au-brisbane-translink-seq",
+   "metro": "brisbane",
+   "city": "Brisbane",
+   "name": "Translink South East Queensland",
+   "region": "Queensland, AU",
+   "protocol": "gtfs-rt",
+   "supported": true,
+   "vp": "https://gtfsrt.api.translink.com.au/api/realtime/SEQ/VehiclePositions",
+   "auth": "none",
+   "status": "open",
+   "bbox": [
+    152.12424,
+    -28.1722,
+    153.54337,
+    -26.15939
    ]
   },
   {
@@ -1063,6 +1160,24 @@
    ]
   },
   {
+   "id": "fi-helsinki-hsl",
+   "metro": "helsinki",
+   "city": "Helsinki",
+   "name": "Helsinki Region Transport (HSL)",
+   "region": "FI",
+   "protocol": "gtfs-rt",
+   "supported": true,
+   "vp": "https://realtime.hsl.fi/realtime/vehicle-positions/v2/hsl",
+   "auth": "none",
+   "status": "open",
+   "bbox": [
+    24.01808,
+    59.98748,
+    26.705,
+    60.97634
+   ]
+  },
+  {
    "id": "honolulu-thebus",
    "metro": "honolulu",
    "city": "Honolulu",
@@ -1286,6 +1401,24 @@
     35.96043,
     -114.8259,
     36.31425
+   ]
+  },
+  {
+   "id": "pt-lisbon-carris-metropolitana",
+   "metro": "lisbon",
+   "city": "Lisbon",
+   "name": "Carris Metropolitana",
+   "region": "PT",
+   "protocol": "gtfs-rt",
+   "supported": true,
+   "vp": "https://api.carrismetropolitana.pt/vehicles.pb",
+   "auth": "none",
+   "status": "open",
+   "bbox": [
+    -9.5086,
+    38.4111,
+    -8.4459,
+    39.0883
    ]
   },
   {
@@ -2001,6 +2134,24 @@
    ]
   },
   {
+   "id": "it-rome-roma-mobilita",
+   "metro": "rome",
+   "city": "Rome",
+   "name": "Roma Servizi per la Mobilita",
+   "region": "IT",
+   "protocol": "gtfs-rt",
+   "supported": true,
+   "vp": "https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb",
+   "auth": "none",
+   "status": "open",
+   "bbox": [
+    12.10777,
+    41.64859,
+    12.78918,
+    42.4415
+   ]
+  },
+  {
    "id": "sacramento-nevada-county-connects-gold-country-stage",
    "metro": "sacramento",
    "city": "Sacramento",
@@ -2460,6 +2611,24 @@
     49.00438,
     -122.30486,
     49.47411
+   ]
+  },
+  {
+   "id": "it-venice-actv-water",
+   "metro": "venice",
+   "city": "Venice",
+   "name": "ACTV Navigazione",
+   "region": "IT",
+   "protocol": "gtfs-rt",
+   "supported": true,
+   "vp": "https://tpl.actv.it/nav/GTFSRT/vehiclePositions",
+   "auth": "none",
+   "status": "open",
+   "bbox": [
+    12.25871,
+    45.22369,
+    12.44712,
+    45.49509
    ]
   }
  ]

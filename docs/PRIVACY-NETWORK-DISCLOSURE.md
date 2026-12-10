@@ -1,7 +1,7 @@
 # Network & Privacy Disclosure — ATAK Transit plugin
 
 Prepared for the TAK Product Center third-party plugin review.
-Applies to: `atak-transit` v0.1.1, built against the ATAK-CIV 5.8.0 SDK.
+Applies to: `atak-transit` v0.1.2, built against the ATAK-CIV 5.8.0 SDK.
 Repository: https://github.com/Chicago-Offline/atak-transit
 
 ---
@@ -40,8 +40,9 @@ Specifically, the plugin does not read, log, or transmit:
 There is no first-party backend. Chicago Offline operates no server that this
 plugin reports to, and receives no data from installs.
 
-Outbound requests are plain unauthenticated `GET`s for feed data. The only
-request-identifying content is a static User-Agent:
+Outbound requests are `GET`s for feed data. Depending on the agency, they may
+include a public feed identifier or an operator-supplied API key. The plugin also
+sends a static User-Agent:
 
 ```
 ATAK-Transit/0.1 (+https://github.com/Chicago-Offline/atak-transit)
@@ -69,18 +70,18 @@ business on a shared operational picture.
 
 ### 5.1 Transit agency feeds
 
-The plugin ships a registry of **115 agencies across 44 metros**
-(`assets/transit-registry.json`), spanning **74 distinct upstream hosts**. These
-were selected from 122 probed candidates. A feed is contacted **only when the
+The plugin ships a registry of **122 agencies across 45 metros**
+(`assets/transit-registry.json`), spanning **71 distinct upstream hosts**. These
+were selected from 129 probed candidates. A feed is contacted **only when the
 operator explicitly enables that agency** — a fresh install with no agencies
 enabled makes no network requests at all.
 
-Last-probe status of the 115 shipped agencies:
+Last-probe status of the 122 shipped agencies:
 
 | Status | Count | Meaning |
 |---|---|---|
 | `needs_key` | 56 | Requires an operator-supplied API key |
-| `open` | 50 | No key required |
+| `open` | 57 | No personal key required |
 | `unreachable` | 8 | Did not respond at probe time; shipped anyway |
 | `empty` | 1 | Responded with no vehicles at probe time |
 
@@ -101,10 +102,11 @@ Representative hosts (full list in the registry asset):
 | `bustime.mta.info`, `api-endpoint.mta.info` (MTA) | 2 |
 | `api.wmata.com`, `api.stm.info`, `api.octa.net`, `svc.metrotransit.org`, … | 1 each |
 
-All are public transit-authority or transit-vendor endpoints. Fifty require no
-key at all — including Amtrak, Via Rail Canada, and CTA Train Tracker. The
-remaining 56 require a free developer key the operator registers for and enters
-themselves; CTA Bus and Metra are in this group.
+The open feeds include Amtrak, Via Rail Canada, and the international sources.
+Bordeaux's URL includes a publicly published open-data identifier. Some other
+agencies require an operator-supplied developer key; CTA Bus and Metra are in
+this group. An `open` probe verdict does not necessarily mean a key is never
+needed: a non-GTFS adapter can be probed using a public test key.
 
 ### 5.2 Route geometry
 

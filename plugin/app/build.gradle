@@ -8,7 +8,7 @@
 
 buildscript {
 
-    ext.PLUGIN_VERSION = "0.1.1"
+    ext.PLUGIN_VERSION = "0.1.2"
     ext.ATAK_VERSION = '5.8.0'
 
     def takdevVersion = '3.+'
@@ -322,4 +322,3 @@ configurations.implementation {
        exclude group: 'org.jetbrains.kotlinx', module: 'kotlinx-serialization-core'
 
 }       
-

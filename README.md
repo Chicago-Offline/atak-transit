@@ -15,7 +15,7 @@ registry stops moving.
 
 This started as "put CTA buses on the map." It should not be built that way. Realtime
 transit is a *protocol* problem, not a city problem — GTFS-Realtime is one wire format
-that several hundred North American agencies already publish. The city-specific part is
+that agencies around the world publish. The city-specific part is
 a URL and sometimes a key, which belongs in data, not in code.
 
 So the deliverable is split:
@@ -67,15 +67,18 @@ with buses in the wrong state is flagged `suspect` rather than counted as covera
 
 ## Current coverage
 
-See `docs/PROBE-REPORT.md` (generated). At last run: **122 agencies across 38 metros —
-55 open with no credential, 56 credentialed, 2 empty, 8 unreachable, 1 dead.**
+See `docs/PROBE-REPORT.md` (generated). The registry has **129 agencies across 45
+metros — 62 open with no personal credential, 56 credentialed, 2 empty, 8 unreachable,
+1 dead.** The seven new international feeds were checked on 2026-12-09; older
+observations retain their individual probe timestamps.
 
-That is the full registry. The on-device asset is smaller — 115 agencies — because
+That is the full registry. The on-device asset is smaller — 122 agencies — because
 `build_runtime_registry.py` drops the `dead` row and the six agencies with no
 `vehicle_positions` feed. Counts are derived from the entries at build time, so a
 merge that adds agencies without a re-probe can no longer leave the tally behind.
 
-Largest open feeds: TTC Toronto (~1,300 vehicles), Valley Metro Phoenix (~530),
+Largest open feeds include Translink South East Queensland (~1,200 vehicles), TTC
+Toronto (~1,300 vehicles), Adelaide Metro (~440), Valley Metro Phoenix (~530),
 King County Metro (~366), MBTA (~328), Metro Transit MSP (~326), RTD Denver (~316),
 Capital Metro Austin (~275), Greater Cleveland RTA (~232).
 
@@ -84,6 +87,31 @@ Pittsburgh PRT), CTA Train Tracker, SIRI (MTA Bus Time) and OneBusAway. They onl
 when a key is in the environment as `ATAK_TRANSIT_KEY_<ID>`; the registry row names the
 exact variable that would unlock each one. Puget Sound OneBusAway verifies today on the
 public `TEST` key and reports 9 covered agencies.
+
+The international additions cover Brisbane and South East Queensland, Adelaide,
+Helsinki, Lisbon, Rome, Bordeaux, and Venice. Bordeaux uses a publicly published
+open-data identifier in its feed URL, not a user key. Rome has live vehicles but no
+bundled route table or shapes pending confirmation of static-data redistribution
+terms. Most Venice water vehicles observed during the probe did not provide a route
+ID, so their route labels and mode filtering cannot be resolved.
+
+### International data attribution
+
+The bundled route tables and hosted route shapes are derived from public GTFS data
+retrieved on 2026-12-09:
+
+| Source | Attribution and terms |
+|---|---|
+| Translink South East Queensland | © State of Queensland (Department of Transport and Main Roads), 2026; [CC BY 4.0 and terms](https://translink.com.au/about-translink/open-data). |
+| Adelaide Metro | Adelaide Metro - Department of Planning Transport and Infrastructure, South Australia; [Creative Commons Attribution](https://data.sa.gov.au/data/dataset/https-gtfs-adelaidemetro-com-au/resource/000fc9b9-5feb-4a44-9738-4986da04bedb). |
+| Helsinki Region Transport | © HSL 2026; [CC BY 4.0](https://www.hsl.fi/en/hsl/open-data). |
+| Carris Metropolitana | © Carris Metropolitana; [CC BY 4.0](https://github.com/carrismetropolitana/gtfs). |
+| Bordeaux Métropole / TBM | © Bordeaux Métropole, 2026; [Licence Ouverte](https://www.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite). |
+| ACTV Venice | © ACTV S.p.A.; [CC BY](https://dati.venezia.it/?q=content/actv-general-transit-feed-specification-gtfs). |
+
+The tables retain route identifiers, names, modes and colours; the shapes are
+deduplicated and simplified from the original geometry. Neither is an unchanged GTFS
+distribution. Refer to the linked terms for the original datasets.
 
 Chicago is *not* in the open set. CTA bus and rail are separate keyed APIs in the BusTime
 and TrainTracker families — which is the reason this repo exists in Chicago-Offline and
@@ -145,7 +173,7 @@ Built against **ATAK CIV SDK 5.8.0.10**, extracted to `~/src/atak-civ-sdk/`. Out
 
 The APK is ~132 KB with the registry baked in. Flow:
 
-1. `Registry` loads `assets/transit-registry.json` (115 agencies, 38 metros), then
+1. `Registry` loads `assets/transit-registry.json` (122 agencies, 45 metros), then
    prefers a cached remote copy, then a configured remote URL. A download that parses
    to zero agencies is discarded — the shipped copy is never replaced by garbage.
 2. The pane lists agencies within 120 km of the map centre, nearest first, with the

@@ -508,6 +508,48 @@
       ]
     },
     {
+      "metro": "brisbane",
+      "city": "Brisbane",
+      "aliases": [],
+      "center": [153.03, -27.47]
+    },
+    {
+      "metro": "adelaide",
+      "city": "Adelaide",
+      "aliases": [],
+      "center": [138.60, -34.93]
+    },
+    {
+      "metro": "helsinki",
+      "city": "Helsinki",
+      "aliases": [],
+      "center": [24.94, 60.17]
+    },
+    {
+      "metro": "lisbon",
+      "city": "Lisbon",
+      "aliases": [],
+      "center": [-9.14, 38.72]
+    },
+    {
+      "metro": "rome",
+      "city": "Rome",
+      "aliases": [],
+      "center": [12.50, 41.90]
+    },
+    {
+      "metro": "bordeaux",
+      "city": "Bordeaux",
+      "aliases": [],
+      "center": [-0.58, 44.84]
+    },
+    {
+      "metro": "venice",
+      "city": "Venice",
+      "aliases": [],
+      "center": [12.34, 45.44]
+    },
+    {
       "metro": "national",
       "city": "Nationwide",
       "aliases": [
@@ -533,6 +575,108 @@
     }
   ],
   "extra": [
+    {
+      "id": "au-brisbane-translink-seq",
+      "metro": "brisbane",
+      "name": "Translink South East Queensland",
+      "region": "Queensland, AU",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://gtfsrt.api.translink.com.au/api/realtime/SEQ/VehiclePositions"
+      },
+      "auth": {"mode": "none"},
+      "bbox": [152.12424, -28.17220, 153.54337, -26.15939],
+      "static_gtfs": "https://gtfsrt.api.translink.com.au/GTFS/SEQ_GTFS.zip",
+      "license": "https://translink.com.au/about-translink/open-data",
+      "note": "South East Queensland bus, rail, tram and ferry; Queensland Government data under CC BY 4.0."
+    },
+    {
+      "id": "au-adelaide-metro",
+      "metro": "adelaide",
+      "name": "Adelaide Metro",
+      "region": "South Australia, AU",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://gtfs.adelaidemetro.com.au/v1/realtime/vehicle_positions"
+      },
+      "auth": {"mode": "none"},
+      "bbox": [138.44532, -35.33922, 139.03609, -34.57104],
+      "static_gtfs": "https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip",
+      "license": "https://data.sa.gov.au/data/dataset/https-gtfs-adelaidemetro-com-au/resource/000fc9b9-5feb-4a44-9738-4986da04bedb",
+      "note": "Adelaide Metro - Department of Planning Transport and Infrastructure, South Australia; Creative Commons Attribution."
+    },
+    {
+      "id": "fi-helsinki-hsl",
+      "metro": "helsinki",
+      "name": "Helsinki Region Transport (HSL)",
+      "region": "FI",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://realtime.hsl.fi/realtime/vehicle-positions/v2/hsl"
+      },
+      "auth": {"mode": "none"},
+      "bbox": [24.01808, 59.98748, 26.705, 60.97634],
+      "static_gtfs": "https://infopalvelut.storage.hsldev.com/gtfs/hsl.zip",
+      "license": "https://www.hsl.fi/en/hsl/open-data",
+      "note": "HSL open data, CC BY 4.0; HSL requests attribution with the data delivery year."
+    },
+    {
+      "id": "pt-lisbon-carris-metropolitana",
+      "metro": "lisbon",
+      "name": "Carris Metropolitana",
+      "region": "PT",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://api.carrismetropolitana.pt/vehicles.pb"
+      },
+      "auth": {"mode": "none"},
+      "bbox": [-9.5086, 38.4111, -8.4459, 39.0883],
+      "static_gtfs": "https://api.carrismetropolitana.pt/gtfs",
+      "license": "https://connect.carrismetropolitana.pt/open-data"
+    },
+    {
+      "id": "it-rome-roma-mobilita",
+      "metro": "rome",
+      "name": "Roma Servizi per la Mobilita",
+      "region": "IT",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb"
+      },
+      "auth": {"mode": "none"},
+      "bbox": [12.10777, 41.64859, 12.78918, 42.4415],
+      "license": "https://dati.comune.roma.it/catalog/it/dataset/c_h501-d-9000",
+      "note": "The city's static GTFS resource lists its license as unknown; omit it from route and shape generation until redistribution terms are confirmed."
+    },
+    {
+      "id": "fr-bordeaux-tbm",
+      "metro": "bordeaux",
+      "name": "Transports Bordeaux Metropole (TBM)",
+      "region": "FR",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://bdx.mecatran.com/utw/ws/gtfsfeed/vehicles/bordeaux?apiKey=opendata-bordeaux-metropole-flux-gtfs-rt"
+      },
+      "auth": {"mode": "none"},
+      "static_gtfs": "https://bdx.mecatran.com/utw/ws/gtfsfeed/static/bordeaux?apiKey=opendata-bordeaux-metropole-flux-gtfs-rt",
+      "license": "https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite",
+      "note": "The apiKey in the URLs is the publicly published open-data identifier, not an operator credential."
+    },
+    {
+      "id": "it-venice-actv-water",
+      "metro": "venice",
+      "name": "ACTV Navigazione",
+      "region": "IT",
+      "protocol": "gtfs-rt",
+      "feeds": {
+        "vehicle_positions": "https://tpl.actv.it/nav/GTFSRT/vehiclePositions"
+      },
+      "auth": {"mode": "none"},
+      "bbox": [12.25871, 45.22369, 12.44712, 45.49509],
+      "static_gtfs": "https://actv.avmspa.it/sites/default/files/attachments/opendata/navigazione/actv_nav.zip",
+      "license": "https://actv.avmspa.it/it/content/catalogo-dei-dati-metadati-e-banche-dati-actv",
+      "note": "ACTV water transport; static feed is the navigation-only schedule. Most live positions observed on 2026-12-09 did not carry a route_id, so route labels and mode filters may be unavailable."
+    },
     {
       "id": "us-il-cta-bus",
       "metro": "chicago",

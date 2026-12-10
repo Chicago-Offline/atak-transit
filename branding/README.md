@@ -11,7 +11,7 @@ Two pieces, one family:
 | asset | use |
 |---|---|
 | `logo-wordmark.svg` | logo — README, docs, web. Roundel with `TRANSIT` knocked out of the bar |
-| `icon-roundel.svg` | app icon — bare roundel, no text |
+| `icon-roundel.svg` | app and toolbar icons — bare roundel, no text |
 
 The split exists because the wordmark is illegible below ~96px. Anywhere the
 mark renders small, use the bare roundel.
@@ -41,6 +41,9 @@ magick -size 256x256 xc:none -fill '#121212' \
 rsvg-convert -w 208 -h 208 icon-roundel.svg -o glyph.png
 magick tile.png glyph.png -gravity center -composite icon-mono-256.png
 
+# ATAK's toolbar tints the whole nontransparent area; do not include the tile.
+magick glyph.png -background none -gravity center -extent 256x256 ic_toolbar.png
+
 # verify monochrome — must print 0
 magick icon-mono-256.png -alpha remove -colorspace HSL \
   -channel G -separate +channel -format '%[fx:mean]\n' info:
@@ -50,8 +53,9 @@ rsvg-convert -w 1600 -h 900 logo-wordmark.svg -o logo-wordmark-1600.png
 ```
 
 Installed copies live at `plugin/app/src/main/res/drawable/ic_launcher.png`
-and `plugin/docs/user_manual/plugin_icon.png`. Both are generated — edit the
-SVG and re-render, don't touch the PNGs.
+and `plugin/docs/user_manual/plugin_icon.png`. The transparent toolbar glyph is
+`plugin/app/src/main/res/drawable/ic_toolbar.png`. All are generated — edit
+the SVG and re-render, don't touch the PNGs.
 
 ## Before public release
 
