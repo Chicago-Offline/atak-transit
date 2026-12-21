@@ -5,7 +5,7 @@
  "note": "Regenerate with tools/fetch_catalog.py && tools/build_candidates.py && tools/probe_feeds.py. Verdicts are observations with a timestamp, not guarantees.",
  "tally": {
   "open": 62,
-  "unreachable": 8,
+  "unreachable": 7,
   "empty": 2,
   "needs_key": 56,
   "dead": 1
@@ -453,7 +453,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 24.2,
-   "static_gtfs": "http://data.trilliumtransit.com/gtfs/centralmarylandrta-md-us/centralmarylandrta-md-us.zip",
+   "static_gtfs": "https://data.trilliumtransit.com/gtfs/centralmarylandrta-md-us/centralmarylandrta-md-us.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1657",
@@ -475,9 +475,9 @@
    "region": "California, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "vehicle_positions": "http://api.actransit.org/transit/gtfsrt/vehicles",
-    "alerts": "http://api.actransit.org/transit/gtfsrt/alerts",
-    "trip_updates": "http://api.actransit.org/transit/gtfsrt/tripupdates"
+    "vehicle_positions": "https://api.actransit.org/transit/gtfsrt/vehicles",
+    "alerts": "https://api.actransit.org/transit/gtfsrt/alerts",
+    "trip_updates": "https://api.actransit.org/transit/gtfsrt/tripupdates"
    },
    "auth": {
     "mode": "query_key",
@@ -514,8 +514,8 @@
    "region": "California, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "alerts": "http://api.bart.gov/gtfsrt/alerts.aspx",
-    "trip_updates": "http://api.bart.gov/gtfsrt/tripupdate.aspx"
+    "alerts": "https://api.bart.gov/gtfsrt/alerts.aspx",
+    "trip_updates": "https://api.bart.gov/gtfsrt/tripupdate.aspx"
    },
    "auth": {
     "mode": "none"
@@ -528,7 +528,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 17.4,
-   "static_gtfs": "http://www.bart.gov/dev/schedules/google_transit.zip",
+   "static_gtfs": "https://www.bart.gov/dev/schedules/google_transit.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1385",
@@ -571,9 +571,9 @@
    "region": "California, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "vehicle_positions": "http://api.511.org/transit/vehiclepositions?agency=CT",
-    "trip_updates": "http://api.511.org/transit/tripupdates?agency=CT",
-    "alerts": "http://api.511.org/transit/servicealerts?agency=CT"
+    "vehicle_positions": "https://api.511.org/transit/vehiclepositions?agency=CT",
+    "trip_updates": "https://api.511.org/transit/tripupdates?agency=CT",
+    "alerts": "https://api.511.org/transit/servicealerts?agency=CT"
    },
    "auth": {
     "mode": "query_key",
@@ -588,7 +588,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 51.9,
-   "static_gtfs": "http://data.trilliumtransit.com/gtfs/caltrain-ca-us/caltrain-ca-us.zip",
+   "static_gtfs": "https://data.trilliumtransit.com/gtfs/caltrain-ca-us/caltrain-ca-us.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "3053",
@@ -789,9 +789,9 @@
    "region": "US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "vehicle_positions": "http://api.511.org/transit/vehiclepositions?agency=SF",
-    "alerts": "http://api.511.org/transit/servicealerts?agency=SF",
-    "trip_updates": "http://api.511.org/transit/tripupdates?agency=SF"
+    "vehicle_positions": "https://api.511.org/transit/vehiclepositions?agency=SF",
+    "alerts": "https://api.511.org/transit/servicealerts?agency=SF",
+    "trip_updates": "https://api.511.org/transit/tripupdates?agency=SF"
    },
    "auth": {
     "mode": "query_key",
@@ -876,7 +876,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 58.1,
-   "static_gtfs": "http://api.511.org/transit/datafeeds?operator_id=SA",
+   "static_gtfs": "https://api.511.org/transit/datafeeds?operator_id=SA",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "3223",
@@ -914,7 +914,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 36.3,
-   "static_gtfs": "http://api.511.org/transit/datafeeds?operator_id=3D",
+   "static_gtfs": "https://api.511.org/transit/datafeeds?operator_id=3D",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1975",
@@ -1058,7 +1058,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 30.0,
-   "static_gtfs": "http://data.trilliumtransit.com/gtfs/merrimackvalley-ma-us/merrimackvalley-ma-us.zip",
+   "static_gtfs": "https://data.trilliumtransit.com/gtfs/merrimackvalley-ma-us/merrimackvalley-ma-us.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1516",
@@ -1359,7 +1359,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 4.3,
-   "static_gtfs": "http://www.cota.com/data/cota.gtfs.zip",
+   "static_gtfs": "https://www.cota.com/data/cota.gtfs.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1430",
@@ -1399,8 +1399,8 @@
    "region": "Texas, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "vehicle_positions": "http://api.transitime.org/api/v1/key/dca04420/agency/dcta/command/gtfs-rt/vehiclePositions?format=bin",
-    "trip_updates": "http://api.transitime.org/api/v1/key/dca04420/agency/dcta/command/gtfs-rt/tripUpdates?format=bin"
+    "vehicle_positions": "https://api.transitime.org/api/v1/key/dca04420/agency/dcta/command/gtfs-rt/vehiclePositions?format=bin",
+    "trip_updates": "https://api.transitime.org/api/v1/key/dca04420/agency/dcta/command/gtfs-rt/tripUpdates?format=bin"
    },
    "auth": {
     "mode": "none"
@@ -1413,7 +1413,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 45.6,
-   "static_gtfs": "http://trilliumtransit.com/transit_feeds/dentoncounty-tx-us/dentoncounty-tx-us.zip",
+   "static_gtfs": "https://trilliumtransit.com/transit_feeds/dentoncounty-tx-us/dentoncounty-tx-us.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1456",
@@ -1602,7 +1602,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 2.4,
-   "static_gtfs": "http://data.trilliumtransit.com/gtfs/qline-mi-us/qline-mi-us.zip",
+   "static_gtfs": "https://data.trilliumtransit.com/gtfs/qline-mi-us/qline-mi-us.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1571",
@@ -1663,9 +1663,9 @@
    "region": "Alberta, CA",
    "protocol": "gtfs-rt",
    "feeds": {
-    "vehicle_positions": "http://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
-    "alerts": "http://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Alert/Alerts.pb",
-    "trip_updates": "http://gtfs.edmonton.ca/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb"
+    "vehicle_positions": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+    "alerts": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+    "trip_updates": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/TripUpdate/TripUpdates.pb"
    },
    "auth": {
     "mode": "none"
@@ -1754,7 +1754,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 20.8,
-   "static_gtfs": "http://webapps.thebus.org/transitdata/Production/google_transit.zip",
+   "static_gtfs": "https://webapps.thebus.org/transitdata/Production/google_transit.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1518",
@@ -1829,7 +1829,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 6.6,
-   "static_gtfs": "http://rtcws.rtcsnv.com/g/google_transit.zip",
+   "static_gtfs": "https://rtcws.rtcsnv.com/g/google_transit.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1666",
@@ -1921,9 +1921,9 @@
    "region": "California, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "vehicle_positions": "http://gtfs.bigbluebus.com/vehiclepositions.bin",
-    "alerts": "http://gtfs.bigbluebus.com/alerts.bin",
-    "trip_updates": "http://gtfs.bigbluebus.com/tripupdates.bin"
+    "vehicle_positions": "https://gtfs.bigbluebus.com/vehiclepositions.bin",
+    "alerts": "https://gtfs.bigbluebus.com/alerts.bin",
+    "trip_updates": "https://gtfs.bigbluebus.com/tripupdates.bin"
    },
    "auth": {
     "mode": "none"
@@ -1936,7 +1936,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 15.1,
-   "static_gtfs": "http://gtfs.bigbluebus.com/current.zip",
+   "static_gtfs": "https://gtfs.bigbluebus.com/current.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1436",
@@ -2263,8 +2263,8 @@
    "protocol": "gtfs-rt",
    "feeds": {
     "trip_updates": "https://api.octa.net/GTFSRealTime/protoBuf/tripupdates.aspx",
-    "alerts": "http://api.octa.net/GTFSRealTime/protoBuf/servicealerts.aspx",
-    "vehicle_positions": "http://api.octa.net/GTFSRealTime/protoBuf/VehiclePositions.aspx"
+    "alerts": "https://api.octa.net/GTFSRealTime/protoBuf/servicealerts.aspx",
+    "vehicle_positions": "https://api.octa.net/GTFSRealTime/protoBuf/VehiclePositions.aspx"
    },
    "auth": {
     "mode": "none"
@@ -2335,8 +2335,8 @@
    "region": "California, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "alerts": "http://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/alert",
-    "trip_updates": "http://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate"
+    "alerts": "https://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/alert",
+    "trip_updates": "https://rt.pasadenatransit.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate"
    },
    "auth": {
     "mode": "none"
@@ -2349,7 +2349,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 16.3,
-   "static_gtfs": "http://rt.pasadenatransit.net/rtt/public/utility/gtfs.aspx",
+   "static_gtfs": "https://rt.pasadenatransit.net/rtt/public/utility/gtfs.aspx",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1654",
@@ -2463,7 +2463,7 @@
    "region": "California, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "alerts": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/thousandoaks-ca-us/service_alerts.proto"
+    "alerts": "https://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/thousandoaks-ca-us/service_alerts.proto"
    },
    "auth": {
     "mode": "none"
@@ -2476,7 +2476,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 61.7,
-   "static_gtfs": "http://data.trilliumtransit.com/gtfs/thousandoaks-ca-us/thousandoaks-ca-us.zip",
+   "static_gtfs": "https://data.trilliumtransit.com/gtfs/thousandoaks-ca-us/thousandoaks-ca-us.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1689"
@@ -2593,7 +2593,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 56.5,
-   "static_gtfs": "http://www.miamidade.gov/transit/googletransit/current/google_transit.zip",
+   "static_gtfs": "https://www.miamidade.gov/transit/googletransit/current/google_transit.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1738",
@@ -2871,7 +2871,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 16.5,
-   "static_gtfs": "http://srv.mvta.com/InfoPoint/GTFS-Zip.ashx",
+   "static_gtfs": "https://srv.mvta.com/InfoPoint/GTFS-Zip.ashx",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1969"
@@ -3613,7 +3613,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 9.3,
-   "static_gtfs": "http://web.mta.info/developers/data/busco/google_transit.zip",
+   "static_gtfs": "https://web.mta.info/developers/data/busco/google_transit.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1628",
@@ -3739,8 +3739,8 @@
    "region": "New York, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "trip_updates": "http://nycferry.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
-    "alerts": "http://nycferry.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert"
+    "trip_updates": "https://nycferry.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/tripupdate",
+    "alerts": "https://nycferry.connexionz.net/rtt/public/utility/gtfsrealtime.aspx/alert"
    },
    "auth": {
     "mode": "none"
@@ -3753,7 +3753,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 8.2,
-   "static_gtfs": "http://nycferry.connexionz.net/rtt/public/utility/gtfs.aspx",
+   "static_gtfs": "https://nycferry.connexionz.net/rtt/public/utility/gtfs.aspx",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1638",
@@ -3797,7 +3797,7 @@
    "region": "New York, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "alerts": "http://nicebus.com/downloads/gtfs/NYC_NICE.proto"
+    "alerts": "https://nicebus.com/downloads/gtfs/NYC_NICE.proto"
    },
    "auth": {
     "mode": "none"
@@ -3855,7 +3855,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 5.5,
-   "static_gtfs": "http://web.mta.info/developers/data/nyct/subway/google_transit.zip",
+   "static_gtfs": "https://web.mta.info/developers/data/nyct/subway/google_transit.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1637"
@@ -3881,53 +3881,6 @@
       "vehicle_positions": 10,
       "trip_updates": 10,
       "alerts": 0
-     }
-    }
-   }
-  },
-  {
-   "id": "ottawa-r\u00e9gie-intermunicipale-de-transport-des-collines-transcoll",
-   "metro": "ottawa",
-   "city": "Ottawa",
-   "name": "R\u00e9gie intermunicipale de transport des Collines (Transcollines)",
-   "region": "Qu\u00e9bec, CA",
-   "protocol": "gtfs-rt",
-   "feeds": {
-    "vehicle_positions": "http://67.212.79.244:8080/hermes_st_Transcollines/pb/vehiclePositions.pb",
-    "trip_updates": "http://67.212.79.244:8080/hermes_st_Transcollines/pb/tripUpdates.pb"
-   },
-   "auth": {
-    "mode": "none"
-   },
-   "bbox": [
-    -77.076473,
-    45.407263,
-    -75.617139,
-    45.919647
-   ],
-   "assigned_by": "geo",
-   "km_from_metro_center": 57.2,
-   "static_gtfs": "https://github.com/transcollines/gtfs/raw/master/transcollines-qc-ca.zip",
-   "source": "mobilitydatabase",
-   "mdb_ids": [
-    "1471",
-    "1472"
-   ],
-   "probe": {
-    "checked_at": "2026-12-03T20:02:39+00:00",
-    "verdict": "unreachable",
-    "feeds": {
-     "trip_updates": {
-      "status": 502,
-      "bytes": 41,
-      "ok": false,
-      "reason": "unreachable_from_this_host"
-     },
-     "vehicle_positions": {
-      "status": 502,
-      "bytes": 41,
-      "ok": false,
-      "reason": "unreachable_from_this_host"
      }
     }
    }
@@ -4108,9 +4061,9 @@
    "region": "Pennsylvania, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "vehicle_positions": "http://truetime.portauthority.org/gtfsrt-train/vehicles",
-    "trip_updates": "http://truetime.portauthority.org/gtfsrt-train/trips",
-    "alerts": "http://truetime.portauthority.org/gtfsrt-train/alerts"
+    "vehicle_positions": "https://truetime.portauthority.org/gtfsrt-train/vehicles",
+    "trip_updates": "https://truetime.portauthority.org/gtfsrt-train/trips",
+    "alerts": "https://truetime.portauthority.org/gtfsrt-train/alerts"
    },
    "auth": {
     "mode": "none"
@@ -4186,8 +4139,8 @@
    "region": "Washington, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "vehicle_positions": "http://gtfs-rt.c-tran.org/gtfsrealtime/VehiclePositions",
-    "trip_updates": "http://gtfs-rt.c-tran.org/gtfsrealtime/TripUpdates"
+    "vehicle_positions": "https://gtfs-rt.c-tran.org/gtfsrealtime/VehiclePositions",
+    "trip_updates": "https://gtfs-rt.c-tran.org/gtfsrealtime/TripUpdates"
    },
    "auth": {
     "mode": "none"
@@ -4411,7 +4364,7 @@
    "protocol": "gtfs-rt",
    "feeds": {
     "trip_updates": "https://api.goswift.ly/real-time/tillamook/gtfs-rt-trip-updates",
-    "alerts": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/tillamook-or-us/service_alerts.proto",
+    "alerts": "https://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/tillamook-or-us/service_alerts.proto",
     "vehicle_positions": "https://api.goswift.ly/real-time/tillamook/gtfs-rt-vehicle-positions"
    },
    "auth": {
@@ -4449,9 +4402,9 @@
    "region": "Oregon, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "trip_updates": "http://developer.trimet.org/ws/V1/TripUpdate",
-    "alerts": "http://developer.trimet.org/ws/V1/FeedSpecAlerts/",
-    "vehicle_positions": "http://developer.trimet.org/ws/V1/VehiclePositions"
+    "trip_updates": "https://developer.trimet.org/ws/V1/TripUpdate",
+    "alerts": "https://developer.trimet.org/ws/V1/FeedSpecAlerts/",
+    "vehicle_positions": "https://developer.trimet.org/ws/V1/VehiclePositions"
    },
    "auth": {
     "mode": "query_key",
@@ -4466,7 +4419,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 7.4,
-   "static_gtfs": "http://developer.trimet.org/schedule/gtfs.zip",
+   "static_gtfs": "https://developer.trimet.org/schedule/gtfs.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1708",
@@ -4489,7 +4442,7 @@
    "protocol": "gtfs-rt",
    "feeds": {
     "trip_updates": "https://api.goswift.ly/real-time/washington-park/gtfs-rt-trip-updates",
-    "alerts": "http://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/washingtonparkshuttle-or-us/service_alerts.proto",
+    "alerts": "https://gtfs-realtime.trilliumtransit.com/gtfs-realtime/feed/washingtonparkshuttle-or-us/service_alerts.proto",
     "vehicle_positions": "https://api.goswift.ly/real-time/washington-park/gtfs-rt-vehicle-positions"
    },
    "auth": {
@@ -4544,7 +4497,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 70.6,
-   "static_gtfs": "http://data.trilliumtransit.com/gtfs/goldcountrystage-ca-us/goldcountrystage-ca-us.zip",
+   "static_gtfs": "https://data.trilliumtransit.com/gtfs/goldcountrystage-ca-us/goldcountrystage-ca-us.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1669",
@@ -4582,7 +4535,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 49.8,
-   "static_gtfs": "http://sjrtd.com/RTD-GTFS/RTD-GTFS.zip",
+   "static_gtfs": "https://sjrtd.com/RTD-GTFS/RTD-GTFS.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1687",
@@ -4620,7 +4573,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 37.4,
-   "static_gtfs": "http://www.gonctd.com/google_transit.zip",
+   "static_gtfs": "https://www.gonctd.com/google_transit.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1439",
@@ -4968,7 +4921,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 14.6,
-   "static_gtfs": "http://pride.kitsaptransit.com/gtfs/google_transit.zip",
+   "static_gtfs": "https://pride.kitsaptransit.com/gtfs/google_transit.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "2692",
@@ -5275,7 +5228,7 @@
    "feeds": {
     "vehicle_positions": "https://www.metrostlouis.org/RealTimeData/StlRealTimeVehicles.pb",
     "alerts": "https://www.metrostlouis.org/RealTimeData/StlRealTimeAlerts.pb",
-    "trip_updates": "http://www.metrostlouis.org/RealTimeData/StlRealTimeTrips.pb"
+    "trip_updates": "https://www.metrostlouis.org/RealTimeData/StlRealTimeTrips.pb"
    },
    "auth": {
     "mode": "none"
@@ -5288,7 +5241,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 6.3,
-   "static_gtfs": "http://metrostlouis.org/Transit/google_transit.zip",
+   "static_gtfs": "https://metrostlouis.org/Transit/google_transit.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1414",
@@ -5344,9 +5297,9 @@
    "region": "Ontario, CA",
    "protocol": "gtfs-rt",
    "feeds": {
-    "vehicle_positions": "http://opendata.burlington.ca/gtfs-rt/GTFS_VehiclePositions.pb",
-    "alerts": "http://opendata.burlington.ca/gtfs-rt/GTFS_ServiceAlerts.pb",
-    "trip_updates": "http://opendata.burlington.ca/gtfs-rt/GTFS_TripUpdates.pb"
+    "vehicle_positions": "https://opendata.burlington.ca/gtfs-rt/GTFS_VehiclePositions.pb",
+    "alerts": "https://opendata.burlington.ca/gtfs-rt/GTFS_ServiceAlerts.pb",
+    "trip_updates": "https://opendata.burlington.ca/gtfs-rt/GTFS_TripUpdates.pb"
    },
    "auth": {
     "mode": "none"
@@ -5662,8 +5615,8 @@
    "region": "Ontario, CA",
    "protocol": "gtfs-rt",
    "feeds": {
-    "trip_updates": "http://rtu.york.ca/gtfsrealtime/TripUpdates",
-    "vehicle_positions": "http://rtu.york.ca/gtfsrealtime/VehiclePositions"
+    "trip_updates": "https://rtu.york.ca/gtfsrealtime/TripUpdates",
+    "vehicle_positions": "https://rtu.york.ca/gtfsrealtime/VehiclePositions"
    },
    "auth": {
     "mode": "none"
@@ -5988,7 +5941,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 8.7,
-   "static_gtfs": "http://dashbus.com/google_transit.zip",
+   "static_gtfs": "https://dashbus.com/google_transit.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "2843",
@@ -6085,7 +6038,7 @@
    ],
    "assigned_by": "geo",
    "km_from_metro_center": 4.7,
-   "static_gtfs": "http://data.trilliumtransit.com/gtfs/dcstreetcar-dc-us/dcstreetcar-dc-us.zip",
+   "static_gtfs": "https://data.trilliumtransit.com/gtfs/dcstreetcar-dc-us/dcstreetcar-dc-us.zip",
    "source": "mobilitydatabase",
    "mdb_ids": [
     "1725",
@@ -6144,8 +6097,8 @@
    "region": "Virginia, US",
    "protocol": "gtfs-rt",
    "feeds": {
-    "trip_updates": "http://www.vre.org/gtfs-realtime/TripUpdateFeed",
-    "vehicle_positions": "http://www.vre.org/gtfs-realtime/VehiclePositionFeed"
+    "trip_updates": "https://www.vre.org/gtfs-realtime/TripUpdateFeed",
+    "vehicle_positions": "https://www.vre.org/gtfs-realtime/VehiclePositionFeed"
    },
    "auth": {
     "mode": "none"

@@ -120,10 +120,20 @@ task runTypst(dependsOn: setupTypst) {
         // Write the modified content back to the file
         typFile.text = fileContent
 
-        // Check if 'typst' is available
-        def typstExecutable = 'typst'
-        if (!new File(typstExecutable).exists()) {
-            typstExecutable = "${extractDir}/typst"  // Use the local executable if 'typst' is not found
+        // Use the same binary setupTypst decided on. The stock check here was
+        // `new File('typst').exists()`, which tests for a file literally named
+        // "typst" in the working directory -- never true -- so it always fell
+        // through to the extracted linux-musl path. That was harmless only while
+        // setupTypst unconditionally downloaded. Now that setupTypst skips the
+        // download when typst is already on PATH, the stale fallback points at a
+        // binary that was never fetched and the build dies with
+        // "error=2, No such file or directory".
+        def onPath = typstOnPath()
+        def typstExecutable = onPath != null
+                ? onPath.absolutePath
+                : "${extractDir}/typst"
+        if (!new File(typstExecutable).isFile()) {
+            throw new GradleException("typst not found at ${typstExecutable} and none on PATH; setupTypst did not provide one")
         }
 
         // Run the typst compile command

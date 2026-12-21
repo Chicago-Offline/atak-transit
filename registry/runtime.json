@@ -1,17 +1,17 @@
 {
  "schema": "chioff.transit.runtime.v1",
- "generated_at": "2026-12-09T23:46:40+00:00",
+ "generated_at": "2026-12-21T16:24:26+00:00",
  "generator": "tools/build_runtime_registry.py",
  "source_generated_at": "2026-12-09T23:46:40+00:00",
  "source_tally": {
   "open": 62,
-  "unreachable": 8,
+  "unreachable": 7,
   "empty": 2,
   "needs_key": 56,
   "dead": 1
  },
- "source_agencies": 129,
- "source_metros": 45,
+ "source_agencies": 128,
+ "source_metros": 44,
  "metros": {
   "chicago": {
    "name": "Chicago",
@@ -562,7 +562,7 @@
    "region": "California, US",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://api.actransit.org/transit/gtfsrt/vehicles",
+   "vp": "https://api.actransit.org/transit/gtfsrt/vehicles",
    "auth": "query_key",
    "status": "needs_key",
    "param": "token",
@@ -582,7 +582,7 @@
    "region": "California, US",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://api.511.org/transit/vehiclepositions?agency=CT",
+   "vp": "https://api.511.org/transit/vehiclepositions?agency=CT",
    "auth": "query_key",
    "status": "needs_key",
    "param": "api_key",
@@ -658,7 +658,7 @@
    "region": "US",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://api.511.org/transit/vehiclepositions?agency=SF",
+   "vp": "https://api.511.org/transit/vehiclepositions?agency=SF",
    "auth": "query_key",
    "status": "needs_key",
    "param": "api_key",
@@ -939,7 +939,7 @@
    "region": "Texas, US",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://api.transitime.org/api/v1/key/dca04420/agency/dcta/command/gtfs-rt/vehiclePositions?format=bin",
+   "vp": "https://api.transitime.org/api/v1/key/dca04420/agency/dcta/command/gtfs-rt/vehiclePositions?format=bin",
    "auth": "none",
    "status": "unreachable",
    "bbox": [
@@ -1035,7 +1035,7 @@
    "region": "Virginia, US",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://www.vre.org/gtfs-realtime/VehiclePositionFeed",
+   "vp": "https://www.vre.org/gtfs-realtime/VehiclePositionFeed",
    "auth": "none",
    "status": "needs_key",
    "bbox": [
@@ -1149,7 +1149,7 @@
    "region": "Alberta, CA",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
+   "vp": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Vehicle/VehiclePositions.pb",
    "auth": "none",
    "status": "open",
    "bbox": [
@@ -1243,7 +1243,7 @@
    "region": "California, US",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://gtfs.bigbluebus.com/vehiclepositions.bin",
+   "vp": "https://gtfs.bigbluebus.com/vehiclepositions.bin",
    "auth": "none",
    "status": "open",
    "bbox": [
@@ -1355,7 +1355,7 @@
    "region": "California, US",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://api.octa.net/GTFSRealTime/protoBuf/VehiclePositions.aspx",
+   "vp": "https://api.octa.net/GTFSRealTime/protoBuf/VehiclePositions.aspx",
    "auth": "none",
    "status": "open",
    "bbox": [
@@ -1914,24 +1914,6 @@
    ]
   },
   {
-   "id": "ottawa-r\u00e9gie-intermunicipale-de-transport-des-collines-transcoll",
-   "metro": "ottawa",
-   "city": "Ottawa",
-   "name": "R\u00e9gie intermunicipale de transport des Collines (Transcollines)",
-   "region": "Qu\u00e9bec, CA",
-   "protocol": "gtfs-rt",
-   "supported": true,
-   "vp": "http://67.212.79.244:8080/hermes_st_Transcollines/pb/vehiclePositions.pb",
-   "auth": "none",
-   "status": "unreachable",
-   "bbox": [
-    -77.07647,
-    45.40726,
-    -75.61714,
-    45.91965
-   ]
-  },
-  {
    "id": "philly-southeastern-pennsylvania-transportation-authority-septa",
    "metro": "philly",
    "city": "Philadelphia",
@@ -1989,7 +1971,7 @@
    "region": "Pennsylvania, US",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://truetime.portauthority.org/gtfsrt-train/vehicles",
+   "vp": "https://truetime.portauthority.org/gtfsrt-train/vehicles",
    "auth": "none",
    "status": "open",
    "bbox": [
@@ -2007,7 +1989,7 @@
    "region": "Washington, US",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://gtfs-rt.c-tran.org/gtfsrealtime/VehiclePositions",
+   "vp": "https://gtfs-rt.c-tran.org/gtfsrealtime/VehiclePositions",
    "auth": "none",
    "status": "unreachable",
    "bbox": [
@@ -2101,7 +2083,7 @@
    "region": "Oregon, US",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://developer.trimet.org/ws/V1/VehiclePositions",
+   "vp": "https://developer.trimet.org/ws/V1/VehiclePositions",
    "auth": "query_key",
    "status": "needs_key",
    "param": "AppID",
@@ -2439,7 +2421,7 @@
    "region": "Ontario, CA",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://opendata.burlington.ca/gtfs-rt/GTFS_VehiclePositions.pb",
+   "vp": "https://opendata.burlington.ca/gtfs-rt/GTFS_VehiclePositions.pb",
    "auth": "none",
    "status": "open",
    "bbox": [
@@ -2529,7 +2511,7 @@
    "region": "Ontario, CA",
    "protocol": "gtfs-rt",
    "supported": true,
-   "vp": "http://rtu.york.ca/gtfsrealtime/VehiclePositions",
+   "vp": "https://rtu.york.ca/gtfsrealtime/VehiclePositions",
    "auth": "none",
    "status": "open",
    "bbox": [

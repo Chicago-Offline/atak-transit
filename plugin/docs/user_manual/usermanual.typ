@@ -19,7 +19,7 @@ GTFS-Realtime, BusTime and OneBusAway feeds published by transit agencies and
 plots each bus, train, tram and ferry where the agency says it is, updating as
 the feeds update.
 
-Coverage is 122 agencies across North America and Europe, from the CTA and the
+Coverage is 121 agencies across North America and Europe, from the CTA and the
 MTA to Transport for London and the Berlin VBB, plus Amtrak nationwide.
 ]
 

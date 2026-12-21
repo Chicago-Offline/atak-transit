@@ -1,7 +1,7 @@
 # Network & Privacy Disclosure — ATAK Transit plugin
 
 Prepared for the TAK Product Center third-party plugin review.
-Applies to: `atak-transit` v0.1.2, built against the ATAK-CIV 5.8.0 SDK.
+Applies to: `atak-transit` v0.1.3, built against the ATAK-CIV 5.8.0 SDK.
 Repository: https://github.com/Chicago-Offline/atak-transit
 
 ---
@@ -70,19 +70,19 @@ business on a shared operational picture.
 
 ### 5.1 Transit agency feeds
 
-The plugin ships a registry of **122 agencies across 45 metros**
-(`assets/transit-registry.json`), spanning **71 distinct upstream hosts**. These
-were selected from 129 probed candidates. A feed is contacted **only when the
+The plugin ships a registry of **121 agencies across 44 metros**
+(`assets/transit-registry.json`), spanning **70 distinct upstream hosts**. These
+were selected from 128 probed candidates. A feed is contacted **only when the
 operator explicitly enables that agency** — a fresh install with no agencies
 enabled makes no network requests at all.
 
-Last-probe status of the 122 shipped agencies:
+Last-probe status of the 121 shipped agencies:
 
 | Status | Count | Meaning |
 |---|---|---|
 | `needs_key` | 56 | Requires an operator-supplied API key |
 | `open` | 57 | No personal key required |
-| `unreachable` | 8 | Did not respond at probe time; shipped anyway |
+| `unreachable` | 7 | Did not respond at probe time; shipped anyway |
 | `empty` | 1 | Responded with no vehicles at probe time |
 
 Representative hosts (full list in the registry asset):
@@ -128,11 +128,19 @@ is set.
 
 ### 5.4 Notes for review
 
-- One registry entry resolves to a bare IPv4 host (`67.212.79.244`) — an agency
-  endpoint published without a hostname, not plugin infrastructure.
-- A small number of agency feeds are published by their operators over cleartext
-  `http://` only. These are agency-side limitations; no credentials are sent to
-  them.
+- Every endpoint the plugin contacts is addressed by hostname. The registry
+  previously carried one agency published only as a bare IPv4 host; that entry
+  was removed in v0.1.3.
+- Feed URLs use `https://` wherever the agency's own server supports it. As of
+  v0.1.3 that is every endpoint in the registry except three agencies —
+  `realtime.cota.com` (COTA, Columbus), `transitdata.calgary.ca` (Calgary
+  Transit) and `transitdata.nashvillemta.org` (WeGo, Nashville) — which publish
+  over cleartext `http://` only and do not answer on 443. These are agency-side
+  limitations the plugin cannot fix. None of the three requires a key, so no
+  credential is ever sent over cleartext.
+- A transit feed is public data: it is the same answer the agency returns to
+  anyone who asks. The cleartext exposure is that a network observer could see
+  *which* agency is being polled, not who is asking or where they are.
 
 ## 6. Credential storage
 

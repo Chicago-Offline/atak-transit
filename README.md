@@ -7,7 +7,7 @@
 Live public-transit vehicles as ATAK map items, fed by an evidence-backed agency registry.
 
 **Status: beta. The plugin reads the registry, polls GTFS-Realtime, and draws live
-vehicles and route lines on the ATAK map — 122 agencies across North America and
+vehicles and route lines on the ATAK map — 121 agencies across North America and
 Europe.** Builds and loads clean on ATAK-CIV 5.8 and 5.9. Every map item is marked
 `nevercot`: the plugin emits no CoT, ever, so transit traffic never reaches a TAK
 server or a teammate's screen. See [docs/PRIVACY-NETWORK-DISCLOSURE.md](docs/PRIVACY-NETWORK-DISCLOSURE.md).
@@ -73,7 +73,7 @@ metros — 62 open with no personal credential, 56 credentialed, 2 empty, 8 unre
 1 dead.** The seven new international feeds were checked on 2026-12-09; older
 observations retain their individual probe timestamps.
 
-That is the full registry. The on-device asset is smaller — 122 agencies — because
+That is the full registry. The on-device asset is smaller — 121 agencies — because
 `build_runtime_registry.py` drops the `dead` row and the six agencies with no
 `vehicle_positions` feed. Counts are derived from the entries at build time, so a
 merge that adds agencies without a re-probe can no longer leave the tally behind.
@@ -174,7 +174,7 @@ Built against **ATAK CIV SDK 5.8.0.10**, extracted to `~/src/atak-civ-sdk/`. Out
 
 The APK is ~132 KB with the registry baked in. Flow:
 
-1. `Registry` loads `assets/transit-registry.json` (122 agencies, 45 metros), then
+1. `Registry` loads `assets/transit-registry.json` (121 agencies, 44 metros), then
    prefers a cached remote copy, then a configured remote URL. A download that parses
    to zero agencies is discarded — the shipped copy is never replaced by garbage.
 2. The pane lists agencies within 120 km of the map centre, nearest first, with the
