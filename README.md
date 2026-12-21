@@ -6,10 +6,11 @@
 
 Live public-transit vehicles as ATAK map items, fed by an evidence-backed agency registry.
 
-**Status: pre-alpha. Registry pipeline works. Plugin builds and produces a signed debug
-APK, but it is still the SDK template — it does not read the registry or draw anything
-yet.** Nothing has been offered upstream to takwerx and nothing should be until the
-registry stops moving.
+**Status: beta. The plugin reads the registry, polls GTFS-Realtime, and draws live
+vehicles and route lines on the ATAK map — 122 agencies across North America and
+Europe.** Builds and loads clean on ATAK-CIV 5.8 and 5.9. Every map item is marked
+`nevercot`: the plugin emits no CoT, ever, so transit traffic never reaches a TAK
+server or a teammate's screen. See [docs/PRIVACY-NETWORK-DISCLOSURE.md](docs/PRIVACY-NETWORK-DISCLOSURE.md).
 
 ## Why a registry instead of a Chicago tracker
 
@@ -23,8 +24,8 @@ So the deliverable is split:
 - `registry/agencies.json` — every agency we know of in a target metro, its feed URLs,
   its auth mode, its bounding box, and **a probe result proving whether that feed
   answered**. Regenerable from scratch.
-- the plugin (not yet written) — one GTFS-RT engine, plus adapters for the handful of
-  agencies that predate the standard, consuming the registry at runtime.
+- the plugin — one GTFS-RT engine, plus adapters for the handful of agencies that
+  predate the standard, consuming the registry at runtime.
 
 A dead agency URL then becomes a data fix, not an APK release and a tak.gov signing
 round-trip.
